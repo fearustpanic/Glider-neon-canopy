@@ -11,17 +11,14 @@ var chapter_tabs: HBoxContainer
 var level_grid: GridContainer
 
 func _ready() -> void:
-    set_anchors_preset(Control.PRESET_FULL_RECT)
-    size = Vector2(480, 270)
+    set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
     bg_rect = ColorRect.new()
-    bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-    bg_rect.size = Vector2(480, 270)
+    bg_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(bg_rect)
 
     var margin := MarginContainer.new()
-    margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-    margin.size = Vector2(480, 270)
+    margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     margin.add_theme_constant_override("margin_left", 14)
     margin.add_theme_constant_override("margin_right", 14)
     margin.add_theme_constant_override("margin_top", 8)
@@ -32,7 +29,6 @@ func _ready() -> void:
     vbox.add_theme_constant_override("separation", 6)
     margin.add_child(vbox)
 
-    # Header Judul + Total Bintang
     var head := HBoxContainer.new()
     title_lbl = Label.new()
     title_lbl.text = "GLIDER OF THE NEON CANOPY"
@@ -47,17 +43,14 @@ func _ready() -> void:
     head.add_child(total_lbl)
     vbox.add_child(head)
 
-    # 5 Tab Chapter
     chapter_tabs = HBoxContainer.new()
     chapter_tabs.add_theme_constant_override("separation", 4)
     vbox.add_child(chapter_tabs)
 
-    # Nama & Musim Chapter Aktif
     sub_lbl = Label.new()
     sub_lbl.add_theme_font_size_override("font_size", 10)
     vbox.add_child(sub_lbl)
 
-    # Grid 5x4 = 20 Level
     level_grid = GridContainer.new()
     level_grid.columns = 5
     level_grid.add_theme_constant_override("h_separation", 6)

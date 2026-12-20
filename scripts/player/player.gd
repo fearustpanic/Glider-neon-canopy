@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+const PixelArtLib = preload("res://scripts/graphics/pixel_art.gd")
+
 @export var move_speed := 135.0
 @export var jump_velocity := -265.0
 @export var gravity := 760.0
@@ -41,7 +43,7 @@ func _ready() -> void:
     add_child(col)
 
     sprite = AnimatedSprite2D.new()
-    sprite.sprite_frames = PixelArt.create_player_frames()
+    sprite.sprite_frames = PixelArtLib.create_player_frames()
     sprite.play("idle")
     add_child(sprite)
 
@@ -98,14 +100,12 @@ func _physics_process(delta: float) -> void:
     if wall_jump_lock > 0.0:
         wall_jump_lock -= delta
 
-    # Deteksi Wall Slide (Dinding es Chapter 5 tidak bisa dipanjat)
     var on_climbable_wall := false
     if is_on_wall() and not is_on_floor() and direction != 0:
         var wall_col := get_last_slide_collision()
         if wall_col == null or not wall_col.get_collider().is_in_group("ice_wall"):
             on_climbable_wall = true
 
-    # Lompat dari lantai atau Wall Jump
     if jump_buffer > 0.0 and coyote_timer > 0.0:
         velocity.y = jump_velocity
         coyote_timer = 0.0
@@ -119,7 +119,6 @@ func _physics_process(delta: float) -> void:
         jump_buffer = 0.0
         _squash(Vector2(0.8, 1.25))
 
-    # Gliding: Tahan tombol lompat di udara saat turun / masuk arus angin
     is_gliding = (not is_on_floor()) and Input.is_action_pressed("jump") and (velocity.y > -20.0 or wind_vector.y < 0.0)
 
     if not is_on_floor():
@@ -133,7 +132,6 @@ func _physics_process(delta: float) -> void:
         elif on_climbable_wall and velocity.y > 0.0:
             velocity.y = minf(velocity.y, wall_slide_speed)
 
-    # Gerakan Horizontal
     if wall_jump_lock <= 0.0:
         var target_speed := move_speed * (glide_horizontal_boost if is_gliding else 1.0)
         if direction != 0:

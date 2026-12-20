@@ -1,5 +1,8 @@
 extends Node
 
+const LevelSelectScript = preload("res://scripts/ui/level_select.gd")
+const LevelSceneScript = preload("res://scripts/levels/level_scene.gd")
+
 var current_view: Node = null
 
 func _ready() -> void:
@@ -12,7 +15,7 @@ func _clear_view() -> void:
 
 func show_menu(chapter: int = 1) -> void:
     _clear_view()
-    var menu := LevelSelectUI.new()
+    var menu = LevelSelectScript.new()
     menu.selected_chapter = chapter
     menu.level_selected.connect(start_level)
     add_child(menu)
@@ -20,7 +23,7 @@ func show_menu(chapter: int = 1) -> void:
 
 func start_level(chapter: int, level: int) -> void:
     _clear_view()
-    var lv := LevelScene.new()
+    var lv = LevelSceneScript.new()
     lv.chapter_num = chapter
     lv.level_num = level
     lv.request_menu.connect(show_menu)
