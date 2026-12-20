@@ -16,6 +16,7 @@ var took_damage: bool = false
 var wind_vector: Vector2 = Vector2.ZERO
 var ambient_crosswind: float = 0.0
 var is_gliding: bool = false
+var was_gliding: bool = false
 var coyote_timer: float = 0.0
 var jump_buffer: float = 0.0
 var wall_jump_lock: float = 0.0
@@ -85,7 +86,7 @@ func _physics_process(delta: float) -> void:
     else:
         cam.offset = Vector2.ZERO
 
-    var direction := Input.get_axis("move_left", "move_right")
+    var direction: float = Input.get_axis("move_left", "move_right")
 
     if is_on_floor():
         coyote_timer = 0.12
@@ -100,7 +101,7 @@ func _physics_process(delta: float) -> void:
     if wall_jump_lock > 0.0:
         wall_jump_lock -= delta
 
-    var on_climbable_wall := false
+    var on_climbable_wall: bool = false
     if is_on_wall() and not is_on_floor() and direction != 0:
         var wall_col := get_last_slide_collision()
         if wall_col == null or not wall_col.get_collider().is_in_group("ice_wall"):
@@ -111,6 +112,7 @@ func _physics_process(delta: float) -> void:
         coyote_timer = 0.0
         jump_buffer = 0.0
         _squash(Vector2(0.8, 1.25))
+        AudioManager.play_sfx("jump")
     elif jump_buffer > 0.0 and on_climbable_wall:
         var n := get_wall_normal()
         velocity.x = n.x * move_speed * 1.35
@@ -118,8 +120,12 @@ func _physics_process(delta: float) -> void:
         wall_jump_lock = 0.14
         jump_buffer = 0.0
         _squash(Vector2(0.8, 1.25))
+        AudioManager.play_sfx("jump")
 
     is_gliding = (not is_on_floor()) and Input.is_action_pressed("jump") and (velocity.y > -20.0 or wind_vector.y < 0.0)
+    if is_gliding and not was_gliding:
+        AudioManager.play_sfx("glide")
+    was_gliding = is_gliding
 
     if not is_on_floor():
         velocity.y += gravity * delta
@@ -133,14 +139,14 @@ func _physics_process(delta: float) -> void:
             velocity.y = minf(velocity.y, wall_slide_speed)
 
     if wall_jump_lock <= 0.0:
-        var target_speed := move_speed * (glide_horizontal_boost if is_gliding else 1.0)
+        var target_speed: float = move_speed * (glide_horizontal_boost if is_gliding else 1.0)
         if direction != 0:
             velocity.x = move_toward(velocity.x, direction * target_speed, 950.0 * delta)
             sprite.flip_h = direction < 0
         else:
             velocity.x = move_toward(velocity.x, 0.0, 650.0 * delta)
 
-    var was_in_air := not is_on_floor()
+    var was_in_air: bool = not is_on_floor()
     move_and_slide()
     if was_in_air and is_on_floor():
         _squash(Vector2(1.22, 0.82))
@@ -189,6 +195,7 @@ func apply_damage(amount: int = 1) -> void:
     took_damage = true
     invuln_timer = 1.1
     shake_strength = 4.5
+    AudioManager.play_sfx("hurt")
     emit_signal("health_changed", hp)
     if hp <= 0:
         is_dead = true

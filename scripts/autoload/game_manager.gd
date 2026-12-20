@@ -89,13 +89,13 @@ func _add_key_action(action_name: String, keys: Array) -> void:
     InputMap.add_action(action_name)
     for k in keys:
         var ev := InputEventKey.new()
-        ev.physical_keycode = k
+        ev.physical_keycode = int(k)
         InputMap.action_add_event(action_name, ev)
 
 func init_default_progress() -> void:
     progress.clear()
     for ch in range(1, TOTAL_CHAPTERS + 1):
-        var ck := str(ch)
+        var ck: String = str(ch)
         progress[ck] = {}
         for lv in range(1, LEVELS_PER_CHAPTER + 1):
             progress[ck][str(lv)] = {
@@ -103,12 +103,16 @@ func init_default_progress() -> void:
                 "stars": 0
             }
 
+func reset_progress() -> void:
+    init_default_progress()
+    save_game()
+
 func complete_level(chapter: int, level: int, stars_earned: int) -> bool:
     if stars_earned < 1:
         return false
-    var ck := str(chapter)
-    var lk := str(level)
-    var old_stars := int(progress[ck][lk]["stars"])
+    var ck: String = str(chapter)
+    var lk: String = str(level)
+    var old_stars: int = int(progress[ck][lk]["stars"])
     progress[ck][lk]["stars"] = clampi(maxi(old_stars, stars_earned), 1, 3)
 
     if level < LEVELS_PER_CHAPTER:
@@ -123,13 +127,13 @@ func get_level_data(chapter: int, level: int) -> Dictionary:
     return progress[str(chapter)][str(level)]
 
 func get_chapter_stars(chapter: int) -> int:
-    var total := 0
+    var total: int = 0
     for lv in range(1, LEVELS_PER_CHAPTER + 1):
         total += int(progress[str(chapter)][str(lv)]["stars"])
     return total
 
 func get_total_stars() -> int:
-    var total := 0
+    var total: int = 0
     for ch in range(1, TOTAL_CHAPTERS + 1):
         total += get_chapter_stars(ch)
     return total
@@ -149,10 +153,10 @@ func load_game() -> void:
     if typeof(parsed) != TYPE_DICTIONARY:
         return
     for ch in range(1, TOTAL_CHAPTERS + 1):
-        var ck := str(ch)
+        var ck: String = str(ch)
         if parsed.has(ck) and typeof(parsed[ck]) == TYPE_DICTIONARY:
             for lv in range(1, LEVELS_PER_CHAPTER + 1):
-                var lk := str(lv)
+                var lk: String = str(lv)
                 if parsed[ck].has(lk) and typeof(parsed[ck][lk]) == TYPE_DICTIONARY:
                     progress[ck][lk]["unlocked"] = bool(parsed[ck][lk].get("unlocked", ch == 1 and lv == 1))
                     progress[ck][lk]["stars"] = int(parsed[ck][lk].get("stars", 0))

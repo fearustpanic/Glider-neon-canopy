@@ -120,6 +120,7 @@ class PatrolDrone extends Area2D:
         if body.is_in_group("player"):
             if body.velocity.y > 0.0 and body.global_position.y < global_position.y - 2.0:
                 body.bounce(-255.0)
+                AudioManager.play_sfx("stomp")
                 queue_free()
             else:
                 body.apply_damage(1)
@@ -168,6 +169,7 @@ class MechOwlBoss extends Area2D:
             body.bounce(-285.0)
             hp -= 1
             hurt_cd = 0.85
+            AudioManager.play_sfx("boss_hit")
             emit_signal("hp_changed", hp, max_hp)
             if hp <= 0:
                 emit_signal("defeated")
@@ -177,6 +179,8 @@ class MechOwlBoss extends Area2D:
 
 func _ready() -> void:
     theme = GameManager.CHAPTER_THEMES[chapter_num]
+    AudioManager.play_bgm("ch" + str(chapter_num))
+
     _setup_environment()
     _setup_background()
     _setup_weather()
@@ -202,9 +206,11 @@ func _process(delta: float) -> void:
         bg_layer.queue_redraw()
 
     if Input.is_action_just_pressed("restart_level"):
+        AudioManager.play_sfx("click")
         emit_signal("request_level", chapter_num, level_num)
         return
     if Input.is_action_just_pressed("back_menu"):
+        AudioManager.play_sfx("click")
         emit_signal("request_menu", chapter_num)
         return
 
@@ -384,6 +390,7 @@ func _add_bounce_pad(x: float, y: float) -> void:
     area.body_entered.connect(func(b):
         if b.is_in_group("player"):
             b.bounce(-370.0)
+            AudioManager.play_sfx("bounce")
     )
     add_child(area)
 
@@ -408,6 +415,7 @@ func _add_chip(pos: Vector2) -> void:
     area.body_entered.connect(func(b):
         if b.is_in_group("player"):
             collected_chips += 1
+            AudioManager.play_sfx("chip")
             area.queue_free()
     )
     add_child(area)
@@ -520,6 +528,7 @@ func _build_boss_arena() -> void:
     boss.defeated.connect(func():
         if boss_bar:
             boss_bar.visible = false
+        AudioManager.play_sfx("win")
         goal_portal.visible = true
         goal_portal.monitoring = true
     )
@@ -613,12 +622,18 @@ func _setup_hud() -> void:
 
     var retry_btn := Button.new()
     retry_btn.text = "Ulang"
-    retry_btn.pressed.connect(func(): emit_signal("request_level", chapter_num, level_num))
+    retry_btn.pressed.connect(func():
+        AudioManager.play_sfx("click")
+        emit_signal("request_level", chapter_num, level_num)
+    )
     btn_row.add_child(retry_btn)
 
     var menu_btn := Button.new()
     menu_btn.text = "Menu"
-    menu_btn.pressed.connect(func(): emit_signal("request_menu", chapter_num))
+    menu_btn.pressed.connect(func():
+        AudioManager.play_sfx("click")
+        emit_signal("request_menu", chapter_num)
+    )
     btn_row.add_child(menu_btn)
 
     vbox.add_child(btn_row)
@@ -637,6 +652,7 @@ func _on_goal_reached(body) -> void:
     if level_finished or level_failed or not body.is_in_group("player"):
         return
     level_finished = true
+    AudioManager.play_sfx("win")
 
     var stars: int = 1
     var chip_ratio: float = 1.0 if total_chips == 0 else float(collected_chips) / float(total_chips)
@@ -662,6 +678,7 @@ func _on_player_died() -> void:
     if level_finished or level_failed:
         return
     level_failed = true
+    AudioManager.play_sfx("lose")
     popup_panel.visible = true
     popup_title.text = "GAGAL (0 BINTANG)"
     popup_stars.text = "☆☆☆"
@@ -669,6 +686,7 @@ func _on_player_died() -> void:
     next_btn.visible = false
 
 func _on_next_pressed() -> void:
+    AudioManager.play_sfx("click")
     if level_num < GameManager.LEVELS_PER_CHAPTER:
         emit_signal("request_level", chapter_num, level_num + 1)
     elif chapter_num < GameManager.TOTAL_CHAPTERS:
