@@ -19,6 +19,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Glider of the Neon Canopy"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[autoload]
+
+GameManager="*uid://b5bjawlmgtye1"
+
 [display]
 
 window/size/viewport_width=480
