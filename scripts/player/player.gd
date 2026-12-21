@@ -44,7 +44,7 @@ func _ready() -> void:
     add_child(col)
 
     sprite = AnimatedSprite2D.new()
-    sprite.sprite_frames = PixelArtLib.create_player_frames()
+    sprite.sprite_frames = PixelArtLib.create_player_frames(GameManager.custom_glider)
     sprite.play("idle")
     add_child(sprite)
 
@@ -59,7 +59,7 @@ func _ready() -> void:
     glide_particles.gravity = Vector2.ZERO
     glide_particles.scale_amount_min = 1.5
     glide_particles.scale_amount_max = 2.5
-    glide_particles.color = Color(0.2, 1.0, 1.0, 0.9)
+    glide_particles.color = Color.from_string(str(GameManager.custom_glider.get("glow", "#7ef9ff")), Color(0.5, 0.98, 1.0))
     add_child(glide_particles)
 
     cam = Camera2D.new()

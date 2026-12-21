@@ -1,13 +1,17 @@
 extends Node
 
 const TitleScreenScript = preload("res://scripts/ui/title_screen.gd")
+const CustomizeScreenScript = preload("res://scripts/ui/customize_screen.gd")
 const SettingsScreenScript = preload("res://scripts/ui/settings_screen.gd")
+const StoryScreenScript = preload("res://scripts/ui/story_screen.gd")
 const LevelSelectScript = preload("res://scripts/ui/level_select.gd")
 const LevelSceneScript = preload("res://scripts/levels/level_scene.gd")
 
 var current_view: Node = null
 var last_chapter: int = 1
-var settings_return_target: String = "title"
+var return_target: String = "title"
+var pending_story_action: String = "menu"
+var pending_story_chapter: int = 1
 
 func _ready() -> void:
     show_title()
@@ -20,35 +24,101 @@ func _clear_view() -> void:
 func show_title() -> void:
     _clear_view()
     var title = TitleScreenScript.new()
-    title.start_pressed.connect(func(): show_menu(last_chapter))
-    title.settings_pressed.connect(func(): show_settings("title"))
-    title.quit_pressed.connect(func(): get_tree().quit())
+    title.start_pressed.connect(_on_title_start)
+    title.customize_pressed.connect(_on_title_customize)
+    title.settings_pressed.connect(_on_title_settings)
+    title.quit_pressed.connect(_on_title_quit)
     add_child(title)
     current_view = title
 
-func show_settings(return_to: String = "title") -> void:
-    settings_return_target = return_to
+func _on_title_start() -> void:
+    show_menu(last_chapter)
+
+func _on_title_customize() -> void:
+    show_customize("title")
+
+func _on_title_settings() -> void:
+    show_settings("title")
+
+func _on_title_quit() -> void:
+    get_tree().quit()
+
+func show_customize(from_screen: String = "title") -> void:
+    return_target = from_screen
+    _clear_view()
+    var cust = CustomizeScreenScript.new()
+    cust.back_pressed.connect(_on_subscreen_back)
+    add_child(cust)
+    current_view = cust
+
+func show_settings(from_screen: String = "title") -> void:
+    return_target = from_screen
     _clear_view()
     var settings = SettingsScreenScript.new()
-    settings.back_pressed.connect(func():
-        if settings_return_target == "menu":
-            show_menu(last_chapter)
-        else:
-            show_title()
-    )
+    settings.back_pressed.connect(_on_subscreen_back)
     add_child(settings)
     current_view = settings
+
+func _on_subscreen_back() -> void:
+    if return_target == "menu":
+        show_menu(last_chapter)
+    else:
+        show_title()
 
 func show_menu(chapter: int = 1) -> void:
     last_chapter = chapter
     _clear_view()
     var menu = LevelSelectScript.new()
     menu.selected_chapter = chapter
-    menu.level_selected.connect(start_level)
+    menu.level_selected.connect(on_level_picked)
+    menu.story_replay_requested.connect(_on_story_replay)
     menu.back_to_title.connect(show_title)
-    menu.open_settings.connect(func(): show_settings("menu"))
+    menu.open_customize.connect(_on_menu_customize)
+    menu.open_settings.connect(_on_menu_settings)
     add_child(menu)
     current_view = menu
+
+func _on_menu_customize() -> void:
+    show_customize("menu")
+
+func _on_menu_settings() -> void:
+    show_settings("menu")
+
+func _on_story_replay(ch: int) -> void:
+    pending_story_action = "menu"
+    pending_story_chapter = ch
+    show_story(ch, false)
+
+func on_level_picked(chapter: int, level: int) -> void:
+    last_chapter = chapter
+    if level == 1:
+        pending_story_action = "start_level_1"
+        pending_story_chapter = chapter
+        show_story(chapter, false)
+    else:
+        start_level(chapter, level)
+
+func show_story(chapter: int, is_outro: bool) -> void:
+    _clear_view()
+    var st = StoryScreenScript.new()
+    st.chapter_num = chapter
+    st.is_outro = is_outro
+    st.story_finished.connect(_on_story_finished)
+    add_child(st)
+    current_view = st
+
+func _on_story_finished() -> void:
+    if pending_story_action == "start_level_1":
+        start_level(pending_story_chapter, 1)
+    elif pending_story_action == "after_outro":
+        if pending_story_chapter < GameManager.TOTAL_CHAPTERS:
+            pending_story_chapter += 1
+            pending_story_action = "start_level_1"
+            show_story(pending_story_chapter, false)
+        else:
+            show_title()
+    else:
+        show_menu(pending_story_chapter)
 
 func start_level(chapter: int, level: int) -> void:
     last_chapter = chapter
@@ -58,5 +128,11 @@ func start_level(chapter: int, level: int) -> void:
     lv.level_num = level
     lv.request_menu.connect(show_menu)
     lv.request_level.connect(start_level)
+    lv.request_chapter_outro.connect(_on_chapter_completed)
     add_child(lv)
     current_view = lv
+
+func _on_chapter_completed(chapter: int) -> void:
+    pending_story_action = "after_outro"
+    pending_story_chapter = chapter
+    show_story(chapter, true)

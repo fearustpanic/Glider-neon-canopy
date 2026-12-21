@@ -2,7 +2,9 @@ class_name LevelSelectUI
 extends Control
 
 signal level_selected(chapter: int, level: int)
+signal story_replay_requested(chapter: int)
 signal back_to_title
+signal open_customize
 signal open_settings
 
 var selected_chapter: int = 1
@@ -22,22 +24,22 @@ func _ready() -> void:
 
     var margin := MarginContainer.new()
     margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    margin.add_theme_constant_override("margin_left", 14)
-    margin.add_theme_constant_override("margin_right", 14)
+    margin.add_theme_constant_override("margin_left", 12)
+    margin.add_theme_constant_override("margin_right", 12)
     margin.add_theme_constant_override("margin_top", 8)
     margin.add_theme_constant_override("margin_bottom", 8)
     add_child(margin)
 
     var vbox := VBoxContainer.new()
-    vbox.add_theme_constant_override("separation", 6)
+    vbox.add_theme_constant_override("separation", 5)
     margin.add_child(vbox)
 
     var head := HBoxContainer.new()
-    head.add_theme_constant_override("separation", 6)
+    head.add_theme_constant_override("separation", 5)
 
     var back_btn := Button.new()
     back_btn.text = "◀ Title"
-    back_btn.add_theme_font_size_override("font_size", 9)
+    back_btn.add_theme_font_size_override("font_size", 8)
     back_btn.pressed.connect(func():
         AudioManager.play_sfx("click")
         emit_signal("back_to_title")
@@ -45,20 +47,29 @@ func _ready() -> void:
     head.add_child(back_btn)
 
     title_lbl = Label.new()
-    title_lbl.text = "PILIH CHAPTER & LEVEL"
-    title_lbl.add_theme_font_size_override("font_size", 12)
+    title_lbl.text = "PILIH ALAM & LEVEL"
+    title_lbl.add_theme_font_size_override("font_size", 11)
     title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     head.add_child(title_lbl)
 
     var total_lbl := Label.new()
     total_lbl.text = "★ %d/300" % GameManager.get_total_stars()
-    total_lbl.add_theme_font_size_override("font_size", 10)
+    total_lbl.add_theme_font_size_override("font_size", 9)
     total_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25))
     head.add_child(total_lbl)
 
+    var cust_btn := Button.new()
+    cust_btn.text = "🎨 Pip"
+    cust_btn.add_theme_font_size_override("font_size", 8)
+    cust_btn.pressed.connect(func():
+        AudioManager.play_sfx("click")
+        emit_signal("open_customize")
+    )
+    head.add_child(cust_btn)
+
     var set_btn := Button.new()
-    set_btn.text = "⚙ Settings"
-    set_btn.add_theme_font_size_override("font_size", 9)
+    set_btn.text = "⚙"
+    set_btn.add_theme_font_size_override("font_size", 8)
     set_btn.pressed.connect(func():
         AudioManager.play_sfx("click")
         emit_signal("open_settings")
@@ -70,9 +81,21 @@ func _ready() -> void:
     chapter_tabs.add_theme_constant_override("separation", 4)
     vbox.add_child(chapter_tabs)
 
+    var sub_row := HBoxContainer.new()
     sub_lbl = Label.new()
-    sub_lbl.add_theme_font_size_override("font_size", 10)
-    vbox.add_child(sub_lbl)
+    sub_lbl.add_theme_font_size_override("font_size", 9)
+    sub_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    sub_row.add_child(sub_lbl)
+
+    var story_btn := Button.new()
+    story_btn.text = "📖 Cerita Chapter"
+    story_btn.add_theme_font_size_override("font_size", 8)
+    story_btn.pressed.connect(func():
+        AudioManager.play_sfx("click")
+        emit_signal("story_replay_requested", selected_chapter)
+    )
+    sub_row.add_child(story_btn)
+    vbox.add_child(sub_row)
 
     level_grid = GridContainer.new()
     level_grid.columns = 5
@@ -96,7 +119,7 @@ func _render_chapter(chapter: int) -> void:
     var t: Dictionary = GameManager.CHAPTER_THEMES[chapter]
     bg_rect.color = t["sky_top"]
     title_lbl.add_theme_color_override("font_color", t["neon"])
-    sub_lbl.text = "Chapter %d: %s  —  %s  (%d/60 ★)" % [chapter, t["name"], t["season"], GameManager.get_chapter_stars(chapter)]
+    sub_lbl.text = "Ch.%d: %s (%s) — %d/60 ★" % [chapter, t["name"], t["season"], GameManager.get_chapter_stars(chapter)]
     sub_lbl.add_theme_color_override("font_color", t["accent"])
 
     for c in chapter_tabs.get_children():
@@ -108,7 +131,7 @@ func _render_chapter(chapter: int) -> void:
         btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         btn.add_theme_font_size_override("font_size", 9)
         var active: bool = (ch == chapter)
-        btn.add_theme_stylebox_override("normal", _make_btn_style(ct["neon"], ct["sky_bot"] if active else Color(0.06, 0.06, 0.12)))
+        btn.add_theme_stylebox_override("normal", _make_btn_style(ct["neon"], ct["sky_bot"] if active else Color(0.06, 0.08, 0.12)))
         btn.pressed.connect(func():
             AudioManager.play_sfx("click")
             _render_chapter(ch)
@@ -138,5 +161,5 @@ func _render_chapter(chapter: int) -> void:
         else:
             btn.text = "Lv %02d\n[TERKUNCI]" % lv
             btn.disabled = true
-            btn.add_theme_stylebox_override("disabled", _make_btn_style(Color(0.22, 0.22, 0.3), Color(0.05, 0.05, 0.1)))
+            btn.add_theme_stylebox_override("disabled", _make_btn_style(Color(0.22, 0.25, 0.30), Color(0.05, 0.07, 0.10)))
         level_grid.add_child(btn)
