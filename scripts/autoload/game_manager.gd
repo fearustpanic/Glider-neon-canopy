@@ -239,6 +239,8 @@ func _setup_inputs() -> void:
     _add_key_action("jump", [KEY_SPACE, KEY_W, KEY_UP, KEY_Z])
     _add_key_action("restart_level", [KEY_R])
     _add_key_action("back_menu", [KEY_ESCAPE])
+    _add_key_action("dash", [KEY_SHIFT, KEY_X, KEY_J, KEY_K])
+    _add_key_action("dive", [KEY_DOWN, KEY_S])
 
 func _add_key_action(action_name: String, keys: Array) -> void:
     if InputMap.has_action(action_name):

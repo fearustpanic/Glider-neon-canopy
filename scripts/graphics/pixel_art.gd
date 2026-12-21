@@ -605,3 +605,63 @@ static func create_tile_texture(base_col: Color, edge_col: Color, accent_col: Co
                 col = base_col.lerp(accent_col, 0.35)
             img.set_pixel(x, y, col)
     return ImageTexture.create_from_image(img)
+
+static func create_key_texture() -> ImageTexture:
+    return from_ascii([
+        "...kkkk...",
+        "..kyyyyk..",
+        ".kyhkkhyk.",
+        ".kyk..kyk.",
+        "..kyyyyk..",
+        "...kyyk...",
+        "...kyykk..",
+        "...kyyk...",
+        "...kyykk..",
+        "...kkkk..."
+    ])
+
+static func create_crumble_texture(base_col: Color) -> ImageTexture:
+    var img := Image.create_empty(16, 12, false, Image.FORMAT_RGBA8)
+    var wood := base_col.lerp(Color(0.55, 0.36, 0.20), 0.55)
+    var dark := wood.darkened(0.45)
+    var crack := Color(0.08, 0.06, 0.05, 1.0)
+    for y in range(12):
+        for x in range(16):
+            var col := wood
+            if y == 0 or y == 11:
+                col = dark
+            elif (x == 5 and y > 2 and y < 9) or (x == 6 and y > 4 and y < 10) or (x == 11 and y > 1 and y < 7):
+                col = crack
+            elif (x + y) % 5 == 0:
+                col = wood.lightened(0.14)
+            img.set_pixel(x, y, col)
+    return ImageTexture.create_from_image(img)
+
+static func create_spike_ball_texture(acc_col: Color) -> ImageTexture:
+    return from_ascii([
+        ".....kk.....",
+        "..k..ka..k..",
+        ".kakkaakak..",
+        "..kaaaaaak..",
+        "kkaaakkkaakk",
+        "kaakahakaaak",
+        "kkaaakkkaakk",
+        "..kaaaaaak..",
+        ".kakkaakak..",
+        "..k..ka..k..",
+        ".....kk....."
+    ], {"a": acc_col})
+
+static func create_wind_ring_texture(neon_col: Color) -> ImageTexture:
+    return from_ascii([
+        "....cccc....",
+        "..cchhhhcc..",
+        ".chh....hhc.",
+        "ch........hc",
+        "ch........hc",
+        "ch........hc",
+        "ch........hc",
+        ".chh....hhc.",
+        "..cchhhhcc..",
+        "....cccc...."
+    ], {"c": neon_col})
