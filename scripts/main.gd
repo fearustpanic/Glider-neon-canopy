@@ -4,6 +4,7 @@ const TitleScreenScript = preload("res://scripts/ui/title_screen.gd")
 const CustomizeScreenScript = preload("res://scripts/ui/customize_screen.gd")
 const SettingsScreenScript = preload("res://scripts/ui/settings_screen.gd")
 const StoryScreenScript = preload("res://scripts/ui/story_screen.gd")
+const TutorialScreenScript = preload("res://scripts/ui/tutorial_screen.gd")
 const LevelSelectScript = preload("res://scripts/ui/level_select.gd")
 const LevelSceneScript = preload("res://scripts/levels/level_scene.gd")
 
@@ -107,9 +108,23 @@ func show_story(chapter: int, is_outro: bool) -> void:
     add_child(st)
     current_view = st
 
+func show_tutorial() -> void:
+    _clear_view()
+    var tut = TutorialScreenScript.new()
+    tut.tutorial_done.connect(_on_tutorial_done)
+    add_child(tut)
+    current_view = tut
+
+func _on_tutorial_done() -> void:
+    start_level(1, 1)
+
 func _on_story_finished() -> void:
     if pending_story_action == "start_level_1":
-        start_level(pending_story_chapter, 1)
+        # Instruksi cara bermain HANYA muncul di Chapter 1 Level 1 setelah cerita!
+        if pending_story_chapter == 1:
+            show_tutorial()
+        else:
+            start_level(pending_story_chapter, 1)
     elif pending_story_action == "after_outro":
         if pending_story_chapter < GameManager.TOTAL_CHAPTERS:
             pending_story_chapter += 1

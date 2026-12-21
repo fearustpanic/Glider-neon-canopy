@@ -8,6 +8,7 @@ var sfx_volume: float = 0.85
 var bgm_muted: bool = false
 var sfx_muted: bool = false
 var fullscreen: bool = false
+var show_touch_controls: bool = true
 
 var bgm_player: AudioStreamPlayer
 var sfx_players: Array[AudioStreamPlayer] = []
@@ -48,7 +49,8 @@ func save_settings() -> void:
         "sfx_volume": sfx_volume,
         "bgm_muted": bgm_muted,
         "sfx_muted": sfx_muted,
-        "fullscreen": fullscreen
+        "fullscreen": fullscreen,
+        "show_touch_controls": show_touch_controls
     }
     var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
     if f:
@@ -68,6 +70,7 @@ func load_settings() -> void:
     bgm_muted = bool(parsed.get("bgm_muted", false))
     sfx_muted = bool(parsed.get("sfx_muted", false))
     fullscreen = bool(parsed.get("fullscreen", false))
+    show_touch_controls = bool(parsed.get("show_touch_controls", true))
 
 func play_sfx(sfx_name: String) -> void:
     if sfx_muted or sfx_volume <= 0.005:

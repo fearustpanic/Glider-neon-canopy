@@ -26,37 +26,37 @@ class StoryNatureBG extends Node2D:
 
     func _draw() -> void:
         var top_col: Color = theme["sky_top"]
+        var mid_col_sky: Color = theme["sky_mid"]
         var bot_col: Color = theme["sky_bot"]
         var far_col: Color = theme["hill_far"]
         var mid_col: Color = theme["hill_mid"]
         var neon_col: Color = theme["neon"]
         var acc_col: Color = theme["accent"]
 
-        for i in range(12):
-            draw_rect(Rect2(0, i * 24, 480, 25), top_col.lerp(bot_col, float(i) / 11.0))
+        for i in range(14):
+            var f: float = float(i) / 13.0
+            var c: Color = top_col.lerp(mid_col_sky, f * 2.0) if f < 0.5 else mid_col_sky.lerp(bot_col, (f - 0.5) * 2.0)
+            draw_rect(Rect2(0, i * 20, 480, 21), c)
 
-        # Bulan / Matahari alam
-        draw_circle(Vector2(385, 52), 26, acc_col * Color(1, 1, 1, 0.28))
-        draw_circle(Vector2(385, 52), 16, neon_col * Color(1, 1, 1, 0.55))
+        draw_circle(Vector2(385, 52), 26, acc_col * Color(1, 1, 1, 0.25))
+        draw_circle(Vector2(385, 52), 16, Color(1.0, 0.98, 0.88, 0.72))
 
-        # Bukit & pepohonan siluet
         for i in range(9):
-            var hx: float = i * 64.0 - 16.0
+            var hx: float = float(i) * 64.0 - 16.0
             var r: float = 54.0 + float((i * 19) % 24)
             draw_circle(Vector2(hx, 210.0), r, far_col)
 
         for i in range(16):
-            var tx: float = i * 34.0 + 8.0
+            var tx: float = float(i) * 34.0 + 8.0
             var th: float = 42.0 + float((i * 23) % 32)
-            draw_rect(Rect2(tx - 3, 215.0 - th * 0.5, 6, th * 0.6), mid_col.darkened(0.35))
+            draw_rect(Rect2(tx - 3.0, 215.0 - th * 0.5, 6.0, th * 0.6), Color(0.36, 0.24, 0.16))
             draw_circle(Vector2(tx, 215.0 - th * 0.65), 16.0, mid_col)
-            draw_circle(Vector2(tx + 5, 215.0 - th * 0.55), 11.0, mid_col.lightened(0.1))
+            draw_circle(Vector2(tx + 5.0, 215.0 - th * 0.55), 11.0, mid_col.lightened(0.14))
 
-        # Partikel kunang-kunang / cahaya alam melayang
-        for i in range(14):
-            var fx: float = fposmod(float(i * 41) + sin(t + i) * 14.0, 480.0)
-            var fy: float = 40.0 + fposmod(float(i * 29) + cos(t * 0.8 + i) * 12.0, 125.0)
-            draw_rect(Rect2(fx, fy, 2, 2), neon_col * Color(1, 1, 1, 0.8))
+        for i in range(12):
+            var fx: float = fposmod(float(i * 41) + sin(t + float(i)) * 14.0, 480.0)
+            var fy: float = 36.0 + fposmod(float(i * 29) + cos(t * 0.8 + float(i)) * 12.0, 100.0)
+            draw_rect(Rect2(fx, fy, 2, 2), neon_col * Color(1, 1, 1, 0.78))
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -70,7 +70,6 @@ func _ready() -> void:
     scene_bg.theme = theme
     add_child(scene_bg)
 
-    # Potret Sugar Glider hasil kustomisasi pemain
     pip_portrait = AnimatedSprite2D.new()
     pip_portrait.sprite_frames = PixelArtLib.create_player_frames(GameManager.custom_glider)
     pip_portrait.play("glide" if is_outro else "idle")
@@ -78,15 +77,14 @@ func _ready() -> void:
     pip_portrait.scale = Vector2(3.6, 3.6)
     add_child(pip_portrait)
 
-    # Kotak Dialog Cerita di bawah
     var panel := PanelContainer.new()
-    panel.position = Vector2(18, 146)
-    panel.size = Vector2(444, 112)
+    panel.position = Vector2(18, 144)
+    panel.size = Vector2(444, 114)
     var st := StyleBoxFlat.new()
-    st.bg_color = Color(0.05, 0.08, 0.12, 0.92)
-    st.border_color = theme["neon"]
-    st.set_border_width_all(2)
-    st.set_corner_radius_all(6)
+    st.bg_color = Color(0.99, 0.99, 0.96, 0.96)
+    st.border_color = theme["ui_header"]
+    st.set_border_width_all(3)
+    st.set_corner_radius_all(8)
     st.set_content_margin_all(10)
     panel.add_theme_stylebox_override("panel", st)
     add_child(panel)
@@ -100,12 +98,12 @@ func _ready() -> void:
     title_lbl.text = str(story_data["outro_title"] if is_outro else story_data["intro_title"])
     title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     title_lbl.add_theme_font_size_override("font_size", 10)
-    title_lbl.add_theme_color_override("font_color", theme["neon"])
+    title_lbl.add_theme_color_override("font_color", theme["ui_header"])
     top_row.add_child(title_lbl)
 
     page_lbl = Label.new()
     page_lbl.add_theme_font_size_override("font_size", 9)
-    page_lbl.add_theme_color_override("font_color", theme["accent"])
+    page_lbl.add_theme_color_override("font_color", theme["ui_border"])
     top_row.add_child(page_lbl)
     vbox.add_child(top_row)
 
@@ -113,7 +111,7 @@ func _ready() -> void:
     dialog_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
     dialog_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
     dialog_lbl.add_theme_font_size_override("font_size", 10)
-    dialog_lbl.add_theme_color_override("font_color", Color(0.95, 0.97, 1.0))
+    dialog_lbl.add_theme_color_override("font_color", Color(0.14, 0.22, 0.22))
     vbox.add_child(dialog_lbl)
 
     var btn_row := HBoxContainer.new()
@@ -122,21 +120,24 @@ func _ready() -> void:
 
     var skip_btn := Button.new()
     skip_btn.text = "Lewati ⏭"
+    skip_btn.custom_minimum_size = Vector2(76, 22)
     skip_btn.add_theme_font_size_override("font_size", 9)
-    skip_btn.pressed.connect(func():
-        AudioManager.play_sfx("click")
-        emit_signal("story_finished")
-    )
+    skip_btn.pressed.connect(_on_skip)
     btn_row.add_child(skip_btn)
 
     next_btn = Button.new()
     next_btn.text = "Lanjut ▶"
+    next_btn.custom_minimum_size = Vector2(88, 22)
     next_btn.add_theme_font_size_override("font_size", 9)
     next_btn.pressed.connect(_on_advance)
     btn_row.add_child(next_btn)
     vbox.add_child(btn_row)
 
     _show_current_line()
+
+func _on_skip() -> void:
+    AudioManager.play_sfx("click")
+    emit_signal("story_finished")
 
 func _show_current_line() -> void:
     shown_chars = 0.0

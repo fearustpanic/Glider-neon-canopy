@@ -665,3 +665,110 @@ static func create_wind_ring_texture(neon_col: Color) -> ImageTexture:
         "..cchhhhcc..",
         "....cccc...."
     ], {"c": neon_col})
+
+static func create_touch_button_texture(icon_name: String, bg_col: Color, pressed: bool = false) -> ImageTexture:
+    var sz: int = 36
+    var img := Image.create_empty(sz, sz, false, Image.FORMAT_RGBA8)
+    var cx: float = float(sz - 1) * 0.5
+    var cy: float = float(sz - 1) * 0.5
+    var rad: float = 16.5
+    var fill_col: Color = bg_col.darkened(0.18) if pressed else bg_col
+    fill_col.a = 0.84 if pressed else 0.66
+    var rim_col := Color(1.0, 1.0, 1.0, 0.92 if pressed else 0.78)
+    var shadow_col := Color(0.08, 0.12, 0.18, 0.45)
+
+    for y in range(sz):
+        for x in range(sz):
+            var dx: float = float(x) - cx
+            var dy: float = float(y) - cy
+            var dist: float = sqrt(dx * dx + dy * dy)
+            if dist <= rad:
+                if dist >= rad - 1.8:
+                    img.set_pixel(x, y, rim_col)
+                elif dy > 9.0:
+                    img.set_pixel(x, y, fill_col.darkened(0.14))
+                else:
+                    img.set_pixel(x, y, fill_col)
+            elif dist <= rad + 1.2 and dy > 0.0:
+                img.set_pixel(x, y, shadow_col)
+
+    var icon_rows: Array = []
+    match icon_name:
+        "left":
+            icon_rows = [
+                ".....hh...",
+                "....hhh...",
+                "...hhhh...",
+                "..hhhhhhh.",
+                ".hhhhhhhh.",
+                "..hhhhhhh.",
+                "...hhhh...",
+                "....hhh...",
+                ".....hh..."
+            ]
+        "right":
+            icon_rows = [
+                "...hh.....",
+                "...hhh....",
+                "...hhhh...",
+                ".hhhhhhh..",
+                ".hhhhhhhh.",
+                ".hhhhhhh..",
+                "...hhhh...",
+                "...hhh....",
+                "...hh....."
+            ]
+        "jump":
+            icon_rows = [
+                "....hh....",
+                "...hhhh...",
+                "..hhhhhh..",
+                ".hhhhhhhh.",
+                "hhh.hh.hhh",
+                "....hh....",
+                "....hh....",
+                "....hh....",
+                "...hhhh..."
+            ]
+        "dash":
+            icon_rows = [
+                "....hhhh..",
+                "...hhhh...",
+                "..hhhh....",
+                ".hhhhhhhh.",
+                "..hhhhhh..",
+                "....hhhh..",
+                "...hhhh...",
+                "..hhh.....",
+                ".hh......."
+            ]
+        "dive":
+            icon_rows = [
+                "...hhhh...",
+                "....hh....",
+                "....hh....",
+                "....hh....",
+                "hhh.hh.hhh",
+                ".hhhhhhhh.",
+                "..hhhhhh..",
+                "...hhhh...",
+                "....hh...."
+            ]
+
+    var ih: int = icon_rows.size()
+    if ih > 0:
+        var iw: int = str(icon_rows[0]).length()
+        var ox: int = int((sz - iw * 2) / 2)
+        var oy: int = int((sz - ih * 2) / 2) + (1 if pressed else 0)
+        for ry in range(ih):
+            var line: String = str(icon_rows[ry])
+            for rx in range(line.length()):
+                if line.substr(rx, 1) == "h":
+                    for dy2 in range(2):
+                        for dx2 in range(2):
+                            var px: int = ox + rx * 2 + dx2
+                            var py: int = oy + ry * 2 + dy2
+                            if px >= 0 and px < sz and py >= 0 and py < sz:
+                                img.set_pixel(px, py, Color(1.0, 1.0, 1.0, 0.96))
+
+    return ImageTexture.create_from_image(img)

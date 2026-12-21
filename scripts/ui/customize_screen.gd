@@ -8,14 +8,13 @@ var preview_sprite: AnimatedSprite2D
 var preview_anim: String = "idle"
 var pickers: Dictionary = {}
 var acc_buttons: Dictionary = {}
-var status_lbl: Label
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
     var bg := ColorRect.new()
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    bg.color = Color(0.07, 0.14, 0.18)
+    bg.color = Color(0.89, 0.96, 0.92)
     add_child(bg)
 
     var margin := MarginContainer.new()
@@ -30,27 +29,19 @@ func _ready() -> void:
     root_v.add_theme_constant_override("separation", 6)
     margin.add_child(root_v)
 
-    # Header
     var header := HBoxContainer.new()
     var title := Label.new()
-    title.text = "🎨 KUSTOMISASI SUGAR GLIDER (PIP)"
-    title.add_theme_font_size_override("font_size", 12)
-    title.add_theme_color_override("font_color", Color(0.55, 0.98, 0.72))
+    title.text = "🎨 WARNAI & HIAS PIP"
+    title.add_theme_font_size_override("font_size", 13)
+    title.add_theme_color_override("font_color", Color(0.14, 0.36, 0.26))
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     header.add_child(title)
 
-    var done_btn := Button.new()
-    done_btn.text = "✔ SIMPAN & KEMBALI"
-    done_btn.add_theme_font_size_override("font_size", 9)
-    done_btn.pressed.connect(func():
-        AudioManager.play_sfx("click")
-        GameManager.save_custom()
-        emit_signal("back_pressed")
-    )
+    var done_btn := _flat_btn("✔ SIMPAN & KEMBALI", Color(0.18, 0.56, 0.38), Color.WHITE)
+    done_btn.pressed.connect(_on_done)
     header.add_child(done_btn)
     root_v.add_child(header)
 
-    # Isi 2 Kolom: Kiri (Preview + Preset), Kanan (Color Pickers + Aksesoris)
     var body := HBoxContainer.new()
     body.size_flags_vertical = Control.SIZE_EXPAND_FILL
     body.add_theme_constant_override("separation", 10)
@@ -58,17 +49,17 @@ func _ready() -> void:
 
     # --- KOLOM KIRI ---
     var left_v := VBoxContainer.new()
-    left_v.custom_minimum_size = Vector2(155, 0)
-    left_v.add_theme_constant_override("separation", 6)
+    left_v.custom_minimum_size = Vector2(156, 0)
+    left_v.add_theme_constant_override("separation", 5)
     body.add_child(left_v)
 
     var stage_panel := PanelContainer.new()
-    stage_panel.custom_minimum_size = Vector2(150, 108)
+    stage_panel.custom_minimum_size = Vector2(152, 108)
     var st := StyleBoxFlat.new()
-    st.bg_color = Color(0.11, 0.24, 0.28)
-    st.border_color = Color(0.55, 0.98, 0.72)
+    st.bg_color = Color(0.76, 0.90, 0.95)
+    st.border_color = Color(0.24, 0.58, 0.44)
     st.set_border_width_all(2)
-    st.set_corner_radius_all(6)
+    st.set_corner_radius_all(8)
     stage_panel.add_theme_stylebox_override("panel", st)
     left_v.add_child(stage_panel)
 
@@ -81,26 +72,19 @@ func _ready() -> void:
     preview_sprite.scale = Vector2(4.0, 4.0)
     stage_holder.add_child(preview_sprite)
 
-    # Tombol ganti pose preview
     var pose_row := HBoxContainer.new()
     pose_row.add_theme_constant_override("separation", 4)
     for anim_name in ["idle", "run", "glide"]:
-        var pb := Button.new()
-        pb.text = anim_name.capitalize()
+        var pb := _flat_btn(anim_name.capitalize(), Color(0.99, 0.99, 0.96), Color(0.14, 0.28, 0.24))
         pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        pb.add_theme_font_size_override("font_size", 8)
-        pb.pressed.connect(func():
-            AudioManager.play_sfx("click")
-            preview_anim = anim_name
-            preview_sprite.play(preview_anim)
-        )
+        pb.pressed.connect(_on_pose_pressed.bind(anim_name))
         pose_row.add_child(pb)
     left_v.add_child(pose_row)
 
     var preset_lbl := Label.new()
     preset_lbl.text = "Preset Warna Alami:"
     preset_lbl.add_theme_font_size_override("font_size", 9)
-    preset_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+    preset_lbl.add_theme_color_override("font_color", Color(0.16, 0.36, 0.28))
     left_v.add_child(preset_lbl)
 
     var preset_grid := GridContainer.new()
@@ -110,32 +94,32 @@ func _ready() -> void:
     left_v.add_child(preset_grid)
 
     for p in GameManager.MORPH_PRESETS:
-        var pbtn := Button.new()
-        pbtn.text = str(p["name"])
+        var pbtn := _flat_btn(str(p["name"]), Color(0.99, 0.99, 0.96), Color(0.16, 0.24, 0.24))
         pbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         pbtn.add_theme_font_size_override("font_size", 7)
-        pbtn.pressed.connect(func():
-            AudioManager.play_sfx("chip")
-            GameManager.custom_glider["fur"] = str(p["fur"])
-            GameManager.custom_glider["belly"] = str(p["belly"])
-            GameManager.custom_glider["stripe"] = str(p["stripe"])
-            GameManager.custom_glider["ear"] = str(p["ear"])
-            GameManager.custom_glider["glow"] = str(p["glow"])
-            GameManager.save_custom()
-            _sync_ui_from_config()
-        )
+        pbtn.pressed.connect(_on_preset_pressed.bind(p))
         preset_grid.add_child(pbtn)
 
     # --- KOLOM KANAN ---
+    var right_panel := PanelContainer.new()
+    right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var rst := StyleBoxFlat.new()
+    rst.bg_color = Color(0.99, 0.99, 0.96)
+    rst.border_color = Color(0.28, 0.62, 0.48)
+    rst.set_border_width_all(2)
+    rst.set_corner_radius_all(8)
+    rst.set_content_margin_all(8)
+    right_panel.add_theme_stylebox_override("panel", rst)
+    body.add_child(right_panel)
+
     var right_v := VBoxContainer.new()
-    right_v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     right_v.add_theme_constant_override("separation", 6)
-    body.add_child(right_v)
+    right_panel.add_child(right_v)
 
     var col_lbl := Label.new()
-    col_lbl.text = "Warnai Sendiri (Klik Kotak Warna):"
+    col_lbl.text = "Warnai Sendiri (Ketuk Kotak Warna):"
     col_lbl.add_theme_font_size_override("font_size", 9)
-    col_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+    col_lbl.add_theme_color_override("font_color", Color(0.16, 0.38, 0.28))
     right_v.add_child(col_lbl)
 
     var col_grid := GridContainer.new()
@@ -158,17 +142,14 @@ func _ready() -> void:
         l.text = str(item["label"])
         l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         l.add_theme_font_size_override("font_size", 8)
+        l.add_theme_color_override("font_color", Color(0.14, 0.24, 0.22))
         row.add_child(l)
 
         var picker := ColorPickerButton.new()
         picker.custom_minimum_size = Vector2(36, 18)
         picker.edit_alpha = false
         var key_name: String = str(item["key"])
-        picker.color_changed.connect(func(c: Color):
-            GameManager.custom_glider[key_name] = "#" + c.to_html(false)
-            GameManager.save_custom()
-            _refresh_preview()
-        )
+        picker.color_changed.connect(_on_color_picked.bind(key_name))
         pickers[key_name] = picker
         row.add_child(picker)
         col_grid.add_child(row)
@@ -176,7 +157,7 @@ func _ready() -> void:
     var acc_lbl := Label.new()
     acc_lbl.text = "Pilih Aksesoris Pip:"
     acc_lbl.add_theme_font_size_override("font_size", 9)
-    acc_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+    acc_lbl.add_theme_color_override("font_color", Color(0.16, 0.38, 0.28))
     right_v.add_child(acc_lbl)
 
     var acc_grid := GridContainer.new()
@@ -191,21 +172,60 @@ func _ready() -> void:
         abtn.text = str(a["name"])
         abtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         abtn.add_theme_font_size_override("font_size", 8)
-        abtn.pressed.connect(func():
-            AudioManager.play_sfx("click")
-            GameManager.custom_glider["accessory"] = aid
-            GameManager.save_custom()
-            _sync_ui_from_config()
-        )
+        abtn.pressed.connect(_on_acc_pressed.bind(aid))
         acc_buttons[aid] = abtn
         acc_grid.add_child(abtn)
 
-    status_lbl = Label.new()
-    status_lbl.text = "Tips: Semua warna & aksesoris otomatis tersimpan dan tampil di cerita & gameplay!"
-    status_lbl.add_theme_font_size_override("font_size", 8)
-    status_lbl.add_theme_color_override("font_color", Color(0.75, 0.92, 0.85))
-    root_v.add_child(status_lbl)
+    _sync_ui_from_config()
 
+func _flat_btn(txt: String, bg_col: Color, fg_col: Color) -> Button:
+    var b := Button.new()
+    b.text = txt
+    b.add_theme_font_size_override("font_size", 8)
+    b.add_theme_color_override("font_color", fg_col)
+    b.add_theme_color_override("font_hover_color", fg_col)
+    var st := StyleBoxFlat.new()
+    st.bg_color = bg_col
+    st.border_color = bg_col.darkened(0.22)
+    st.set_border_width_all(1)
+    st.set_corner_radius_all(5)
+    st.set_content_margin_all(4)
+    var hv := st.duplicate()
+    hv.bg_color = bg_col.darkened(0.08)
+    b.add_theme_stylebox_override("normal", st)
+    b.add_theme_stylebox_override("hover", hv)
+    b.add_theme_stylebox_override("pressed", hv)
+    return b
+
+func _on_done() -> void:
+    AudioManager.play_sfx("click")
+    GameManager.save_custom()
+    emit_signal("back_pressed")
+
+func _on_pose_pressed(anim_name: String) -> void:
+    AudioManager.play_sfx("click")
+    preview_anim = anim_name
+    preview_sprite.play(preview_anim)
+
+func _on_preset_pressed(p: Dictionary) -> void:
+    AudioManager.play_sfx("chip")
+    GameManager.custom_glider["fur"] = str(p["fur"])
+    GameManager.custom_glider["belly"] = str(p["belly"])
+    GameManager.custom_glider["stripe"] = str(p["stripe"])
+    GameManager.custom_glider["ear"] = str(p["ear"])
+    GameManager.custom_glider["glow"] = str(p["glow"])
+    GameManager.save_custom()
+    _sync_ui_from_config()
+
+func _on_color_picked(c: Color, key_name: String) -> void:
+    GameManager.custom_glider[key_name] = "#" + c.to_html(false)
+    GameManager.save_custom()
+    _refresh_preview()
+
+func _on_acc_pressed(aid: String) -> void:
+    AudioManager.play_sfx("click")
+    GameManager.custom_glider["accessory"] = aid
+    GameManager.save_custom()
     _sync_ui_from_config()
 
 func _sync_ui_from_config() -> void:
@@ -218,11 +238,14 @@ func _sync_ui_from_config() -> void:
         var b: Button = acc_buttons[aid]
         var active: bool = (aid == cur_acc)
         var st := StyleBoxFlat.new()
-        st.bg_color = Color(0.18, 0.44, 0.34) if active else Color(0.10, 0.14, 0.20)
-        st.border_color = Color(0.55, 0.98, 0.72) if active else Color(0.28, 0.34, 0.42)
+        st.bg_color = Color(0.18, 0.56, 0.38) if active else Color(0.92, 0.96, 0.94)
+        st.border_color = Color(0.10, 0.38, 0.26) if active else Color(0.68, 0.78, 0.74)
         st.set_border_width_all(1)
         st.set_corner_radius_all(4)
         b.add_theme_stylebox_override("normal", st)
+        b.add_theme_stylebox_override("hover", st)
+        b.add_theme_color_override("font_color", Color.WHITE if active else Color(0.14, 0.26, 0.22))
+        b.add_theme_color_override("font_hover_color", Color.WHITE if active else Color(0.14, 0.26, 0.22))
 
     _refresh_preview()
 

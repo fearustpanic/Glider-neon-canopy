@@ -45,6 +45,7 @@ var goal_portal: Area2D
 var goal_sprite: Sprite2D
 var goal_lock_lbl: Label
 var bg_layer: ParallaxNatureBG
+var mobile_layer: CanvasLayer
 
 # --- Latar Belakang Alam Super Berwarna ---
 class ParallaxNatureBG extends Node2D:
@@ -784,8 +785,8 @@ func _setup_environment() -> void:
     var env := Environment.new()
     env.background_mode = Environment.BG_CANVAS
     env.glow_enabled = true
-    env.glow_intensity = 0.40
-    env.glow_bloom = 0.16
+    env.glow_intensity = 0.22
+    env.glow_bloom = 0.08
     env.glow_hdr_threshold = 0.95
     env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
     we.environment = env
@@ -1288,71 +1289,92 @@ func _setup_hud() -> void:
     var cl := CanvasLayer.new()
     cl.layer = 10
 
+    # Bar Atas dengan Pill Latar Semi-Transparan agar teks selalu jelas di atas langit terang
+    var top_panel := PanelContainer.new()
+    top_panel.position = Vector2(6, 5)
+    top_panel.size = Vector2(404, 20)
+    var tpst := StyleBoxFlat.new()
+    tpst.bg_color = Color(0.10, 0.18, 0.22, 0.68)
+    tpst.set_corner_radius_all(5)
+    tpst.set_content_margin_all(3)
+    top_panel.add_theme_stylebox_override("panel", tpst)
+    cl.add_child(top_panel)
+
     var top_bar := HBoxContainer.new()
-    top_bar.position = Vector2(8, 5)
-    top_bar.size = Vector2(464, 18)
     top_bar.add_theme_constant_override("separation", 8)
+    top_panel.add_child(top_bar)
 
     hud_info = Label.new()
     hud_info.add_theme_font_size_override("font_size", 9)
-    hud_info.add_theme_color_override("font_color", theme["neon"])
-    hud_info.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-    hud_info.add_theme_constant_override("shadow_offset_x", 1)
-    hud_info.add_theme_constant_override("shadow_offset_y", 1)
+    hud_info.add_theme_color_override("font_color", Color(0.95, 1.0, 0.96))
     top_bar.add_child(hud_info)
 
     hud_hp = Label.new()
     hud_hp.add_theme_font_size_override("font_size", 9)
-    hud_hp.add_theme_color_override("font_color", Color(1.0, 0.30, 0.52))
-    hud_hp.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-    hud_hp.add_theme_constant_override("shadow_offset_x", 1)
-    hud_hp.add_theme_constant_override("shadow_offset_y", 1)
+    hud_hp.add_theme_color_override("font_color", Color(1.0, 0.48, 0.58))
     top_bar.add_child(hud_hp)
 
     hud_key = Label.new()
     hud_key.add_theme_font_size_override("font_size", 9)
-    hud_key.add_theme_color_override("font_color", Color(1.0, 0.90, 0.25))
-    hud_key.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-    hud_key.add_theme_constant_override("shadow_offset_x", 1)
-    hud_key.add_theme_constant_override("shadow_offset_y", 1)
+    hud_key.add_theme_color_override("font_color", Color(1.0, 0.92, 0.40))
     top_bar.add_child(hud_key)
 
     hud_stats = Label.new()
     hud_stats.add_theme_font_size_override("font_size", 9)
+    hud_stats.add_theme_color_override("font_color", Color.WHITE)
     hud_stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     hud_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-    hud_stats.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-    hud_stats.add_theme_constant_override("shadow_offset_x", 1)
-    hud_stats.add_theme_constant_override("shadow_offset_y", 1)
     top_bar.add_child(hud_stats)
-    cl.add_child(top_bar)
 
-    # Baris HUD kedua: Stamina Meluncur + Status Air Dash + Combo
+    # Tombol Sentuh Ulang (↻) dan Menu (☰) di pojok kanan atas untuk Mobile & PC
+    var util_row := HBoxContainer.new()
+    util_row.position = Vector2(414, 5)
+    util_row.size = Vector2(60, 20)
+    util_row.add_theme_constant_override("separation", 4)
+    cl.add_child(util_row)
+
+    var hud_retry := _make_hud_icon_btn("↻")
+    hud_retry.pressed.connect(_on_retry_pressed)
+    util_row.add_child(hud_retry)
+
+    var hud_menu := _make_hud_icon_btn("☰")
+    hud_menu.pressed.connect(_on_menu_pressed)
+    util_row.add_child(hud_menu)
+
+    # Baris HUD kedua: Stamina Sayap + Status Dash + Combo
     var sub_bar := HBoxContainer.new()
-    sub_bar.position = Vector2(8, 20)
+    sub_bar.position = Vector2(8, 28)
     sub_bar.size = Vector2(464, 14)
-    sub_bar.add_theme_constant_override("separation", 8)
+    sub_bar.add_theme_constant_override("separation", 6)
 
     var stam_lbl := Label.new()
-    stam_lbl.text = "SAYAP:"
-    stam_lbl.add_theme_font_size_override("font_size", 8)
-    stam_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+    stam_lbl.text = "SAYAP"
+    stam_lbl.add_theme_font_size_override("font_size", 7)
+    stam_lbl.add_theme_color_override("font_color", Color.WHITE)
+    stam_lbl.add_theme_color_override("font_shadow_color", Color(0.05, 0.10, 0.14, 0.85))
     stam_lbl.add_theme_constant_override("shadow_offset_x", 1)
     stam_lbl.add_theme_constant_override("shadow_offset_y", 1)
     sub_bar.add_child(stam_lbl)
 
     stamina_bar = ProgressBar.new()
-    stamina_bar.custom_minimum_size = Vector2(78, 8)
+    stamina_bar.custom_minimum_size = Vector2(72, 8)
     stamina_bar.max_value = 100.0
     stamina_bar.value = 100.0
     stamina_bar.show_percentage = false
+    var s_bg := StyleBoxFlat.new()
+    s_bg.bg_color = Color(0.10, 0.18, 0.22, 0.65)
+    s_bg.set_corner_radius_all(3)
+    var s_fill := StyleBoxFlat.new()
+    s_fill.bg_color = Color(0.32, 0.88, 0.68)
+    s_fill.set_corner_radius_all(3)
+    stamina_bar.add_theme_stylebox_override("background", s_bg)
+    stamina_bar.add_theme_stylebox_override("fill", s_fill)
     sub_bar.add_child(stamina_bar)
 
     hud_dash = Label.new()
-    hud_dash.text = "⚡ DASH SIAP"
+    hud_dash.text = "⚡ SIAP"
     hud_dash.add_theme_font_size_override("font_size", 8)
-    hud_dash.add_theme_color_override("font_color", Color(0.45, 1.0, 0.95))
-    hud_dash.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+    hud_dash.add_theme_color_override("font_shadow_color", Color(0.05, 0.10, 0.14, 0.85))
     hud_dash.add_theme_constant_override("shadow_offset_x", 1)
     hud_dash.add_theme_constant_override("shadow_offset_y", 1)
     sub_bar.add_child(hud_dash)
@@ -1362,69 +1384,60 @@ func _setup_hud() -> void:
     hud_combo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     hud_combo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
     hud_combo.add_theme_font_size_override("font_size", 10)
-    hud_combo.add_theme_color_override("font_color", Color(1.0, 0.78, 0.22))
-    hud_combo.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+    hud_combo.add_theme_color_override("font_color", Color(1.0, 0.88, 0.30))
+    hud_combo.add_theme_color_override("font_shadow_color", Color(0.12, 0.08, 0.02, 0.85))
     hud_combo.add_theme_constant_override("shadow_offset_x", 1)
     hud_combo.add_theme_constant_override("shadow_offset_y", 1)
     sub_bar.add_child(hud_combo)
     cl.add_child(sub_bar)
 
-    # Banner Notifikasi Dinamis (Musuh Baru / Kunci / Tips)
+    # Banner Notifikasi Singkat (Hanya untuk musuh baru atau kunci)
     debut_panel = PanelContainer.new()
     debut_panel.visible = false
-    debut_panel.position = Vector2(64, 36)
-    debut_panel.size = Vector2(352, 24)
+    debut_panel.position = Vector2(74, 44)
+    debut_panel.size = Vector2(332, 22)
     var dst := StyleBoxFlat.new()
-    dst.bg_color = Color(0.06, 0.08, 0.14, 0.90)
-    dst.border_color = theme["accent2"]
-    dst.set_border_width_all(1)
-    dst.set_corner_radius_all(5)
-    dst.set_content_margin_all(4)
+    dst.bg_color = Color(0.99, 0.99, 0.96, 0.94)
+    dst.border_color = theme["ui_header"]
+    dst.set_border_width_all(2)
+    dst.set_corner_radius_all(6)
+    dst.set_content_margin_all(3)
     debut_panel.add_theme_stylebox_override("panel", dst)
 
     debut_lbl = Label.new()
     debut_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     debut_lbl.add_theme_font_size_override("font_size", 8)
-    debut_lbl.add_theme_color_override("font_color", Color(1.0, 0.94, 0.45))
+    debut_lbl.add_theme_color_override("font_color", theme["ui_text"])
     debut_panel.add_child(debut_lbl)
     cl.add_child(debut_panel)
 
     var debut: Dictionary = GameManager.get_debut_enemy(chapter_num, level_num)
     if not debut.is_empty():
         var active_count: int = GameManager.get_unlocked_enemies(chapter_num, level_num).size()
-        show_banner("⚠ RINTANGAN BARU (%d/5): %s — %s" % [active_count, str(debut["name"]), str(debut["tip"])], 4.8)
+        show_banner("✨ Rintangan Baru (%d/5): %s — %s" % [active_count, str(debut["name"]), str(debut["tip"])], 4.2)
     elif needs_key:
-        show_banner("🔑 MISI: Cari Kunci Alam di jalur atas untuk membuka Gerbang Finish!", 4.5)
-
-    var hint := Label.new()
-    hint.text = "A/D: Lari | SPASI: Lompat/Meluncur | SHIFT/X: Dash Serang | S: Tukik | R: Ulang"
-    hint.position = Vector2(8, 255)
-    hint.add_theme_font_size_override("font_size", 7)
-    hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.88))
-    hint.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-    hint.add_theme_constant_override("shadow_offset_x", 1)
-    hint.add_theme_constant_override("shadow_offset_y", 1)
-    cl.add_child(hint)
+        show_banner("🔑 Ambil Kunci Emas di jalur atas untuk membuka Gerbang!", 4.0)
 
     if chapter_num == 5 and level_num == 20:
         boss_bar = ProgressBar.new()
-        boss_bar.position = Vector2(140, 36)
+        boss_bar.position = Vector2(140, 44)
         boss_bar.size = Vector2(200, 10)
         boss_bar.max_value = 8
         boss_bar.value = 8
         boss_bar.show_percentage = false
         cl.add_child(boss_bar)
 
+    # Popup Menang / Kalah (Krem Bersih Ramah Mata)
     popup_panel = PanelContainer.new()
     popup_panel.visible = false
-    popup_panel.position = Vector2(120, 56)
-    popup_panel.size = Vector2(240, 152)
+    popup_panel.position = Vector2(114, 52)
+    popup_panel.size = Vector2(252, 160)
 
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.05, 0.08, 0.12, 0.94)
-    style.border_color = theme["neon"]
-    style.set_border_width_all(2)
-    style.set_corner_radius_all(6)
+    style.bg_color = Color(0.99, 0.99, 0.96, 0.97)
+    style.border_color = theme["ui_header"]
+    style.set_border_width_all(3)
+    style.set_corner_radius_all(10)
     style.set_content_margin_all(12)
     popup_panel.add_theme_stylebox_override("panel", style)
 
@@ -1435,18 +1448,19 @@ func _setup_hud() -> void:
     popup_title = Label.new()
     popup_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     popup_title.add_theme_font_size_override("font_size", 12)
-    popup_title.add_theme_color_override("font_color", theme["neon"])
+    popup_title.add_theme_color_override("font_color", theme["ui_header"])
     vbox.add_child(popup_title)
 
     popup_stars = Label.new()
     popup_stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    popup_stars.add_theme_font_size_override("font_size", 18)
-    popup_stars.add_theme_color_override("font_color", Color(1.0, 0.88, 0.2))
+    popup_stars.add_theme_font_size_override("font_size", 20)
+    popup_stars.add_theme_color_override("font_color", Color(0.92, 0.66, 0.08))
     vbox.add_child(popup_stars)
 
     popup_desc = Label.new()
     popup_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     popup_desc.add_theme_font_size_override("font_size", 9)
+    popup_desc.add_theme_color_override("font_color", theme["ui_text"])
     popup_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
     vbox.add_child(popup_desc)
 
@@ -1456,16 +1470,19 @@ func _setup_hud() -> void:
 
     next_btn = Button.new()
     next_btn.text = "Lanjut >>"
+    next_btn.custom_minimum_size = Vector2(76, 24)
     next_btn.pressed.connect(_on_next_pressed)
     btn_row.add_child(next_btn)
 
     var retry_btn := Button.new()
     retry_btn.text = "Ulang"
+    retry_btn.custom_minimum_size = Vector2(58, 24)
     retry_btn.pressed.connect(_on_retry_pressed)
     btn_row.add_child(retry_btn)
 
     var menu_btn := Button.new()
     menu_btn.text = "Menu"
+    menu_btn.custom_minimum_size = Vector2(58, 24)
     menu_btn.pressed.connect(_on_menu_pressed)
     btn_row.add_child(menu_btn)
 
@@ -1474,12 +1491,57 @@ func _setup_hud() -> void:
     cl.add_child(popup_panel)
     add_child(cl)
 
+    _setup_mobile_controls()
+
+func _make_hud_icon_btn(txt: String) -> Button:
+    var b := Button.new()
+    b.text = txt
+    b.custom_minimum_size = Vector2(26, 20)
+    b.add_theme_font_size_override("font_size", 10)
+    b.add_theme_color_override("font_color", Color.WHITE)
+    var st := StyleBoxFlat.new()
+    st.bg_color = Color(0.10, 0.18, 0.22, 0.72)
+    st.border_color = Color(1.0, 1.0, 1.0, 0.5)
+    st.set_border_width_all(1)
+    st.set_corner_radius_all(5)
+    b.add_theme_stylebox_override("normal", st)
+    b.add_theme_stylebox_override("hover", st)
+    b.add_theme_stylebox_override("pressed", st)
+    return b
+
+func _setup_mobile_controls() -> void:
+    mobile_layer = CanvasLayer.new()
+    mobile_layer.layer = 12
+    mobile_layer.visible = AudioManager.show_touch_controls
+
+    # Kiri Bawah: Tombol Kiri & Kanan (passby_press=true agar jari anak mudah geser)
+    _add_touch_btn("left", "move_left", Vector2(12, 214), 1.25, Color(0.22, 0.56, 0.76), true)
+    _add_touch_btn("right", "move_right", Vector2(64, 214), 1.25, Color(0.22, 0.56, 0.76), true)
+
+    # Kanan Bawah: Lompat/Meluncur (paling besar), Dash (kiri), Tukik (atas)
+    _add_touch_btn("jump", "jump", Vector2(416, 206), 1.42, Color(0.22, 0.68, 0.44), false)
+    _add_touch_btn("dash", "dash", Vector2(364, 218), 1.15, Color(0.90, 0.56, 0.18), false)
+    _add_touch_btn("dive", "dive", Vector2(424, 158), 1.08, Color(0.76, 0.36, 0.56), false)
+
+    add_child(mobile_layer)
+
+func _add_touch_btn(icon: String, action_name: String, pos: Vector2, btn_scale: float, col: Color, passby: bool) -> void:
+    var tb := TouchScreenButton.new()
+    tb.texture_normal = PixelArtLib.create_touch_button_texture(icon, col, false)
+    tb.texture_pressed = PixelArtLib.create_touch_button_texture(icon, col, true)
+    tb.action = action_name
+    tb.position = pos
+    tb.scale = Vector2(btn_scale, btn_scale)
+    tb.passby_press = passby
+    tb.visibility_mode = TouchScreenButton.VISIBILITY_ALWAYS
+    mobile_layer.add_child(tb)
+
 func _on_stamina_changed(val: float, dash_ready: bool) -> void:
     if stamina_bar:
         stamina_bar.value = val
     if hud_dash:
-        hud_dash.text = "⚡ DASH SIAP" if dash_ready else "⚡ DASH ..."
-        hud_dash.add_theme_color_override("font_color", Color(0.45, 1.0, 0.95) if dash_ready else Color(0.6, 0.65, 0.72))
+        hud_dash.text = "⚡ DASH SIAP" if dash_ready else "⚡ ..."
+        hud_dash.add_theme_color_override("font_color", Color(1.0, 0.94, 0.45) if dash_ready else Color(0.78, 0.82, 0.86))
 
 func _on_retry_pressed() -> void:
     AudioManager.play_sfx("click")
@@ -1495,10 +1557,10 @@ func _update_hud(hp_val: int) -> void:
     hud_info.text = "CH %d-%02d" % [chapter_num, level_num]
     hud_hp.text = "♥".repeat(maxi(0, hp_val))
     if needs_key:
-        hud_key.text = "🔑 OK" if has_key else "🔒 CARI KUNCI"
+        hud_key.text = "🔑 OK" if has_key else "🔒 KUNCI"
     else:
         hud_key.text = ""
-    hud_stats.text = "NEKTAR %d/%d | %.1fs/%.0fs" % [collected_chips, total_chips, elapsed_time, par_time]
+    hud_stats.text = "NEKTAR %d/%d | %.0fs" % [collected_chips, total_chips, elapsed_time]
 
 func _on_goal_reached(body) -> void:
     if level_finished or level_failed or not body.is_in_group("player"):
@@ -1508,6 +1570,8 @@ func _on_goal_reached(body) -> void:
         show_banner("🔒 Gerbang terkunci! Ambil Kunci Emas di jalur atas dulu!", 3.0)
         return
     level_finished = true
+    if mobile_layer:
+        mobile_layer.visible = false
     AudioManager.play_sfx("win")
 
     var stars: int = 1
@@ -1535,11 +1599,13 @@ func _on_player_died() -> void:
     if level_finished or level_failed:
         return
     level_failed = true
+    if mobile_layer:
+        mobile_layer.visible = false
     AudioManager.play_sfx("lose")
     popup_panel.visible = true
-    popup_title.text = "GAGAL (0 BINTANG)"
+    popup_title.text = "YAH, COBA LAGI!"
     popup_stars.text = "☆☆☆"
-    popup_desc.text = "Butuh minimal 1 Bintang untuk lanjut.\nTekan R atau Ulang untuk mencoba lagi."
+    popup_desc.text = "Butuh minimal 1 Bintang untuk lanjut.\nAyo coba lagi, kamu pasti bisa!"
     next_btn.visible = false
 
 func _on_next_pressed() -> void:

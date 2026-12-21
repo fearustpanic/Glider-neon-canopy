@@ -2,7 +2,7 @@
 config_version=5
 
 [application]
-config/name="Glider of the Neon Canopy"
+config/name="Glider of the Wild Canopy"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 
@@ -16,6 +16,10 @@ window/size/viewport_height=270
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
+window/handheld/orientation=0
+
+[input_devices]
+pointing/emulate_touch_from_mouse=true
 
 [rendering]
 textures/canvas_textures/default_texture_filter=0
