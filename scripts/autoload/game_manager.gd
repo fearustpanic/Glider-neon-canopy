@@ -9,138 +9,187 @@ const CHAPTER_THEMES := {
     1: {
         "name": "Taman Botani Kota",
         "season": "Musim Semi",
-        "sky_top": Color(0.10, 0.20, 0.36),
-        "sky_bot": Color(0.24, 0.45, 0.52),
-        "neon": Color(0.55, 0.98, 0.65),
-        "accent": Color(1.0, 0.62, 0.78),
-        "tile_base": Color(0.26, 0.21, 0.16),
-        "tile_edge": Color(0.32, 0.78, 0.38),
-        "hill_far": Color(0.14, 0.28, 0.34),
-        "hill_mid": Color(0.11, 0.30, 0.22),
+        "sky_top": Color(0.16, 0.44, 0.78),
+        "sky_mid": Color(0.36, 0.74, 0.88),
+        "sky_bot": Color(0.95, 0.76, 0.84),
+        "neon": Color(0.32, 0.96, 0.58),
+        "accent": Color(1.0, 0.42, 0.72),
+        "accent2": Color(1.0, 0.88, 0.24),
+        "tile_base": Color(0.42, 0.29, 0.20),
+        "tile_edge": Color(0.28, 0.86, 0.36),
+        "hill_far": Color(0.24, 0.54, 0.64),
+        "hill_mid": Color(0.16, 0.52, 0.32),
         "weather": "petals",
         "crosswind": 0.0
     },
     2: {
         "name": "Hutan Hujan Bambu",
         "season": "Musim Hujan",
-        "sky_top": Color(0.06, 0.14, 0.20),
-        "sky_bot": Color(0.12, 0.30, 0.28),
-        "neon": Color(0.40, 0.96, 0.72),
-        "accent": Color(0.50, 0.85, 1.0),
-        "tile_base": Color(0.18, 0.22, 0.17),
-        "tile_edge": Color(0.24, 0.74, 0.45),
-        "hill_far": Color(0.08, 0.20, 0.22),
-        "hill_mid": Color(0.07, 0.24, 0.18),
+        "sky_top": Color(0.08, 0.32, 0.46),
+        "sky_mid": Color(0.14, 0.52, 0.54),
+        "sky_bot": Color(0.38, 0.82, 0.68),
+        "neon": Color(0.35, 1.0, 0.72),
+        "accent": Color(1.0, 0.48, 0.76),
+        "accent2": Color(0.35, 0.88, 1.0),
+        "tile_base": Color(0.24, 0.34, 0.24),
+        "tile_edge": Color(0.26, 0.88, 0.48),
+        "hill_far": Color(0.10, 0.40, 0.44),
+        "hill_mid": Color(0.10, 0.46, 0.30),
         "weather": "rain",
         "crosswind": -34.0
     },
     3: {
         "name": "Lembah Pohon Raksasa",
         "season": "Musim Panas",
-        "sky_top": Color(0.22, 0.16, 0.32),
-        "sky_bot": Color(0.68, 0.38, 0.22),
-        "neon": Color(1.0, 0.86, 0.35),
-        "accent": Color(1.0, 0.55, 0.22),
-        "tile_base": Color(0.30, 0.19, 0.12),
-        "tile_edge": Color(0.52, 0.78, 0.24),
-        "hill_far": Color(0.36, 0.22, 0.24),
-        "hill_mid": Color(0.22, 0.24, 0.14),
+        "sky_top": Color(0.30, 0.16, 0.52),
+        "sky_mid": Color(0.84, 0.32, 0.46),
+        "sky_bot": Color(1.0, 0.74, 0.30),
+        "neon": Color(1.0, 0.90, 0.28),
+        "accent": Color(1.0, 0.42, 0.22),
+        "accent2": Color(0.55, 0.95, 0.35),
+        "tile_base": Color(0.44, 0.25, 0.14),
+        "tile_edge": Color(0.52, 0.86, 0.22),
+        "hill_far": Color(0.56, 0.24, 0.40),
+        "hill_mid": Color(0.26, 0.44, 0.20),
         "weather": "sunmotes",
         "crosswind": 0.0
     },
     4: {
         "name": "Hutan Jamur & Maple",
         "season": "Musim Gugur",
-        "sky_top": Color(0.18, 0.09, 0.14),
-        "sky_bot": Color(0.45, 0.22, 0.14),
-        "neon": Color(1.0, 0.78, 0.30),
-        "accent": Color(0.95, 0.38, 0.22),
-        "tile_base": Color(0.25, 0.14, 0.11),
-        "tile_edge": Color(0.86, 0.40, 0.18),
-        "hill_far": Color(0.28, 0.13, 0.15),
-        "hill_mid": Color(0.22, 0.11, 0.09),
+        "sky_top": Color(0.26, 0.10, 0.34),
+        "sky_mid": Color(0.72, 0.22, 0.32),
+        "sky_bot": Color(0.98, 0.58, 0.24),
+        "neon": Color(0.38, 0.96, 0.92),
+        "accent": Color(1.0, 0.38, 0.20),
+        "accent2": Color(1.0, 0.82, 0.22),
+        "tile_base": Color(0.36, 0.18, 0.18),
+        "tile_edge": Color(0.96, 0.48, 0.18),
+        "hill_far": Color(0.46, 0.16, 0.28),
+        "hill_mid": Color(0.42, 0.18, 0.14),
         "weather": "leaves",
         "crosswind": 22.0
     },
     5: {
         "name": "Puncak Pinus Aurora",
         "season": "Musim Dingin",
-        "sky_top": Color(0.04, 0.09, 0.20),
-        "sky_bot": Color(0.14, 0.30, 0.42),
-        "neon": Color(0.45, 0.98, 0.88),
-        "accent": Color(0.75, 0.65, 1.0),
-        "tile_base": Color(0.18, 0.24, 0.34),
-        "tile_edge": Color(0.88, 0.96, 1.0),
-        "hill_far": Color(0.10, 0.18, 0.30),
-        "hill_mid": Color(0.12, 0.24, 0.32),
+        "sky_top": Color(0.06, 0.12, 0.32),
+        "sky_mid": Color(0.14, 0.30, 0.56),
+        "sky_bot": Color(0.42, 0.72, 0.88),
+        "neon": Color(0.32, 1.0, 0.84),
+        "accent": Color(0.96, 0.46, 0.88),
+        "accent2": Color(0.58, 0.88, 1.0),
+        "tile_base": Color(0.22, 0.34, 0.52),
+        "tile_edge": Color(0.92, 0.98, 1.0),
+        "hill_far": Color(0.18, 0.32, 0.54),
+        "hill_mid": Color(0.12, 0.38, 0.46),
         "weather": "snow",
         "crosswind": -42.0
     }
+}
+
+# 5 Musuh / Rintangan Unik per Chapter (terbuka bertahap di Lv 1, 4, 8, 12, 16)
+const CHAPTER_ENEMIES := {
+    1: [
+        {"id": "c1_bee", "name": "Tawon Taman", "kind": "patrol", "unlock": 1, "tip": "Injak dari atas!"},
+        {"id": "c1_rose", "name": "Semak Mawar Berduri", "kind": "hazard", "unlock": 4, "tip": "Lompati / meluncur!"},
+        {"id": "c1_frog", "name": "Katak Taman", "kind": "hopper", "unlock": 8, "tip": "Waspada lompatannya!"},
+        {"id": "c1_beetle", "name": "Kumbang Terbang", "kind": "air", "unlock": 12, "tip": "Meluncur & injak di udara!"},
+        {"id": "c1_flower", "name": "Bunga Kantong Semar", "kind": "shooter", "unlock": 16, "tip": "Hindari tembakan serbuk!", "proj_col": "#ff62b0"}
+    ],
+    2: [
+        {"id": "c2_crab", "name": "Kepiting Bambu", "kind": "patrol", "unlock": 1, "tip": "Cepat di tanah basah!"},
+        {"id": "c2_spike", "name": "Bambu Runcing", "kind": "hazard", "unlock": 4, "tip": "Tajam! Jangan diinjak!"},
+        {"id": "c2_spider", "name": "Laba-Laba Gantung", "kind": "hopper", "unlock": 8, "tip": "Naik-turun di jalur!"},
+        {"id": "c2_dragonfly", "name": "Capung Kilat", "kind": "air", "unlock": 12, "tip": "Terbang cepat di jurang!"},
+        {"id": "c2_dartfrog", "name": "Katak Panah Biru", "kind": "shooter", "unlock": 16, "tip": "Menembak gelembung racun!", "proj_col": "#44ff88"}
+    ],
+    3: [
+        {"id": "c3_ant", "name": "Semut Api Raksasa", "kind": "patrol", "unlock": 1, "tip": "Patroli agresif di dahan!"},
+        {"id": "c3_cactus", "name": "Kaktus Emas", "kind": "hazard", "unlock": 4, "tip": "Berduri tajam, lompati!"},
+        {"id": "c3_chameleon", "name": "Bunglon Lompat", "kind": "hopper", "unlock": 8, "tip": "Melompat tinggi mendadak!"},
+        {"id": "c3_crow", "name": "Gagak Senja", "kind": "air", "unlock": 12, "tip": "Menyapu udara senja!"},
+        {"id": "c3_sunflower", "name": "Bunga Surya", "kind": "shooter", "unlock": 16, "tip": "Menembak biji panas!", "proj_col": "#ffaa22"}
+    ],
+    4: [
+        {"id": "c4_snail", "name": "Siput Jamur Ungu", "kind": "patrol", "unlock": 1, "tip": "Injak cangkang jamurnya!"},
+        {"id": "c4_thornshroom", "name": "Jamur Berduri", "kind": "hazard", "unlock": 4, "tip": "Beracun! Lompati saja!"},
+        {"id": "c4_spore", "name": "Roh Spora Lompat", "kind": "hopper", "unlock": 8, "tip": "Memantul tinggi berirama!"},
+        {"id": "c4_bat", "name": "Kelelawar Maple", "kind": "air", "unlock": 12, "tip": "Terbang bergelombang cepat!"},
+        {"id": "c4_cannon", "name": "Jamur Meriam Spora", "kind": "shooter", "unlock": 16, "tip": "Hindari bola spora ungu!", "proj_col": "#d864ff"}
+    ],
+    5: [
+        {"id": "c5_icebug", "name": "Kumbang Kristal Es", "kind": "patrol", "unlock": 1, "tip": "Meluncur cepat di atas es!"},
+        {"id": "c5_icicle", "name": "Es Runcing Tajam", "kind": "hazard", "unlock": 4, "tip": "Kristal tajam, jangan disentuh!"},
+        {"id": "c5_snowslime", "name": "Bola Salju Lompat", "kind": "hopper", "unlock": 8, "tip": "Memantul kencang di salju!"},
+        {"id": "c5_hawk", "name": "Elang Salju", "kind": "air", "unlock": 12, "tip": "Mengincar dari langit aurora!"},
+        {"id": "c5_totem", "name": "Totem Kristal Es", "kind": "shooter", "unlock": 16, "tip": "Menembakkan serpihan es!", "proj_col": "#70f5ff"}
+    ]
 }
 
 const CHAPTER_STORIES := {
     1: {
         "intro_title": "CHAPTER 1: AWAL PETUALANGAN DI TAMAN BOTANI",
         "intro": [
-            "Di sudut tenang Taman Botani Kota, Pip tinggal di dahan Pohon Beringin Tua bersama kawanan kunang-kunang.",
-            "Malam ini, daun-daun Pohon Beringin mendadak layu. Burung Pelatuk tua bercerita bahwa Kristal Empat Musim di puncak alam sedang tertutup kabut beku.",
-            "Pip pun merentangkan selaput sayapnya! Misi pertama: kumpulkan Nektar Cahaya melintasi Taman Botani menuju gerbang hutan alam!"
+            "Di sudut cerah Taman Botani Kota, Pip tinggal di dahan Pohon Beringin Tua di antara bunga sakura dan kupu-kupu.",
+            "Pagi ini, daun-daun Pohon Beringin mendadak kehilangan kilaunya. Burung Pelatuk bercerita bahwa Kristal Empat Musim di puncak alam sedang tertutup kabut beku.",
+            "Pip merentangkan sayapnya! Waspadai 5 rintangan khas Taman Botani yang muncul makin menantang tiap levelnya!"
         ],
         "outro_title": "AKHIR CHAPTER 1: GERBANG ALAM TERBUKA",
         "outro": [
-            "Berhasil! Cahaya Nektar Musim Semi membuat bunga sakura di Taman Botani kembali mekar berkilau.",
+            "Berhasil! Cahaya Nektar Musim Semi membuat seluruh Taman Botani kembali mekar penuh warna.",
             "Gerbang kayu di ujung taman terbuka perlahan. Dari kejauhan terdengar gemuruh air terjun dan semilir kabut hijau Hutan Hujan Bambu.",
-            "Dengan penuh semangat, Pip meluncur meninggalkan taman kota menuju rimba bambu!"
+            "Dengan penuh semangat, Pip meluncur meninggalkan taman menuju rimba bambu!"
         ]
     },
     2: {
         "intro_title": "CHAPTER 2: MELINTASI HUTAN HUJAN BAMBU",
         "intro": [
-            "Rintik hujan menyambut Pip di Hutan Hujan Bambu. Daun-daun basah berkilau, sementara angin lembah bertiup dari arah tebing.",
-            "Hati-hati terhadap kawanan Tawon Hutan yang menjaga sari nektar, dan manfaatkan arus angin lembah untuk meluncur jauh!"
+            "Hujan segar dan air terjun berkilau menyambut Pip di Hutan Hujan Bambu. Angin lembah bertiup kencang dari tebing.",
+            "Kepiting Bambu, Bambu Runcing, Laba-Laba Gantung, Capung Kilat, hingga Katak Panah menjaga jalur rimba ini. Tetap waspada!"
         ],
         "outro_title": "AKHIR CHAPTER 2: PELANGI DI ATAS AIR TERJUN",
         "outro": [
-            "Hujan lebat akhirnya mereda dan pelangi melengkung indah di atas lembah bambu.",
-            "Sinar matahari keemasan menembus celah awan, memperlihatkan siluet pohon-pohon purba raksasa yang menjulang di ufuk timur.",
+            "Hujan lebat akhirnya mereda dan pelangi warna-warni melengkung di atas lembah bambu.",
+            "Sinar matahari senja menembus awan, memperlihatkan siluet pohon-pohon purba raksasa yang menjulang di ufuk timur.",
             "Perjalanan berlanjut menuju Lembah Pohon Raksasa!"
         ]
     },
     3: {
         "intro_title": "CHAPTER 3: TAJUK LEMBAH POHON RAKSASA",
         "intro": [
-            "Udara hangat musim panas menyelimuti Lembah Pohon Raksasa. Dahan-dahan tua di sini membentang tinggi di atas lautan awan.",
-            "Bunga pantul raksasa dan embusan angin hangat akan membantu Pip melesat melintasi jurang-jurang lebar di puncak kanopi!"
+            "Langit senja keemasan menyelimuti Lembah Pohon Raksasa. Dahan-dahan tua membentang tinggi di atas lautan awan warna-warni.",
+            "Manfaatkan bunga pantul dan angin hangat untuk melewati Semut Api, Kaktus Emas, Bunglon, Gagak Senja, dan Bunga Surya!"
         ],
-        "outro_title": "AKHIR CHAPTER 3: EMBUSSAN ANGIN GUGUR",
+        "outro_title": "AKHIR CHAPTER 3: EMBUSAN ANGIN GUGUR",
         "outro": [
-            "Dari puncak dahan tertinggi, Pip merasakan cahaya hangat telah terkumpul di kantong kecilnya.",
-            "Tiba-tiba angin musim gugur berembus membawa ratusan daun maple merah dan spora emas dari barat—tanda Hutan Jamur sudah di depan mata!"
+            "Dari puncak dahan tertinggi, cahaya hangat musim panas telah terkumpul di kantong kecil Pip.",
+            "Angin musim gugur berembus membawa ratusan daun maple merah-emas dari barat—tanda Hutan Jamur sudah di depan mata!"
         ]
     },
     4: {
         "intro_title": "CHAPTER 4: RAHASIA HUTAN JAMUR & MAPLE",
         "intro": [
-            "Daun maple merah-oranye gugur perlahan di Hutan Jamur. Jamur-jamur hutan berpendar lembut menerangi jalur rahasia di antara akar tua.",
-            "Angin gugur berembus ke depan membantu luncuran Pip. Satu tahap lagi sebelum mencapai puncak gunung bersalju!"
+            "Daun maple merah-oranye gugur di Hutan Jamur yang berpendar warna cyan dan ungu. Jalur rahasia membentang di antara akar tua.",
+            "Siput Jamur, Jamur Berduri, Roh Spora, Kelelawar Maple, dan Jamur Meriam menanti di sepanjang perjalanan menuju puncak bersalju!"
         ],
         "outro_title": "AKHIR CHAPTER 4: PANGGILAN AURORA",
         "outro": [
-            "Empat energi nektar musim kini berdenyut serempak memancarkan cahaya hangat!",
-            "Di utara, langit malam berubah hijau dan ungu oleh cahaya Aurora. Di sanalah Puncak Pinus berada—tempat sang Burung Hantu Badai menjaga Kristal Musim."
+            "Empat energi nektar musim kini berdenyut serempak memancarkan cahaya pelangi yang hangat!",
+            "Di utara, langit malam menari dengan warna hijau, cyan, dan ungu Aurora. Di sanalah Puncak Pinus berada—tempat Burung Hantu Badai menjaga Kristal Musim."
         ]
     },
     5: {
         "intro_title": "CHAPTER 5: PUNCAK PINUS AURORA",
         "intro": [
-            "Salju turun lembut di bawah tarian Aurora. Tebing-tebing di Puncak Pinus tertutup es licin yang tidak bisa dipanjat.",
-            "Gunakan seluruh keahlian meluncurmu untuk mencapai Level 20, tenangkan Burung Hantu Badai, dan pulihkan keseimbangan seluruh alam!"
+            "Salju turun lembut di bawah tarian Aurora yang berwarna-warni. Tebing-tebing es licin tidak bisa dipanjat.",
+            "Lewati 5 penjaga es Puncak Pinus hingga Level 20, tenangkan Burung Hantu Badai, dan pulihkan keseimbangan seluruh alam!"
         ],
         "outro_title": "TAMAT: HARMONI LIMA ALAM",
         "outro": [
             "Kutukan kabut dingin akhirnya pecah! Burung Hantu Badai kembali tenang dan membungkuk hormat pada keberanian Pip.",
-            "Kristal Empat Musim kembali bersinar terang, memancarkan gelombang kehidupan dari Puncak Aurora, Hutan Jamur, Lembah Pohon Raksasa, Hutan Bambu, hingga Taman Botani Kota.",
-            "Pip meluncur pulang di bawah sinar fajar yang hangat. Pohon Beringin Tua kembali mekar, dan seluruh penghuni alam merayakan kepulangan sang Penjelajah Sayap!"
+            "Kristal Empat Musim kembali bersinar terang, memancarkan warna kehidupan dari Puncak Aurora hingga Taman Botani Kota.",
+            "Pip meluncur pulang di bawah sinar fajar yang hangat. Seluruh penghuni lima alam merayakan kepulangan sang Penjelajah Sayap!"
         ]
     }
 }
@@ -245,6 +294,21 @@ func get_total_stars() -> int:
     for ch in range(1, TOTAL_CHAPTERS + 1):
         total += get_chapter_stars(ch)
     return total
+
+func get_unlocked_enemies(chapter: int, level: int) -> Array:
+    var res: Array = []
+    var list: Array = CHAPTER_ENEMIES[chapter]
+    for e in list:
+        if level >= int(e["unlock"]):
+            res.append(e)
+    return res
+
+func get_debut_enemy(chapter: int, level: int) -> Dictionary:
+    var list: Array = CHAPTER_ENEMIES[chapter]
+    for e in list:
+        if level == int(e["unlock"]):
+            return e
+    return {}
 
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)

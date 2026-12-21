@@ -160,6 +160,7 @@ func _build_all_sfx() -> void:
     sfx_cache["lose"] = _make_arpeggio([64, 60, 55], 0.16, "square", 0.35)
     sfx_cache["click"] = _make_sweep(0.05, 680.0, 940.0, "square", 0.28)
     sfx_cache["talk"] = _make_sweep(0.032, 520.0, 660.0, "tri", 0.16)
+    sfx_cache["shoot"] = _make_sweep(0.11, 560.0, 220.0, "square", 0.24)
 
 func _generate_bgm_track(track_key: String) -> AudioStreamWAV:
     var bpm: float = 128.0

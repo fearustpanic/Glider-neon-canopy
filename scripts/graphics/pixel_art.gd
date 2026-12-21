@@ -3,18 +3,23 @@ extends RefCounted
 
 const BASE_PALETTE := {
     ".": Color(0, 0, 0, 0),
-    "k": Color(0.11, 0.10, 0.15, 1),
-    "e": Color(0.05, 0.04, 0.08, 1),
+    "k": Color(0.10, 0.09, 0.14, 1),
+    "e": Color(0.04, 0.04, 0.08, 1),
     "h": Color(1.0, 1.0, 1.0, 1),
-    "r": Color(0.95, 0.24, 0.28, 1),
-    "y": Color(1.0, 0.88, 0.26, 1),
-    "l": Color(0.28, 0.84, 0.36, 1),
-    "L": Color(0.14, 0.56, 0.22, 1),
-    "o": Color(1.0, 0.54, 0.18, 1),
-    "b": Color(0.25, 0.62, 0.95, 1),
-    "m": Color(0.96, 0.42, 0.72, 1),
-    "a": Color(0.86, 0.82, 0.72, 1),
-    "n": Color(0.32, 0.22, 0.16, 1)
+    "r": Color(0.96, 0.22, 0.30, 1),
+    "y": Color(1.0, 0.90, 0.22, 1),
+    "l": Color(0.28, 0.88, 0.38, 1),
+    "L": Color(0.12, 0.56, 0.22, 1),
+    "o": Color(1.0, 0.52, 0.16, 1),
+    "b": Color(0.22, 0.64, 0.98, 1),
+    "B": Color(0.10, 0.30, 0.68, 1),
+    "c": Color(0.32, 0.98, 0.96, 1),
+    "m": Color(0.98, 0.38, 0.74, 1),
+    "v": Color(0.68, 0.32, 0.96, 1),
+    "V": Color(0.38, 0.14, 0.60, 1),
+    "a": Color(0.90, 0.86, 0.76, 1),
+    "n": Color(0.46, 0.28, 0.16, 1),
+    "i": Color(0.76, 0.96, 1.0, 1)
 }
 
 static func from_ascii_image(rows: Array, custom_palette: Dictionary = {}) -> Image:
@@ -59,56 +64,26 @@ static func _stamp_accessory(img: Image, acc_id: String, head_x: int, head_y: in
     match acc_id:
         "leaf_hat":
             oy = head_y - 3
-            overlay = [
-                "...kLk..",
-                "..kllLk.",
-                ".kllllk.",
-                "..kkkk.."
-            ]
+            overlay = ["...kLk..", "..kllLk.", ".kllllk.", "..kkkk.."]
         "flower_crown":
             oy = head_y - 2
-            overlay = [
-                ".m.y.m..",
-                "klmlmlk.",
-                ".kkkkk.."
-            ]
+            overlay = [".m.y.m..", "klmlmlk.", ".kkkkk.."]
         "mushroom_hat":
             oy = head_y - 4
-            overlay = [
-                "..krrk..",
-                ".krhrrk.",
-                "krrhrrrk",
-                "kaaaaaak"
-            ]
+            overlay = ["..krrk..", ".krhrrk.", "krrhrrrk", "kaaaaaak"]
         "crown":
             oy = head_y - 3
-            overlay = [
-                ".k.k.k..",
-                ".kykyk..",
-                ".kyryyk.",
-                ".kkkkk.."
-            ]
+            overlay = [".k.k.k..", ".kykyk..", ".kyryyk.", ".kkkkk.."]
         "ribbon":
             ox = head_x + 4
             oy = head_y - 2
-            overlay = [
-                "kmkmk",
-                ".kmk."
-            ]
+            overlay = ["kmkmk", ".kmk."]
         "goggles":
             oy = head_y + 1
-            overlay = [
-                "kbbkbbk",
-                "kbhkbhk",
-                ".kk.kk."
-            ]
+            overlay = ["kbbkbbk", "kbhkbhk", ".kk.kk."]
         "red_scarf":
             oy = neck_y
-            overlay = [
-                ".krrrrrk",
-                "krrkkrrk",
-                "krk....."
-            ]
+            overlay = [".krrrrrk", "krrkkrrk", "krk....."]
         _:
             return
 
@@ -136,7 +111,6 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
     if sf.has_animation("default"):
         sf.remove_animation("default")
 
-    # 20x18 Pixel Sugar Glider: mata bulat besar berkilau (e+h), garis dahi (d), telinga pink (p), ekor lebat
     var idle := _make_glider_tex([
         "....................",
         "....................",
@@ -221,7 +195,6 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
         "...................."
     ], pal, acc, 6, 3, 8)
 
-    # Pose Meluncur khas Sugar Glider: selaput sayap (patagium) lebar dengan tepian berkilau
     var glide := _make_glider_tex([
         "....................",
         "....................",
@@ -257,7 +230,306 @@ static func _add_anim(sf: SpriteFrames, anim_name: String, frames: Array, fps: f
     for tex in frames:
         sf.add_frame(anim_name, tex)
 
-# Koleksi Alam: Nektar / Buah Cahaya
+# 25 Sprite Musuh & Rintangan Unik (5 Chapter x 5 Musuh)
+static func create_enemy_texture(enemy_id: String) -> ImageTexture:
+    match enemy_id:
+        # --- CHAPTER 1: TAMAN BOTANI ---
+        "c1_bee":
+            return from_ascii([
+                "...khk.khk..",
+                "..khhhkhk...",
+                ".kkykykykk..",
+                "khykykykykk.",
+                "kkykykykykk.",
+                ".kkkykykyk..",
+                "....k..k...."
+            ])
+        "c1_rose":
+            return from_ascii([
+                "..kmmk..krrk",
+                ".kmyymkkryrk",
+                "kLkmmkLkrrkL",
+                "kllkkllkkllk",
+                "kLllLllLllLk",
+                "kLLkLLLLkLLk",
+                "kkkkkkkkkkkk"
+            ])
+        "c1_frog":
+            return from_ascii([
+                "..kllk.kllk.",
+                ".klhklklhkl.",
+                ".kllllllllk.",
+                "klllmmmmlllk",
+                "klllaaaalllk",
+                "kllk....kllk",
+                "kkk......kkk"
+            ])
+        "c1_beetle":
+            return from_ascii([
+                ".k..kkkk..k.",
+                "..kkbbbbkk..",
+                ".kbbhbbhbbk.",
+                "kbbbbbbbbbbk",
+                "kBbbbbbbbbBk",
+                ".kkBBBBBBkk.",
+                "...k....k..."
+            ])
+        "c1_flower":
+            return from_ascii([
+                "..kmmmmmmk..",
+                ".kmmyyyymmk.",
+                "kmmkeeeehmmk",
+                "kmmyrrrrrmmk",
+                "..kkllllkk..",
+                "...kLllLk...",
+                "..kLLllLLk.."
+            ])
+
+        # --- CHAPTER 2: HUTAN HUJAN BAMBU ---
+        "c2_crab":
+            return from_ascii([
+                "krk......krk",
+                "krrk....krrk",
+                ".krrkkkkrrk.",
+                ".krhrrrrhrk.",
+                "krrrrrrrrrrk",
+                "krk.krrk.krk",
+                "k...k..k...k"
+            ])
+        "c2_spike":
+            return from_ascii([
+                "..k....k..k.",
+                ".klk..klkklk",
+                ".klk..klkklk",
+                "kllk.kllkllk",
+                "kLlk.kLlkLlk",
+                "kLLkkkLLkLLk",
+                "kkkkkkkkkkkk"
+            ])
+        "c2_spider":
+            return from_ascii([
+                ".....kk.....",
+                "k..kkvvkk..k",
+                ".kkvrkkrvkk.",
+                "k.kvvvvvvk.k",
+                ".kkvvvvvvkk.",
+                "k..k.kk.k..k",
+                "....k..k...."
+            ])
+        "c2_dragonfly":
+            return from_ascii([
+                "..kcck.kcck.",
+                ".kchckkchck.",
+                "kbbbbcccccck",
+                ".kbbhbbbbbk.",
+                "..kkkkkkkk.."
+            ])
+        "c2_dartfrog":
+            return from_ascii([
+                "..kbbk.kbbk.",
+                ".kbhkbkbhkb.",
+                ".kbbkyykbbk.",
+                "kbbccccccbbk",
+                "kBBkbbbbkBBk",
+                "kBBk....kBBk",
+                "kkk......kkk"
+            ])
+
+        # --- CHAPTER 3: LEMBAH POHON RAKSASA ---
+        "c3_ant":
+            return from_ascii([
+                "k..k........",
+                ".krrk.krrk..",
+                "krhrkkrrrrk.",
+                "krrrkrrrrrrk",
+                ".kk.krrrrrk.",
+                "...k..k.k..k"
+            ])
+        "c3_cactus":
+            return from_ascii([
+                "....kllk....",
+                "kllkkyyk.k..",
+                "kllkllllkllk",
+                ".kllllllkllk",
+                "..kLllLllLk.",
+                "..kLLllLLk..",
+                ".kkkkkkkkkk."
+            ])
+        "c3_chameleon":
+            return from_ascii([
+                "....koooo...",
+                "..koohyoook.",
+                ".kooyyyoook.",
+                "koolllllook.",
+                "kLLk...kLLk.",
+                "kkk.....kkk."
+            ])
+        "c3_crow":
+            return from_ascii([
+                "k..........k",
+                "kkv..kk..vkk",
+                ".kvvkvvkvvk.",
+                "..kvhyyhvk..",
+                "...kvvovk...",
+                "....kkkk...."
+            ])
+        "c3_sunflower":
+            return from_ascii([
+                "..kyy..yyk..",
+                ".kyyoooooyk.",
+                "kyonhnnnhnyk",
+                ".kyoonnnoyk.",
+                "..kkllllkk..",
+                "...kLllLk...",
+                "..kLLllLLk.."
+            ])
+
+        # --- CHAPTER 4: HUTAN JAMUR & MAPLE ---
+        "c4_snail":
+            return from_ascii([
+                "....kvvvvk..",
+                "...kvhvvvvk.",
+                "..kvvmmmmvvk",
+                ".kkyyvvvvvvk",
+                "kyhyyyyyyyyk",
+                ".kkkkkkkkkk."
+            ])
+        "c4_thornshroom":
+            return from_ascii([
+                "...krrrrk...",
+                ".krrhrrhrrk.",
+                "krryrryrrryk",
+                "krrrrrrrrrrk",
+                "..kaaaaaak..",
+                "..kkaaakk...",
+                ".kkkkkkkkkk."
+            ])
+        "c4_spore":
+            return from_ascii([
+                "...kcccck...",
+                "..kchhhcck..",
+                ".kcchccchck.",
+                ".kcckeeccck.",
+                "..kcccccck..",
+                "...k.kk.k..."
+            ])
+        "c4_bat":
+            return from_ascii([
+                "k..........k",
+                "kVk..kk..kVk",
+                "kVVkVvvVkVVk",
+                ".kVVryyrVVk.",
+                "..kkvvvvkk..",
+                "....k..k...."
+            ])
+        "c4_cannon":
+            return from_ascii([
+                "..kvvvvvvk..",
+                ".kvhvmmvhvk.",
+                "kvvmmccmmvvk",
+                "kvvvvvvvvvvk",
+                "..kaaaaaak..",
+                "..knaaaank..",
+                ".kkkkkkkkkk."
+            ])
+
+        # --- CHAPTER 5: PUNCAK PINUS AURORA ---
+        "c5_icebug":
+            return from_ascii([
+                "...kiiiik...",
+                "..kihciiik..",
+                ".kicccccick.",
+                "kibbbbbbbbik",
+                ".kBBBBBBBBk.",
+                "..k..kk..k.."
+            ])
+        "c5_icicle":
+            return from_ascii([
+                "..k....k....",
+                ".kik..kik.k.",
+                ".kihk.kihkik",
+                "kicik.kicick",
+                "kbbikkkbbibk",
+                "kBBbbbbBBbbk",
+                "kkkkkkkkkkkk"
+            ])
+        "c5_snowslime":
+            return from_ascii([
+                "...khhhhk...",
+                "..khhhhhhk..",
+                ".khhihhihhk.",
+                "khhhehhhehhk",
+                "khhimmmmihhk",
+                ".kiiiiiiiik.",
+                "..kkkkkkkk.."
+            ])
+        "c5_hawk":
+            return from_ascii([
+                "k..........k",
+                "kik..kk..kik",
+                ".kiikbbkiik.",
+                "..kibyybik..",
+                "...kbbobk...",
+                "....kkkk...."
+            ])
+        "c5_totem":
+            return from_ascii([
+                "....kcck....",
+                "...kchhck...",
+                "..kiccccik..",
+                "..kibmmbik..",
+                ".kBBiiiiBBk.",
+                ".kBBBBBBBBk.",
+                ".kkkkkkkkkk."
+            ])
+
+        _:
+            return create_drone()
+
+static func create_projectile_texture(proj_col: Color) -> ImageTexture:
+    return from_ascii([
+        "..cccc..",
+        ".cchhcc.",
+        "cchhhhcc",
+        "cchhhhcc",
+        ".cchhcc.",
+        "..cccc.."
+    ], {"c": proj_col})
+
+# Dekorasi Flora & Kristal Berwarna di Atas Platform
+static func create_decor_texture(decor_type: String, col1: Color, col2: Color) -> ImageTexture:
+    match decor_type:
+        "flower":
+            return from_ascii([
+                "..aaa..",
+                ".aabaa.",
+                "..aaa..",
+                "...l...",
+                "..lll.."
+            ], {"a": col1, "b": col2})
+        "mushroom":
+            return from_ascii([
+                ".aaaaa.",
+                "aabaaab",
+                "aaaaaaa",
+                "..hhh..",
+                "..hhh.."
+            ], {"a": col1, "b": col2})
+        "crystal":
+            return from_ascii([
+                "...a...",
+                "..aba..",
+                ".aabaa.",
+                "aaabbaa",
+                "aaaaaaa"
+            ], {"a": col1, "b": col2})
+        _:
+            return from_ascii([
+                ".a...a.",
+                ".al.la.",
+                "lllllll"
+            ], {"a": col1})
+
 static func create_bio_chip(glow_col: Color) -> ImageTexture:
     return from_ascii([
         "....klk...",
@@ -272,20 +544,9 @@ static func create_bio_chip(glow_col: Color) -> ImageTexture:
         ".........."
     ], {"c": glow_col, "m": glow_col.lightened(0.45)})
 
-# Musuh Alam: Tawon Hutan
 static func create_drone() -> ImageTexture:
-    return from_ascii([
-        "...khk.khk..",
-        "..khhhkhk...",
-        ".kkykykykk..",
-        "kkykykykykk.",
-        "kkykykykykk.",
-        ".kkkykykyk..",
-        "....k..k....",
-        "............"
-    ])
+    return create_enemy_texture("c1_bee")
 
-# Boss Alam: Burung Hantu Badai (Chapter 5 Level 20)
 static func create_mech_owl() -> ImageTexture:
     return from_ascii([
         "..kk................kk..",
@@ -303,7 +564,6 @@ static func create_mech_owl() -> ImageTexture:
         ".....kook......kook....."
     ])
 
-# Gerbang Alam: Bunga Portal Cahaya
 static func create_portal(neon_col: Color, accent_col: Color) -> ImageTexture:
     return from_ascii([
         "....cccccc....",
@@ -320,24 +580,28 @@ static func create_portal(neon_col: Color, accent_col: Color) -> ImageTexture:
         "....cccccc...."
     ], {"c": neon_col, "m": accent_col})
 
-# Tile Alam: Tanah/Kayu dengan Lumut/Rumput/Salju di atas
-static func create_tile_texture(base_col: Color, edge_col: Color) -> ImageTexture:
+static func create_tile_texture(base_col: Color, edge_col: Color, accent_col: Color = Color(1, 0.85, 0.3)) -> ImageTexture:
     var img := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
-    var dark := base_col.darkened(0.32)
-    var mid := base_col.lightened(0.14)
-    var edge_dark := edge_col.darkened(0.25)
+    var dark := base_col.darkened(0.30)
+    var mid := base_col.lightened(0.16)
+    var edge_bright := edge_col.lightened(0.28)
+    var edge_dark := edge_col.darkened(0.22)
     for y in range(16):
         for x in range(16):
             var col := base_col
-            if y == 0 or y == 1:
-                col = edge_col if ((x + y) % 3 != 0) else edge_col.lightened(0.25)
+            if y == 0:
+                col = edge_bright if (x % 3 != 0) else edge_col
+            elif y == 1:
+                col = edge_col
             elif y == 2:
                 col = edge_dark if (x % 2 == 0) else base_col
-            elif y == 3 and (x % 5 == 0):
+            elif y == 3 and (x % 4 == 0):
                 col = edge_dark
-            elif (x == 3 and y == 7) or (x == 11 and y == 11) or (x == 6 and y == 13):
+            elif (x == 3 and y == 7) or (x == 11 and y == 11) or (x == 6 and y == 14):
                 col = dark
             elif (x == 9 and y == 6) or (x == 2 and y == 12):
                 col = mid
+            elif (x == 13 and y == 8) or (x == 5 and y == 10):
+                col = base_col.lerp(accent_col, 0.35)
             img.set_pixel(x, y, col)
     return ImageTexture.create_from_image(img)
