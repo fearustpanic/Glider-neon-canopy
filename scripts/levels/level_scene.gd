@@ -1397,8 +1397,8 @@ func _setup_hud() -> void:
     debut_panel.position = Vector2(74, 44)
     debut_panel.size = Vector2(332, 22)
     var dst := StyleBoxFlat.new()
-    dst.bg_color = Color(0.99, 0.99, 0.96, 0.94)
-    dst.border_color = theme["ui_header"]
+    dst.bg_color = Color(0.11, 0.18, 0.20, 0.92)
+    dst.border_color = theme["ui_border"]
     dst.set_border_width_all(2)
     dst.set_corner_radius_all(6)
     dst.set_content_margin_all(3)
@@ -1434,8 +1434,8 @@ func _setup_hud() -> void:
     popup_panel.size = Vector2(252, 160)
 
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.99, 0.99, 0.96, 0.97)
-    style.border_color = theme["ui_header"]
+    style.bg_color = Color(0.12, 0.19, 0.20, 0.96)
+    style.border_color = theme["ui_border"]
     style.set_border_width_all(3)
     style.set_corner_radius_all(10)
     style.set_content_margin_all(12)
@@ -1448,13 +1448,13 @@ func _setup_hud() -> void:
     popup_title = Label.new()
     popup_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     popup_title.add_theme_font_size_override("font_size", 12)
-    popup_title.add_theme_color_override("font_color", theme["ui_header"])
+    popup_title.add_theme_color_override("font_color", theme["ui_sub"])
     vbox.add_child(popup_title)
 
     popup_stars = Label.new()
     popup_stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     popup_stars.add_theme_font_size_override("font_size", 20)
-    popup_stars.add_theme_color_override("font_color", Color(0.92, 0.66, 0.08))
+    popup_stars.add_theme_color_override("font_color", Color(0.96, 0.82, 0.34))
     vbox.add_child(popup_stars)
 
     popup_desc = Label.new()

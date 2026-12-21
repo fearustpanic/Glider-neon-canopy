@@ -8,14 +8,29 @@ var preview_sprite: AnimatedSprite2D
 var preview_anim: String = "idle"
 var pickers: Dictionary = {}
 var acc_buttons: Dictionary = {}
+var t: float = 0.0
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
     var bg := ColorRect.new()
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    bg.color = Color(0.89, 0.96, 0.92)
+    bg.color = Color(0.10, 0.16, 0.16)
     add_child(bg)
+
+    var fx := CPUParticles2D.new()
+    fx.position = Vector2(240, 140)
+    fx.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+    fx.emission_rect_extents = Vector2(240, 130)
+    fx.amount = 14
+    fx.lifetime = 4.0
+    fx.gravity = Vector2.ZERO
+    fx.direction = Vector2(0, -1)
+    fx.spread = 180.0
+    fx.initial_velocity_min = 4.0
+    fx.initial_velocity_max = 10.0
+    fx.color = Color(0.92, 0.84, 0.45, 0.28)
+    add_child(fx)
 
     var margin := MarginContainer.new()
     margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -33,11 +48,11 @@ func _ready() -> void:
     var title := Label.new()
     title.text = "🎨 WARNAI & HIAS PIP"
     title.add_theme_font_size_override("font_size", 13)
-    title.add_theme_color_override("font_color", Color(0.14, 0.36, 0.26))
+    title.add_theme_color_override("font_color", Color(0.76, 0.94, 0.84))
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     header.add_child(title)
 
-    var done_btn := _flat_btn("✔ SIMPAN & KEMBALI", Color(0.18, 0.56, 0.38), Color.WHITE)
+    var done_btn := _flat_btn("✔ SIMPAN & KEMBALI", Color(0.18, 0.46, 0.34), Color(0.94, 0.98, 0.95), Color(0.42, 0.78, 0.60))
     done_btn.pressed.connect(_on_done)
     header.add_child(done_btn)
     root_v.add_child(header)
@@ -56,8 +71,8 @@ func _ready() -> void:
     var stage_panel := PanelContainer.new()
     stage_panel.custom_minimum_size = Vector2(152, 108)
     var st := StyleBoxFlat.new()
-    st.bg_color = Color(0.76, 0.90, 0.95)
-    st.border_color = Color(0.24, 0.58, 0.44)
+    st.bg_color = Color(0.14, 0.25, 0.30)
+    st.border_color = Color(0.38, 0.68, 0.56)
     st.set_border_width_all(2)
     st.set_corner_radius_all(8)
     stage_panel.add_theme_stylebox_override("panel", st)
@@ -75,7 +90,7 @@ func _ready() -> void:
     var pose_row := HBoxContainer.new()
     pose_row.add_theme_constant_override("separation", 4)
     for anim_name in ["idle", "run", "glide"]:
-        var pb := _flat_btn(anim_name.capitalize(), Color(0.99, 0.99, 0.96), Color(0.14, 0.28, 0.24))
+        var pb := _flat_btn(anim_name.capitalize(), Color(0.16, 0.25, 0.25), Color(0.90, 0.96, 0.92), Color(0.34, 0.54, 0.48))
         pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         pb.pressed.connect(_on_pose_pressed.bind(anim_name))
         pose_row.add_child(pb)
@@ -84,7 +99,7 @@ func _ready() -> void:
     var preset_lbl := Label.new()
     preset_lbl.text = "Preset Warna Alami:"
     preset_lbl.add_theme_font_size_override("font_size", 9)
-    preset_lbl.add_theme_color_override("font_color", Color(0.16, 0.36, 0.28))
+    preset_lbl.add_theme_color_override("font_color", Color(0.92, 0.82, 0.48))
     left_v.add_child(preset_lbl)
 
     var preset_grid := GridContainer.new()
@@ -94,7 +109,7 @@ func _ready() -> void:
     left_v.add_child(preset_grid)
 
     for p in GameManager.MORPH_PRESETS:
-        var pbtn := _flat_btn(str(p["name"]), Color(0.99, 0.99, 0.96), Color(0.16, 0.24, 0.24))
+        var pbtn := _flat_btn(str(p["name"]), Color(0.16, 0.24, 0.24), Color(0.90, 0.94, 0.92), Color(0.32, 0.48, 0.44))
         pbtn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         pbtn.add_theme_font_size_override("font_size", 7)
         pbtn.pressed.connect(_on_preset_pressed.bind(p))
@@ -104,8 +119,8 @@ func _ready() -> void:
     var right_panel := PanelContainer.new()
     right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     var rst := StyleBoxFlat.new()
-    rst.bg_color = Color(0.99, 0.99, 0.96)
-    rst.border_color = Color(0.28, 0.62, 0.48)
+    rst.bg_color = Color(0.14, 0.21, 0.21)
+    rst.border_color = Color(0.36, 0.64, 0.52)
     rst.set_border_width_all(2)
     rst.set_corner_radius_all(8)
     rst.set_content_margin_all(8)
@@ -119,7 +134,7 @@ func _ready() -> void:
     var col_lbl := Label.new()
     col_lbl.text = "Warnai Sendiri (Ketuk Kotak Warna):"
     col_lbl.add_theme_font_size_override("font_size", 9)
-    col_lbl.add_theme_color_override("font_color", Color(0.16, 0.38, 0.28))
+    col_lbl.add_theme_color_override("font_color", Color(0.92, 0.82, 0.48))
     right_v.add_child(col_lbl)
 
     var col_grid := GridContainer.new()
@@ -142,7 +157,7 @@ func _ready() -> void:
         l.text = str(item["label"])
         l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         l.add_theme_font_size_override("font_size", 8)
-        l.add_theme_color_override("font_color", Color(0.14, 0.24, 0.22))
+        l.add_theme_color_override("font_color", Color(0.88, 0.94, 0.90))
         row.add_child(l)
 
         var picker := ColorPickerButton.new()
@@ -157,7 +172,7 @@ func _ready() -> void:
     var acc_lbl := Label.new()
     acc_lbl.text = "Pilih Aksesoris Pip:"
     acc_lbl.add_theme_font_size_override("font_size", 9)
-    acc_lbl.add_theme_color_override("font_color", Color(0.16, 0.38, 0.28))
+    acc_lbl.add_theme_color_override("font_color", Color(0.92, 0.82, 0.48))
     right_v.add_child(acc_lbl)
 
     var acc_grid := GridContainer.new()
@@ -178,20 +193,25 @@ func _ready() -> void:
 
     _sync_ui_from_config()
 
-func _flat_btn(txt: String, bg_col: Color, fg_col: Color) -> Button:
+func _process(delta: float) -> void:
+    t += delta
+    if preview_sprite:
+        preview_sprite.position.y = 54.0 + sin(t * 2.8) * 3.0
+
+func _flat_btn(txt: String, bg_col: Color, fg_col: Color, bd_col: Color) -> Button:
     var b := Button.new()
     b.text = txt
     b.add_theme_font_size_override("font_size", 8)
     b.add_theme_color_override("font_color", fg_col)
-    b.add_theme_color_override("font_hover_color", fg_col)
+    b.add_theme_color_override("font_hover_color", Color.WHITE)
     var st := StyleBoxFlat.new()
     st.bg_color = bg_col
-    st.border_color = bg_col.darkened(0.22)
+    st.border_color = bd_col
     st.set_border_width_all(1)
     st.set_corner_radius_all(5)
     st.set_content_margin_all(4)
     var hv := st.duplicate()
-    hv.bg_color = bg_col.darkened(0.08)
+    hv.bg_color = bg_col.lightened(0.12)
     b.add_theme_stylebox_override("normal", st)
     b.add_theme_stylebox_override("hover", hv)
     b.add_theme_stylebox_override("pressed", hv)
@@ -238,14 +258,14 @@ func _sync_ui_from_config() -> void:
         var b: Button = acc_buttons[aid]
         var active: bool = (aid == cur_acc)
         var st := StyleBoxFlat.new()
-        st.bg_color = Color(0.18, 0.56, 0.38) if active else Color(0.92, 0.96, 0.94)
-        st.border_color = Color(0.10, 0.38, 0.26) if active else Color(0.68, 0.78, 0.74)
+        st.bg_color = Color(0.20, 0.48, 0.36) if active else Color(0.18, 0.26, 0.26)
+        st.border_color = Color(0.50, 0.86, 0.66) if active else Color(0.32, 0.44, 0.44)
         st.set_border_width_all(1)
         st.set_corner_radius_all(4)
         b.add_theme_stylebox_override("normal", st)
         b.add_theme_stylebox_override("hover", st)
-        b.add_theme_color_override("font_color", Color.WHITE if active else Color(0.14, 0.26, 0.22))
-        b.add_theme_color_override("font_hover_color", Color.WHITE if active else Color(0.14, 0.26, 0.22))
+        b.add_theme_color_override("font_color", Color(0.98, 1.0, 0.96) if active else Color(0.84, 0.90, 0.88))
+        b.add_theme_color_override("font_hover_color", Color.WHITE)
 
     _refresh_preview()
 

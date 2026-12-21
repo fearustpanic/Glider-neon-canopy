@@ -81,8 +81,8 @@ func _ready() -> void:
     panel.position = Vector2(18, 144)
     panel.size = Vector2(444, 114)
     var st := StyleBoxFlat.new()
-    st.bg_color = Color(0.99, 0.99, 0.96, 0.96)
-    st.border_color = theme["ui_header"]
+    st.bg_color = Color(0.11, 0.17, 0.19, 0.94)
+    st.border_color = theme["ui_border"]
     st.set_border_width_all(3)
     st.set_corner_radius_all(8)
     st.set_content_margin_all(10)
@@ -98,7 +98,7 @@ func _ready() -> void:
     title_lbl.text = str(story_data["outro_title"] if is_outro else story_data["intro_title"])
     title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     title_lbl.add_theme_font_size_override("font_size", 10)
-    title_lbl.add_theme_color_override("font_color", theme["ui_header"])
+    title_lbl.add_theme_color_override("font_color", theme["ui_sub"])
     top_row.add_child(title_lbl)
 
     page_lbl = Label.new()
@@ -111,7 +111,7 @@ func _ready() -> void:
     dialog_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
     dialog_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
     dialog_lbl.add_theme_font_size_override("font_size", 10)
-    dialog_lbl.add_theme_color_override("font_color", Color(0.14, 0.22, 0.22))
+    dialog_lbl.add_theme_color_override("font_color", Color(0.92, 0.95, 0.92))
     vbox.add_child(dialog_lbl)
 
     var btn_row := HBoxContainer.new()

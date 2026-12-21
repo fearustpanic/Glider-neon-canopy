@@ -16,19 +16,35 @@ func _ready() -> void:
 
     var bg := ColorRect.new()
     bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    bg.color = Color(0.88, 0.95, 0.93)
+    bg.color = Color(0.09, 0.15, 0.16)
     add_child(bg)
+
+    var fx := CPUParticles2D.new()
+    fx.position = Vector2(240, 140)
+    fx.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+    fx.emission_rect_extents = Vector2(240, 130)
+    fx.amount = 16
+    fx.lifetime = 4.2
+    fx.gravity = Vector2.ZERO
+    fx.direction = Vector2(0, -1)
+    fx.spread = 180.0
+    fx.initial_velocity_min = 4.0
+    fx.initial_velocity_max = 10.0
+    fx.scale_amount_min = 1.5
+    fx.scale_amount_max = 2.5
+    fx.color = Color(0.55, 0.88, 0.72, 0.30)
+    add_child(fx)
 
     var center := CenterContainer.new()
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(center)
 
     var panel := PanelContainer.new()
-    panel.custom_minimum_size = Vector2(336, 230)
+    panel.custom_minimum_size = Vector2(336, 232)
     var pstyle := StyleBoxFlat.new()
-    pstyle.bg_color = Color(0.99, 0.99, 0.96)
-    pstyle.border_color = Color(0.22, 0.56, 0.44)
-    pstyle.set_border_width_all(3)
+    pstyle.bg_color = Color(0.13, 0.21, 0.21)
+    pstyle.border_color = Color(0.36, 0.66, 0.54)
+    pstyle.set_border_width_all(2)
     pstyle.set_corner_radius_all(8)
     pstyle.set_content_margin_all(12)
     panel.add_theme_stylebox_override("panel", pstyle)
@@ -42,19 +58,18 @@ func _ready() -> void:
     title.text = "⚙  PENGATURAN (SETTINGS)"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 13)
-    title.add_theme_color_override("font_color", Color(0.14, 0.38, 0.30))
+    title.add_theme_color_override("font_color", Color(0.76, 0.94, 0.84))
     vbox.add_child(title)
 
-    var text_dark := Color(0.14, 0.24, 0.22)
+    var text_soft := Color(0.88, 0.94, 0.90)
 
-    # Baris BGM
     var bgm_row := HBoxContainer.new()
     bgm_row.add_theme_constant_override("separation", 6)
     var bgm_lbl := Label.new()
     bgm_lbl.text = "Musik"
     bgm_lbl.custom_minimum_size = Vector2(38, 0)
     bgm_lbl.add_theme_font_size_override("font_size", 10)
-    bgm_lbl.add_theme_color_override("font_color", text_dark)
+    bgm_lbl.add_theme_color_override("font_color", text_soft)
     bgm_row.add_child(bgm_lbl)
 
     var bgm_slider := HSlider.new()
@@ -69,23 +84,22 @@ func _ready() -> void:
     bgm_val_lbl = Label.new()
     bgm_val_lbl.custom_minimum_size = Vector2(32, 0)
     bgm_val_lbl.add_theme_font_size_override("font_size", 9)
-    bgm_val_lbl.add_theme_color_override("font_color", text_dark)
+    bgm_val_lbl.add_theme_color_override("font_color", text_soft)
     bgm_row.add_child(bgm_val_lbl)
 
-    bgm_mute_btn = _styled_btn("ON", Color(0.18, 0.52, 0.38), Color.WHITE)
+    bgm_mute_btn = _styled_btn("ON", Color(0.18, 0.44, 0.34), Color(0.92, 0.98, 0.94), Color(0.38, 0.72, 0.56))
     bgm_mute_btn.custom_minimum_size = Vector2(54, 20)
     bgm_mute_btn.pressed.connect(_on_bgm_mute)
     bgm_row.add_child(bgm_mute_btn)
     vbox.add_child(bgm_row)
 
-    # Baris SFX
     var sfx_row := HBoxContainer.new()
     sfx_row.add_theme_constant_override("separation", 6)
     var sfx_lbl := Label.new()
     sfx_lbl.text = "Suara"
     sfx_lbl.custom_minimum_size = Vector2(38, 0)
     sfx_lbl.add_theme_font_size_override("font_size", 10)
-    sfx_lbl.add_theme_color_override("font_color", text_dark)
+    sfx_lbl.add_theme_color_override("font_color", text_soft)
     sfx_row.add_child(sfx_lbl)
 
     var sfx_slider := HSlider.new()
@@ -100,62 +114,59 @@ func _ready() -> void:
     sfx_val_lbl = Label.new()
     sfx_val_lbl.custom_minimum_size = Vector2(32, 0)
     sfx_val_lbl.add_theme_font_size_override("font_size", 9)
-    sfx_val_lbl.add_theme_color_override("font_color", text_dark)
+    sfx_val_lbl.add_theme_color_override("font_color", text_soft)
     sfx_row.add_child(sfx_val_lbl)
 
-    sfx_mute_btn = _styled_btn("ON", Color(0.18, 0.52, 0.38), Color.WHITE)
+    sfx_mute_btn = _styled_btn("ON", Color(0.18, 0.44, 0.34), Color(0.92, 0.98, 0.94), Color(0.38, 0.72, 0.56))
     sfx_mute_btn.custom_minimum_size = Vector2(54, 20)
     sfx_mute_btn.pressed.connect(_on_sfx_mute)
     sfx_row.add_child(sfx_mute_btn)
     vbox.add_child(sfx_row)
 
-    # Baris Opsi: Test SFX + Fullscreen
     var opt_row := HBoxContainer.new()
     opt_row.add_theme_constant_override("separation", 8)
 
-    var test_btn := _styled_btn("♪ Tes Suara", Color(0.24, 0.52, 0.72), Color.WHITE)
+    var test_btn := _styled_btn("♪ Tes Suara", Color(0.18, 0.34, 0.46), Color(0.90, 0.96, 1.0), Color(0.36, 0.60, 0.78))
     test_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     test_btn.pressed.connect(_on_test_sfx)
     opt_row.add_child(test_btn)
 
-    full_btn = _styled_btn("Layar: WINDOWED", Color(0.24, 0.52, 0.72), Color.WHITE)
+    full_btn = _styled_btn("Layar: WINDOWED", Color(0.18, 0.34, 0.46), Color(0.90, 0.96, 1.0), Color(0.36, 0.60, 0.78))
     full_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     full_btn.pressed.connect(_on_toggle_full)
     opt_row.add_child(full_btn)
     vbox.add_child(opt_row)
 
-    # Baris Tombol Sentuh Mobile (ON/OFF)
-    touch_btn = _styled_btn("📱 Tombol Sentuh Mobile: ON", Color(0.20, 0.58, 0.42), Color.WHITE)
+    touch_btn = _styled_btn("📱 Tombol Sentuh Mobile: ON", Color(0.17, 0.40, 0.32), Color(0.90, 0.98, 0.93), Color(0.36, 0.68, 0.54))
     touch_btn.pressed.connect(_on_toggle_touch)
     vbox.add_child(touch_btn)
 
-    # Tombol Reset Save
-    reset_btn = _styled_btn("Reset Progres Save (0/300 ★)", Color(0.95, 0.86, 0.86), Color(0.62, 0.16, 0.18))
+    reset_btn = _styled_btn("Reset Progres Save (0/300 ★)", Color(0.32, 0.16, 0.18), Color(0.96, 0.78, 0.78), Color(0.62, 0.32, 0.34))
     reset_btn.pressed.connect(_on_reset_save)
     vbox.add_child(reset_btn)
 
-    var back_btn := _styled_btn("◀  KEMBALI", Color(0.18, 0.44, 0.34), Color.WHITE)
-    back_btn.custom_minimum_size = Vector2(128, 24)
+    var back_btn := _styled_btn("◀  KEMBALI", Color(0.20, 0.36, 0.30), Color(0.92, 0.98, 0.94), Color(0.42, 0.72, 0.58))
+    back_btn.custom_minimum_size = Vector2(130, 24)
     back_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
     back_btn.pressed.connect(_on_back)
     vbox.add_child(back_btn)
 
     _refresh_labels()
 
-func _styled_btn(txt: String, bg_col: Color, fg_col: Color) -> Button:
+func _styled_btn(txt: String, bg_col: Color, fg_col: Color, bd_col: Color) -> Button:
     var b := Button.new()
     b.text = txt
     b.custom_minimum_size = Vector2(0, 22)
     b.add_theme_font_size_override("font_size", 9)
     b.add_theme_color_override("font_color", fg_col)
-    b.add_theme_color_override("font_hover_color", fg_col)
+    b.add_theme_color_override("font_hover_color", Color.WHITE)
     var st := StyleBoxFlat.new()
     st.bg_color = bg_col
-    st.border_color = bg_col.darkened(0.2)
+    st.border_color = bd_col
     st.set_border_width_all(1)
     st.set_corner_radius_all(5)
     var hv := st.duplicate()
-    hv.bg_color = bg_col.darkened(0.08)
+    hv.bg_color = bg_col.lightened(0.12)
     b.add_theme_stylebox_override("normal", st)
     b.add_theme_stylebox_override("hover", hv)
     b.add_theme_stylebox_override("pressed", hv)
