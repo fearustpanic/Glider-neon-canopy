@@ -229,10 +229,10 @@ const CHAPTER_STORIES := {
 }
 
 const MORPH_PRESETS := [
-    {"name": "Classic Grey (Foto)", "fur": "#9aa1b2", "belly": "#f4efe6", "stripe": "#25232e", "ear": "#e89fb0", "glow": "#7ef9ff"},
+    {"name": "Classic Grey (Foto)", "fur": "#a69eb4", "belly": "#f7f3ed", "stripe": "#544a63", "ear": "#f69ec4", "glow": "#7ef9ff"},
     {"name": "Leucistic Putih", "fur": "#eef2f8", "belly": "#ffffff", "stripe": "#cbd4e2", "ear": "#f5b0c0", "glow": "#fff08a"},
     {"name": "Creamino Emas", "fur": "#ead3a8", "belly": "#fff9ec", "stripe": "#b5854b", "ear": "#f2a6b3", "glow": "#ffd26a"},
-    {"name": "Mosaic Salju", "fur": "#d8dce6", "belly": "#ffffff", "stripe": "#383b4a", "ear": "#e89fb0", "glow": "#9ef7d0"},
+    {"name": "Mosaic Salju", "fur": "#d8dce6", "belly": "#ffffff", "stripe": "#383b4a", "ear": "#f69ec4", "glow": "#9ef7d0"},
     {"name": "Caramel Hutan", "fur": "#b8825a", "belly": "#faeedb", "stripe": "#4a2c18", "ear": "#e6968a", "glow": "#ffae52"},
     {"name": "Berry Malam", "fur": "#7d6ba6", "belly": "#f5e8ff", "stripe": "#23193d", "ear": "#ff8ec2", "glow": "#ff78c8"}
 ]
@@ -253,10 +253,10 @@ var current_chapter: int = 1
 var current_level: int = 1
 
 var custom_glider: Dictionary = {
-    "fur": "#9aa1b2",
+    "fur": "#a69eb4",
     "belly": "#f4efe6",
-    "stripe": "#25232e",
-    "ear": "#e89fb0",
+    "stripe": "#544a63",
+    "ear": "#f69ec4",
     "glow": "#7ef9ff",
     "accessory": "leaf_hat"
 }

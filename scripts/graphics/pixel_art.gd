@@ -64,26 +64,57 @@ static func _stamp_accessory(img: Image, acc_id: String, head_x: int, head_y: in
     match acc_id:
         "leaf_hat":
             oy = head_y - 3
-            overlay = ["...kLk..", "..kllLk.", ".kllllk.", "..kkkk.."]
+            overlay = [
+                "...kLk..",
+                "..kllLk.",
+                ".kllllk.",
+                "..kkkk.."
+            ]
         "flower_crown":
             oy = head_y - 2
-            overlay = [".m.y.m..", "klmlmlk.", ".kkkkk.."]
+            overlay = [
+                ".m.y.m..",
+                "klmlmlk.",
+                ".kkkkk.."
+            ]
         "mushroom_hat":
             oy = head_y - 4
-            overlay = ["..krrk..", ".krhrrk.", "krrhrrrk", "kaaaaaak"]
+            overlay = [
+                "..krrk..",
+                ".krhrrk.",
+                "krrhrrrk",
+                "kaaaaaak"
+            ]
         "crown":
             oy = head_y - 3
-            overlay = [".k.k.k..", ".kykyk..", ".kyryyk.", ".kkkkk.."]
+            overlay = [
+                ".k.k.k..",
+                ".kykyk..",
+                ".kyryyk.",
+                ".kkkkk.."
+            ]
         "ribbon":
-            ox = head_x + 4
+            ox = head_x + 5
             oy = head_y - 2
-            overlay = ["kmkmk", ".kmk."]
+            overlay = [
+                "kmkmk",
+                ".kmk."
+            ]
         "goggles":
-            oy = head_y + 1
-            overlay = ["kbbkbbk", "kbhkbhk", ".kk.kk."]
+            ox = head_x - 1
+            oy = head_y + 2
+            overlay = [
+                "kbbk..kbbk",
+                "kbhk..kbhk",
+                ".kk....kk."
+            ]
         "red_scarf":
             oy = neck_y
-            overlay = [".krrrrrk", "krrkkrrk", "krk....."]
+            overlay = [
+                ".krrrrrrk",
+                "krrkkkrrk",
+                "krk......"
+            ]
         _:
             return
 
@@ -111,116 +142,297 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
     if sf.has_animation("default"):
         sf.remove_animation("default")
 
-    var idle := _make_glider_tex([
-        "....................",
-        "....................",
-        "....................",
-        "......pk....kp......",
-        ".....kpgkddkgpk.....",
-        ".....kggddddggk.....",
-        "....kggheggheggk....",
-        "....kggeewwgeegk....",
-        "...kggwwwppwwwggk...",
-        "..kddgwwwwwwwwggk...",
-        ".kddGgwwwwwwwwgGk...",
-        "kddG..kggwwwwwgk....",
-        "kdd...kggwwwwwgk....",
-        "kd....kGgwwwwgGk....",
-        "......kGg....gGk....",
-        "......kpk....kpk....",
-        "....................",
-        "...................."
-    ], pal, acc, 6, 4, 9)
+    # 1. DIAM (IDLE) - 2 frame napas halus, duduk manis + ekor S lebat (26x22)
+    var idle1 := _make_glider_tex([
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..kkkk....................",
+        ".kddddk...................",
+        "kddggddk....kk......kk....",
+        "kddggddk...kppkddddkppk...",
+        ".kddddk....kgggddddgggk...",
+        "..kkddk....kghegggghegk...",
+        "....kddk...kgeewppweegk...",
+        "....kddk...kwwwwkkwwwwk...",
+        "...kddgk..kggwwwwwwwwgk...",
+        "...kddgk.kggggwwwwwwggk...",
+        "...kddgkkgggggwwwwwwggk...",
+        "....kddgggggggwwwwwggk....",
+        ".....kkggggGggwwwwwgk.....",
+        ".......kggGgggwwwwggk.....",
+        ".......kGgkggggkggkGk.....",
+        ".......kppk.kppk.kppk.....",
+        "........kk...kk...kk......",
+        ".........................."
+    ], pal, acc, 13, 7, 12)
 
+    var idle2 := _make_glider_tex([
+        "..........................",
+        "..........................",
+        "..........................",
+        "...kkkk...................",
+        "..kddddk..................",
+        ".kddggddk.................",
+        ".kddggddk...kk......kk....",
+        "..kddddk...kppkddddkppk...",
+        "...kkddk...kgggddddgggk...",
+        "....kddk...kghegggghegk...",
+        "....kddk...kgeewppweegk...",
+        "...kddgk...kwwwwkkwwwwk...",
+        "...kddgk..kggwwwwwwwwgk...",
+        "...kddgk.kggggwwwwwwggk...",
+        "...kddgkkgggggwwwwwwggk...",
+        "....kddgggggggwwwwwggk....",
+        ".....kkggggGggwwwwwgk.....",
+        ".......kggGgggwwwwggk.....",
+        ".......kGgkggggkggkGk.....",
+        ".......kppk.kppk.kppk.....",
+        "........kk...kk...kk......",
+        ".........................."
+    ], pal, acc, 13, 7, 12)
+
+    # 2. LARI (RUN) - 2 frame lincah + ekor panjang membentang ke belakang
     var run1 := _make_glider_tex([
-        "....................",
-        "....................",
-        "....................",
-        ".......pk....kp.....",
-        "......kpgkddkgpk....",
-        "......kggddddggk....",
-        ".....kggheggheggk...",
-        ".....kggeewwgeegk...",
-        "....kggwwwppwwwggk..",
-        ".kdkdgwwwwwwwwggk...",
-        "kddGggwwwwwwwwgGk...",
-        "kdd...kggwwwwwgk....",
-        ".....kggwwwwwwgk....",
-        "....kGgk....kgGk....",
-        "...kpk........kpk...",
-        "....................",
-        "....................",
-        "...................."
-    ], pal, acc, 7, 4, 9)
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..............kk......kk..",
+        ".............kppkddddkppk.",
+        ".kkkkkk......kgggddddgggk.",
+        "kddddddkk....kghegggghegk.",
+        "kddggggddkkk.kgeewppweegk.",
+        ".kkddddggggggkwwwwkkwwwwk.",
+        "...kkggggggggggwwwwwwwwk..",
+        ".....kggggggggggwwwwwwk...",
+        ".....kggGggggggggwwwwk....",
+        "....kggGk.kggggggkkggk....",
+        "...kggk....kkkkkk..kggk...",
+        "..kppk..............kppk..",
+        "...kk................kk...",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 15, 7, 12)
 
     var run2 := _make_glider_tex([
-        "....................",
-        "....................",
-        "....................",
-        "......pk....kp......",
-        ".....kpgkddkgpk.....",
-        ".....kggddddggk.....",
-        "....kggheggheggk....",
-        "....kggeewwgeegk....",
-        "...kggwwwppwwwggk...",
-        "kddkdgwwwwwwwwggk...",
-        "kdd.ggwwwwwwwwgGk...",
-        ".....kggwwwwwwgk....",
-        "......kggwwwwgk.....",
-        "......kGg..kgGk.....",
-        ".......kpk..kpk.....",
-        "....................",
-        "....................",
-        "...................."
-    ], pal, acc, 6, 4, 9)
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..............kk......kk..",
+        ".............kppkddddkppk.",
+        "..kkkkk......kgggddddgggk.",
+        ".kdddddkk....kghegggghegk.",
+        ".kddgggddkkk.kgeewppweegk.",
+        "..kkdddggggggkwwwwkkwwwwk.",
+        "....kggggggggggwwwwwwwwk..",
+        ".....kggggggggggwwwwwwk...",
+        ".....kggGggggggggwwwwk....",
+        "......kggGgggggggkkggk....",
+        ".......kggk..kggggk.......",
+        "........kppk..kppk........",
+        ".........kk....kk.........",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 15, 6, 11)
 
+    # 3. LOMPAT (JUMP) - Melompat ceria, perut krem terlihat, kedua tangan terangkat
     var jump := _make_glider_tex([
-        "....................",
-        "....................",
-        "......pk....kp......",
-        ".....kpgkddkgpk.....",
-        ".....kggddddggk.....",
-        "....kggheggheggk....",
-        "....kggeewwgeegk....",
-        "...kcgwwwppwwwgck...",
-        "..kccgwwwwwwwwgcck..",
-        "..kdd.kggwwwwggk....",
-        ".kddG..kggwwggk.....",
-        ".kdd..kGgk..kgGk....",
-        ".....kpk......kpk...",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "...................."
-    ], pal, acc, 6, 3, 8)
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "............kk......kk....",
+        "...........kppkddddkppk...",
+        "...........kgggddddgggk...",
+        "...........kghegggghegk...",
+        "...........kgeewppweegk...",
+        "........kppkwwwwkkwwwwkppk",
+        ".........kggkwwwwwwwwkggk.",
+        "..........kgggwwwwwwgggk..",
+        "...........kggwwwwwwggk...",
+        ".....kkkk..kggwwwwwwggk...",
+        "...kkddddkkgggwwwwwwgk....",
+        "..kddggggddgggwwwwwggk....",
+        ".kddggddddkggGggggkggk....",
+        ".kddddkk..kggk....kppk....",
+        "..kkkk....kppk.....kk.....",
+        "...........kk.............",
+        "..........................",
+        ".........................."
+    ], pal, acc, 13, 5, 10)
 
+    # 4. MELUNCUR (GLIDE) - Persis referensi download(10): ekor lebat naik, sayap lebar & 4 cakar pink
     var glide := _make_glider_tex([
-        "....................",
-        "....................",
-        "....................",
-        ".......pk....kp.....",
-        "......kpgkddkgpk....",
-        "..cccckggddddggkcc..",
-        ".cggggggheggheggggc.",
-        "cgggggggeewwgeeggggc",
-        "cggwwwwwwwppwwwwgggc",
-        ".ccwwwwwwwwwwwwwwcc.",
-        "kddccggggggggggcc...",
-        "kddG..cccccccccc....",
-        ".kdd................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "...................."
-    ], pal, acc, 7, 4, 9)
+        "..........................",
+        "..........................",
+        ".......kkkk...............",
+        ".....kkddddkk.............",
+        "....kddggggddk............",
+        "....kddggggddk............",
+        "....kddggggddk..kpk.......",
+        "....kddggggddk.kggk.......",
+        ".....kddggddkkkggggk......",
+        "....cckddddggggggggk......",
+        "...cggggdddgkkggggggkk....",
+        "..kggggggddkppkddddkppk...",
+        ".kppkgggggdkgggddddgggk...",
+        "..kkccgggggkghegggghegkpk.",
+        "....ccgggggkgeewppweegkpk.",
+        "......kggggkwwwwkkwwwwkk..",
+        "......kggGggkwwwwwwwwk....",
+        "......kggk...kkkkkkkk.....",
+        ".....kppk.................",
+        "......kk..................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 13, 11, 16)
 
-    _add_anim(sf, "idle", [idle], 4.0)
+    # 5. MEMANJAT (CLIMB / WALL) - Menempel vertikal di batang pohon/dinding
+    var climb := _make_glider_tex([
+        "..........................",
+        "..........................",
+        "..........................",
+        "............kk.....kk.....",
+        "...........kppkdddkppk....",
+        "...........kggdddddggk....",
+        "..........kghegggghegk....",
+        "..........kgeewppweegk....",
+        "..........kwwwwkkwwwwkppk.",
+        ".........kgggwwwwwwwkggk..",
+        "........kggggwwwwwwwggk...",
+        "........kggGggwwwwwwgk....",
+        ".......kgggGggwwwwwggk....",
+        ".......kggGgggwwwwkppk....",
+        ".....kkkggGggggggk.kk.....",
+        "...kkddddkggggggk.........",
+        "..kddggdddkggkppk.........",
+        ".kddggddddkggk.kk.........",
+        ".kddddkk...kk.............",
+        "..kkkk....................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 13, 4, 9)
+
+    # 6. TUKIK (DIVE) - Menukik tajam ke bawah-kanan, ekor ke atas-kiri + efek garis angin
+    var dive := _make_glider_tex([
+        "..........................",
+        "..c.......................",
+        "...ckkkk..................",
+        "...kddddkk................",
+        "..kddggggddk...c..........",
+        "..kddggggddkk...c.........",
+        "...kddggggdddkk...........",
+        "....kkdddggggggkk.........",
+        "......kggggggggggk........",
+        ".......kgggggkkgggk.......",
+        ".......kggkppkddddkppk....",
+        "......kppkkgggddddgggk....",
+        ".......kk.kghegggghegk....",
+        "..........kgeewppweegk....",
+        "..........kwwwwkkwwwwk....",
+        "...........kwwwwwwwwk.....",
+        "...........kppk..kppk.....",
+        "............kk....kk......",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 12, 10, 15)
+
+    # 7. DASH (AIR DASH) - Melesat horizontal super cepat + garis angin berkilau
+    var dash := _make_glider_tex([
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..cccc....................",
+        "..............kk......kk..",
+        ".............kppkddddkppk.",
+        ".kkkkkkk.....kgggddddgggk.",
+        "kdddddddcc...kghegggghegk.",
+        "kddggggddkkkkkgeewppweegk.",
+        ".kkddddggggggkwwwwkkwwwwk.",
+        "c..kkggggggggggwwwwwwwwkk.",
+        ".ccc.kggggggggggwwwwwwggpk",
+        ".....kggk..kggggggggkkkpk.",
+        "....kppk....kkkkkkkk...k..",
+        ".....kk...................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 15, 7, 12)
+
+    # 8. MENANG (VICTORY) - Pose senang tangan ke atas + senyum + bintang berkilau
+    var victory1 := _make_glider_tex([
+        "..........................",
+        "..........................",
+        "....y...............y.....",
+        "....h.......kk.....kk.....",
+        "...........kppkdddkppk.y..",
+        "..kpk......kggdddddggk....",
+        "..kggk.....kgheggghegk.kpk",
+        "...kggk....kgeewpweegkkggk",
+        "....kggk...kwwwkpkwwwkggk.",
+        ".....kggkkkggwwwwwwwgggk..",
+        "......kkggggwwwwwwwwwgk...",
+        ".......kgggwwwwwwwwwwgk...",
+        ".......kgggwwwwwwwwwwgk.kk",
+        ".......kggGwwwwwwwwwggkddk",
+        "........kggGwwwwwwwggkdddk",
+        "........kggGggggggggkkddk.",
+        "........kggk......kggkdk..",
+        ".......kppk........kppk...",
+        "........kk..........kk....",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 12, 4, 9)
+
+    var victory2 := _make_glider_tex([
+        "..........................",
+        "....y...............y.....",
+        "............kk.....kk.....",
+        "...........kppkdddkppk....",
+        "..kpk......kggdddddggk.h..",
+        "..kggk.....kgheggghegk.kpk",
+        "...kggk....kgeewpweegkkggk",
+        "....kggk...kwwwkpkwwwkggk.",
+        ".....kggkkkggwwwwwwwgggk..",
+        "......kkggggwwwwwwwwwgk...",
+        ".......kgggwwwwwwwwwwgk...",
+        ".......kgggwwwwwwwwwwgk.kk",
+        ".......kggGwwwwwwwwwggkddk",
+        "........kggGwwwwwwwggkdddk",
+        "........kggGggggggggkkddk.",
+        "........kggk......kggkdk..",
+        ".......kppk........kppk...",
+        "........kk..........kk....",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 12, 3, 8)
+
+    _add_anim(sf, "idle", [idle1, idle2], 3.0)
     _add_anim(sf, "run", [run1, run2], 10.0)
     _add_anim(sf, "jump", [jump], 6.0)
     _add_anim(sf, "glide", [glide], 8.0)
-    _add_anim(sf, "wall", [jump], 4.0)
+    _add_anim(sf, "wall", [climb], 6.0)
+    _add_anim(sf, "dive", [dive], 8.0)
+    _add_anim(sf, "dash", [dash], 10.0)
+    _add_anim(sf, "victory", [victory1, victory2], 5.0)
     return sf
 
 static func _add_anim(sf: SpriteFrames, anim_name: String, frames: Array, fps: float) -> void:
@@ -229,7 +441,6 @@ static func _add_anim(sf: SpriteFrames, anim_name: String, frames: Array, fps: f
     sf.set_animation_loop(anim_name, true)
     for tex in frames:
         sf.add_frame(anim_name, tex)
-
 # 25 Sprite Musuh & Rintangan Unik (5 Chapter x 5 Musuh)
 static func create_enemy_texture(enemy_id: String) -> ImageTexture:
     match enemy_id:

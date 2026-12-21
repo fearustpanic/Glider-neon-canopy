@@ -72,9 +72,9 @@ func _ready() -> void:
 
     pip_portrait = AnimatedSprite2D.new()
     pip_portrait.sprite_frames = PixelArtLib.create_player_frames(GameManager.custom_glider)
-    pip_portrait.play("glide" if is_outro else "idle")
+    pip_portrait.play("victory" if is_outro else "idle")
     pip_portrait.position = Vector2(92, 92)
-    pip_portrait.scale = Vector2(3.6, 3.6)
+    pip_portrait.scale = Vector2(3.0, 3.0)
     add_child(pip_portrait)
 
     var panel := PanelContainer.new()

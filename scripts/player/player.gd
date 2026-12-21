@@ -32,6 +32,7 @@ var wall_jump_lock: float = 0.0
 var invuln_timer: float = 0.0
 var shake_strength: float = 0.0
 var is_dead: bool = false
+var is_victory: bool = false
 
 var sprite: AnimatedSprite2D
 var glide_particles: CPUParticles2D
@@ -52,9 +53,9 @@ func _ready() -> void:
 
     var col := CollisionShape2D.new()
     var shape := RectangleShape2D.new()
-    shape.size = Vector2(10, 12)
+    shape.size = Vector2(10, 14)
     col.shape = shape
-    col.position = Vector2(0, 1)
+    col.position = Vector2(0, 2)
     add_child(col)
 
     sprite = AnimatedSprite2D.new()
@@ -86,6 +87,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
     if is_dead:
+        return
+
+    if is_victory:
+        sprite.modulate.a = 1.0
+        cam.offset = Vector2.ZERO
+        velocity.x = move_toward(velocity.x, 0.0, 700.0 * delta)
+        if not is_on_floor():
+            velocity.y += gravity * delta
+        move_and_slide()
+        sprite.play("victory")
+        glide_particles.emitting = false
         return
 
     if invuln_timer > 0.0:
@@ -131,7 +143,7 @@ func _physics_process(delta: float) -> void:
             afterimage_timer = 0.032
             _spawn_afterimage()
         move_and_slide()
-        sprite.play("glide")
+        sprite.play("dash")
         glide_particles.emitting = true
         return
 
@@ -257,7 +269,9 @@ func _spawn_afterimage() -> void:
 func _update_visuals(on_wall: bool) -> void:
     glide_particles.emitting = is_gliding or is_diving
     glide_particles.direction = Vector2(1.0 if sprite.flip_h else -1.0, 0.25)
-    if is_gliding:
+    if is_diving:
+        sprite.play("dive")
+    elif is_gliding:
         sprite.play("glide")
     elif on_wall:
         sprite.play("wall")
@@ -307,7 +321,7 @@ func remove_wind(force: Vector2) -> void:
     wind_vector -= force
 
 func apply_damage(amount: int = 1) -> void:
-    if is_dead:
+    if is_dead or is_victory:
         return
     if amount < 50 and (invuln_timer > 0.0 or dash_timer > 0.0):
         return
@@ -321,3 +335,12 @@ func apply_damage(amount: int = 1) -> void:
     if hp <= 0:
         is_dead = true
         emit_signal("player_died")
+
+func play_victory() -> void:
+    is_victory = true
+    is_gliding = false
+    is_diving = false
+    dash_timer = 0.0
+    sprite.modulate.a = 1.0
+    velocity = Vector2(0.0, -140.0)
+    sprite.play("victory")

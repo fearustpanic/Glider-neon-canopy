@@ -84,17 +84,30 @@ func _ready() -> void:
 
     preview_sprite = AnimatedSprite2D.new()
     preview_sprite.position = Vector2(74, 54)
-    preview_sprite.scale = Vector2(4.0, 4.0)
+    preview_sprite.scale = Vector2(3.0, 3.0)
     stage_holder.add_child(preview_sprite)
 
-    var pose_row := HBoxContainer.new()
-    pose_row.add_theme_constant_override("separation", 4)
-    for anim_name in ["idle", "run", "glide"]:
-        var pb := _flat_btn(anim_name.capitalize(), Color(0.16, 0.25, 0.25), Color(0.90, 0.96, 0.92), Color(0.34, 0.54, 0.48))
+    var pose_grid := GridContainer.new()
+    pose_grid.columns = 4
+    pose_grid.add_theme_constant_override("h_separation", 3)
+    pose_grid.add_theme_constant_override("v_separation", 3)
+    var pose_list := [
+        {"id": "idle", "txt": "Diam"},
+        {"id": "run", "txt": "Lari"},
+        {"id": "jump", "txt": "Lompat"},
+        {"id": "glide", "txt": "Luncur"},
+        {"id": "wall", "txt": "Panjat"},
+        {"id": "dive", "txt": "Tukik"},
+        {"id": "dash", "txt": "Dash"},
+        {"id": "victory", "txt": "Menang"}
+    ]
+    for pitem in pose_list:
+        var pb := _flat_btn(str(pitem["txt"]), Color(0.16, 0.25, 0.25), Color(0.90, 0.96, 0.92), Color(0.34, 0.54, 0.48))
         pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        pb.pressed.connect(_on_pose_pressed.bind(anim_name))
-        pose_row.add_child(pb)
-    left_v.add_child(pose_row)
+        pb.add_theme_font_size_override("font_size", 7)
+        pb.pressed.connect(_on_pose_pressed.bind(str(pitem["id"])))
+        pose_grid.add_child(pb)
+    left_v.add_child(pose_grid)
 
     var preset_lbl := Label.new()
     preset_lbl.text = "Preset Warna Alami:"

@@ -1573,6 +1573,7 @@ func _on_goal_reached(body) -> void:
     if mobile_layer:
         mobile_layer.visible = false
     AudioManager.play_sfx("win")
+    player.play_victory()
 
     var stars: int = 1
     var chip_ratio: float = 1.0 if total_chips == 0 else float(collected_chips) / float(total_chips)
