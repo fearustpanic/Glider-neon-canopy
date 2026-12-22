@@ -66,45 +66,69 @@ class ParallaxNatureBG extends Node2D:
     var chapter_num: int = 1
     var cam_x: float = 0.0
     var anim_t: float = 0.0
-    var trunks_far: Array = []
-    var trunks_mid: Array = []
+    var trees_far: Array = []
+    var trees_mid: Array = []
+    var tex_tree_a: ImageTexture
+    var tex_tree_b: ImageTexture
+    var tex_tree_c: ImageTexture
 
     func init_bg(t: Dictionary, ch: int, seed_val: int) -> void:
         theme = t
         chapter_num = ch
+        var art = preload("res://scripts/graphics/pixel_art.gd")
+        var g: Color = t["tile_edge"]
+        var ac: Color = t["accent"]
+        var ac2: Color = t["accent2"]
+        var bark := Color(0.42, 0.27, 0.18)
+
+        match ch:
+            1:
+                tex_tree_a = art.create_tree_texture("oak", g, g.lightened(0.28), g.darkened(0.30), bark)
+                tex_tree_b = art.create_tree_texture("oak", ac, ac.lightened(0.25), ac.darkened(0.30), bark)
+                tex_tree_c = art.create_tree_texture("tall_canopy", g.darkened(0.08), g.lightened(0.22), g.darkened(0.34), bark)
+            2:
+                tex_tree_a = art.create_tree_texture("palm", g, g.lightened(0.28), g.darkened(0.30), bark)
+                tex_tree_b = art.create_tree_texture("tall_canopy", Color(0.18, 0.56, 0.36), Color(0.40, 0.78, 0.50), Color(0.10, 0.32, 0.24), bark)
+                tex_tree_c = art.create_tree_texture("oak", g.darkened(0.12), g.lightened(0.22), g.darkened(0.36), bark)
+            3:
+                tex_tree_a = art.create_tree_texture("oak", g, g.lightened(0.26), g.darkened(0.30), bark)
+                tex_tree_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.26), ac.darkened(0.28), bark)
+                tex_tree_c = art.create_tree_texture("palm", g, ac2, g.darkened(0.32), bark)
+            4:
+                tex_tree_a = art.create_tree_texture("autumn", ac, ac2, ac.darkened(0.34), bark)
+                tex_tree_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.24), ac.darkened(0.24), bark)
+                tex_tree_c = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.36, 0.22, 0.18))
+            _:
+                tex_tree_a = art.create_tree_texture("pine", Color(0.18, 0.48, 0.42), Color(0.86, 0.95, 1.0), Color(0.10, 0.26, 0.28), bark)
+                tex_tree_b = art.create_tree_texture("frost", Color(0.46, 0.84, 0.96), Color(0.92, 0.98, 1.0), Color(0.22, 0.50, 0.78), Color(0.38, 0.34, 0.56))
+                tex_tree_c = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.24, 0.36, 0.58))
+
         var rng := RandomNumberGenerator.new()
         rng.seed = seed_val
-        for i in range(28):
-            trunks_far.append({
-                "x": float(i) * 26.0 + rng.randf_range(-4.0, 4.0),
-                "w": rng.randf_range(8.0, 14.0),
-                "h": rng.randf_range(160.0, 260.0),
-                "var": rng.randi_range(0, 2)
-            })
-        for i in range(18):
-            trunks_mid.append({
-                "x": float(i) * 44.0 + rng.randf_range(-6.0, 6.0),
-                "w": rng.randf_range(10.0, 18.0),
-                "var": rng.randi_range(0, 2)
-            })
+        for i in range(14):
+            trees_far.append({"x": float(i) * 52.0 + rng.randf_range(-6.0, 6.0), "y": rng.randf_range(114.0, 148.0), "sc": rng.randf_range(1.6, 2.1), "k": i % 3})
+        for i in range(10):
+            trees_mid.append({"x": float(i) * 76.0 + rng.randf_range(-8.0, 8.0), "y": rng.randf_range(128.0, 158.0), "sc": rng.randf_range(2.1, 2.7), "k": (i + 1) % 3})
+
+    func _pick_tree(k: int) -> ImageTexture:
+        if k == 0:
+            return tex_tree_a
+        elif k == 1:
+            return tex_tree_b
+        return tex_tree_c
 
     func _draw() -> void:
         var sky_top: Color = theme["sky_top"]
         var sky_mid: Color = theme["sky_mid"]
         var sky_bot: Color = theme["sky_bot"]
-        var neon_col: Color = theme["neon"]
-        var acc_col: Color = theme["accent"]
         var acc2_col: Color = theme["accent2"]
         var far_col: Color = theme["hill_far"]
-        var mid_col: Color = theme["hill_mid"]
 
-        # Gradien langit lembut
         for i in range(14):
             var frac: float = float(i) / 13.0
             var c: Color = sky_top.lerp(sky_mid, frac * 2.0) if frac < 0.5 else sky_mid.lerp(sky_bot, (frac - 0.5) * 2.0)
             draw_rect(Rect2(0, i * 20, 480, 21), c)
 
-        # Aurora lembut khusus Chapter 5
         if chapter_num == 5:
             for i in range(18):
                 var ax: float = float(i) * 28.0
@@ -112,64 +136,33 @@ class ParallaxNatureBG extends Node2D:
                 draw_rect(Rect2(ax, 18.0 + wave, 30.0, 20.0), Color(0.30, 0.90, 0.74, 0.20))
                 draw_rect(Rect2(ax, 34.0 + wave, 30.0, 16.0), Color(0.68, 0.44, 0.88, 0.16))
 
-        # Bulan / Matahari lembut
         var sun_x: float = 385.0 - fmod(cam_x * 0.02, 520.0)
         draw_circle(Vector2(sun_x, 52.0), 26.0, acc2_col * Color(1, 1, 1, 0.20))
         draw_circle(Vector2(sun_x, 52.0), 15.0, Color(0.98, 0.96, 0.86, 0.55))
 
-        # Lapis Belakang: Batang pohon / bambu jauh samar (seperti referensi hutan berlapis)
-        var far_trunk_c: Color = far_col.lerp(sky_bot, 0.35)
-        for tr in trunks_far:
-            var px: float = fposmod(float(tr["x"]) - cam_x * 0.14, 700.0) - 60.0
-            var pw: float = float(tr["w"])
-            draw_rect(Rect2(px, 0.0, pw, 270.0), far_trunk_c * Color(1, 1, 1, 0.55))
-            if chapter_num == 2:
-                for ny in [46.0, 96.0, 146.0, 196.0]:
-                    draw_rect(Rect2(px - 1.0, ny, pw + 2.0, 2.0), sky_mid * Color(1, 1, 1, 0.45))
+        # Bukit jauh
+        for i in range(10):
+            var hx: float = fposmod(float(i) * 76.0 - cam_x * 0.08, 700.0) - 80.0
+            draw_circle(Vector2(hx, 236.0), 58.0, far_col * Color(1, 1, 1, 0.65))
 
-        # Lapis Tengah: Batang pohon / bambu tajam dengan highlight tepi + kanopi atas
-        var mid_trunk_c: Color = mid_col.darkened(0.18)
-        var hi_trunk_c: Color = mid_col.lightened(0.22)
-        for tr in trunks_mid:
-            var px: float = fposmod(float(tr["x"]) - cam_x * 0.28, 760.0) - 80.0
-            var pw: float = float(tr["w"])
-            var v: int = int(tr["var"])
-            if chapter_num == 2:
-                # Bambu beruas dengan garis highlight
-                draw_rect(Rect2(px, 0.0, pw, 270.0), mid_trunk_c)
-                draw_rect(Rect2(px + 2.0, 0.0, 2.0, 270.0), hi_trunk_c * Color(1, 1, 1, 0.55))
-                draw_rect(Rect2(px, 0.0, 1.0, 270.0), Color(0.06, 0.12, 0.12, 0.65))
-                draw_rect(Rect2(px + pw - 1.0, 0.0, 1.0, 270.0), Color(0.06, 0.12, 0.12, 0.65))
-                for ny in [38.0, 84.0, 130.0, 176.0, 218.0]:
-                    draw_rect(Rect2(px - 1.0, ny, pw + 2.0, 2.0), Color(0.08, 0.16, 0.15, 0.8))
-                    draw_rect(Rect2(px, ny + 2.0, pw, 1.0), acc2_col * Color(1, 1, 1, 0.35))
-            elif chapter_num == 5:
-                # Pohon pinus bersalju tinggi
-                draw_rect(Rect2(px + pw * 0.3, 45.0, pw * 0.4, 225.0), Color(0.18, 0.20, 0.28))
-                for py in [35.0, 62.0, 92.0]:
-                    draw_polygon(PackedVector2Array([Vector2(px + pw * 0.5, py), Vector2(px - 14.0, py + 30.0), Vector2(px + pw + 14.0, py + 30.0)]), PackedColorArray([mid_trunk_c]))
-            else:
-                # Batang pohon besar alami + dedaunan di atas
-                var bark_c: Color = Color(0.26, 0.20, 0.18) if chapter_num != 4 else Color(0.28, 0.16, 0.18)
-                draw_rect(Rect2(px, 0.0, pw, 270.0), bark_c * Color(1, 1, 1, 0.72))
-                draw_rect(Rect2(px + 2.0, 0.0, 2.0, 270.0), bark_c.lightened(0.22) * Color(1, 1, 1, 0.5))
-                var leaf_c: Color = mid_col if v == 0 else (acc_col * Color(0.85, 0.85, 0.85, 0.75) if v == 1 else acc2_col * Color(0.8, 0.8, 0.8, 0.75))
-                draw_circle(Vector2(px + pw * 0.5, 22.0), 22.0, leaf_c * Color(1, 1, 1, 0.7))
+        # Pohon pixel art lapis belakang (samar)
+        for tr in trees_far:
+            var px: float = fposmod(float(tr["x"]) - cam_x * 0.16, 700.0) - 80.0
+            var sc: float = float(tr["sc"])
+            draw_texture_rect(_pick_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.76, 0.84, 0.86, 0.78))
 
-        # Siluet semak gelap di garis cakrawala bawah (persis referensi Shop Keeper & Ninja Platformer)
-        var bush_sil: Color = far_col.darkened(0.45)
-        for i in range(22):
-            var bx: float = fposmod(float(i) * 36.0 - cam_x * 0.42, 760.0) - 60.0
-            var br: float = 16.0 + float((i * 13) % 12)
-            draw_circle(Vector2(bx, 224.0), br, bush_sil)
+        # Pohon pixel art lapis tengah (jelas & berdetail)
+        for tr in trees_mid:
+            var px: float = fposmod(float(tr["x"]) - cam_x * 0.30, 760.0) - 100.0
+            var sc: float = float(tr["sc"])
+            draw_texture_rect(_pick_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.90, 0.94, 0.92, 0.94))
 
-        # Bingkai tajuk daun tipis di paling atas layar (y = 0..10)
-        var top_canopy: Color = theme["tile_edge"].darkened(0.25)
+        # Bingkai daun tipis di tepi paling atas layar
+        var top_canopy: Color = theme["tile_edge"].darkened(0.28)
         for i in range(28):
             var cx: float = fposmod(float(i) * 22.0 - cam_x * 0.55, 620.0) - 30.0
             var cr: float = 8.0 + float((i * 7) % 5)
             draw_circle(Vector2(cx, 2.0), cr, top_canopy)
-
 # --- Lapisan Sungai Air Berkilau di Bawah Lantai 1 ---
 class AnimatedWaterLayer extends Node2D:
     var water_tex: ImageTexture
@@ -185,6 +178,31 @@ class AnimatedWaterLayer extends Node2D:
             draw_texture(water_tex, Vector2(float(i) * 16.0 - off, 258.0))
         # Garis pantulan rumput gelap di tepi paling bawah
         draw_rect(Rect2(0, 265, 480, 5), Color(0.05, 0.14, 0.18, 0.65))
+
+# --- RINTANGAN POHON MATI BERDURI (Referensi download 23: Pohon Gnarled) ---
+class GnarledTreeHazard extends Area2D:
+    var trunk_col: Color = Color(0.42, 0.27, 0.18)
+
+    func _ready() -> void:
+        collision_layer = 4
+        collision_mask = 2
+        var col := CollisionShape2D.new()
+        var s := RectangleShape2D.new()
+        s.size = Vector2(16, 22)
+        col.shape = s
+        col.position = Vector2(0, 2)
+        add_child(col)
+
+        var spr := Sprite2D.new()
+        var art = preload("res://scripts/graphics/pixel_art.gd")
+        spr.texture = art.create_tree_texture("gnarled", trunk_col, trunk_col, trunk_col, trunk_col)
+        spr.scale = Vector2(0.72, 0.72)
+        add_child(spr)
+        body_entered.connect(_on_hit)
+
+    func _on_hit(body) -> void:
+        if body.is_in_group("player"):
+            body.apply_damage(1)
 
 # --- RINTANGAN 1: Platform Bergerak (Moving Canopy) ---
 class MovingPlatform extends AnimatableBody2D:
@@ -1346,6 +1364,35 @@ func _spawn_enemy_by_def(edef: Dictionary, plat_x: float, plat_y: float, plat_w:
         add_child(sh)
 
 # === GENERATOR MAP 2 LANTAI (Lantai 1 Sungai/Jembatan + Lantai 2 Kanopi Melayang + Pijakan Kayu One-Way) ===
+func _add_scenic_tree(x: float, floor_y: float, style: String, sc: float = 1.15) -> void:
+    var g: Color = theme["tile_edge"]
+    var ac: Color = theme["accent"]
+    var ac2: Color = theme["accent2"]
+    var bark := Color(0.42, 0.27, 0.18)
+    var tex: ImageTexture
+    if style == "autumn":
+        tex = PixelArtLib.create_tree_texture("autumn", ac, ac2, ac.darkened(0.30), bark)
+    elif style == "pine":
+        tex = PixelArtLib.create_tree_texture("pine", Color(0.18, 0.48, 0.42), Color(0.86, 0.95, 1.0), Color(0.10, 0.26, 0.28), bark)
+    elif style == "palm":
+        tex = PixelArtLib.create_tree_texture("palm", g, g.lightened(0.28), g.darkened(0.30), bark)
+    elif style == "frost":
+        tex = PixelArtLib.create_tree_texture("frost", Color(0.46, 0.84, 0.96), Color(0.92, 0.98, 1.0), Color(0.22, 0.50, 0.78), Color(0.38, 0.34, 0.56))
+    else:
+        tex = PixelArtLib.create_tree_texture("oak", g, g.lightened(0.28), g.darkened(0.30), bark)
+    var spr := Sprite2D.new()
+    spr.texture = tex
+    spr.scale = Vector2(sc, sc)
+    spr.position = Vector2(x, floor_y - 21.0 * sc)
+    spr.z_index = -1
+    add_child(spr)
+
+func _add_gnarled_obstacle(x: float, floor_y: float) -> void:
+    var gt := GnarledTreeHazard.new()
+    gt.trunk_col = Color(0.28, 0.38, 0.56) if chapter_num == 5 else Color(0.42, 0.26, 0.18)
+    gt.position = Vector2(x, floor_y - 14.0)
+    add_child(gt)
+
 func _build_two_floor_level() -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = chapter_num * 10000 + level_num * 137
@@ -1436,6 +1483,16 @@ func _build_two_floor_level() -> void:
             add_child(vine)
 
         # --- LANTAI 1 (BAWAH) ---
+        var sc_style: String = "oak"
+        if chapter_num == 2:
+            sc_style = "palm"
+        elif chapter_num == 3 or chapter_num == 4:
+            sc_style = "autumn"
+        elif chapter_num == 5:
+            sc_style = "pine" if (z % 2 == 0) else "frost"
+        _add_scenic_tree(next_x + lower_w - 22.0, floor1_y, sc_style, 1.15)
+        if z % 2 == 1 and lower_w >= 132.0:
+            _add_gnarled_obstacle(next_x + lower_w * 0.68, floor1_y)
         _add_lush_platform(next_x, floor1_y, lower_w, 34.0, false, is_ice, rng)
         if rng.randf() < 0.72:
             _add_chip(Vector2(next_x + lower_w * 0.38, floor1_y - 16.0))

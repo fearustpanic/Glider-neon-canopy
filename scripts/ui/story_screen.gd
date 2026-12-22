@@ -22,14 +22,41 @@ var scene_bg: StoryNatureBG
 
 class StoryNatureBG extends Node2D:
     var theme: Dictionary = {}
+    var chapter_num: int = 1
     var t: float = 0.0
+    var tex_a: ImageTexture
+    var tex_b: ImageTexture
+
+    func setup_trees(ch: int, th: Dictionary) -> void:
+        chapter_num = ch
+        theme = th
+        var art = preload("res://scripts/graphics/pixel_art.gd")
+        var g: Color = th["tile_edge"]
+        var ac: Color = th["accent"]
+        var ac2: Color = th["accent2"]
+        var bark := Color(0.42, 0.27, 0.18)
+        match ch:
+            1:
+                tex_a = art.create_tree_texture("oak", g, g.lightened(0.28), g.darkened(0.30), bark)
+                tex_b = art.create_tree_texture("oak", ac, ac.lightened(0.24), ac.darkened(0.30), bark)
+            2:
+                tex_a = art.create_tree_texture("palm", g, g.lightened(0.26), g.darkened(0.30), bark)
+                tex_b = art.create_tree_texture("tall_canopy", g.darkened(0.1), g.lightened(0.2), g.darkened(0.35), bark)
+            3:
+                tex_a = art.create_tree_texture("oak", g, g.lightened(0.26), g.darkened(0.30), bark)
+                tex_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.24), ac.darkened(0.26), bark)
+            4:
+                tex_a = art.create_tree_texture("autumn", ac, ac2, ac.darkened(0.32), bark)
+                tex_b = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.36, 0.22, 0.18))
+            _:
+                tex_a = art.create_tree_texture("pine", Color(0.18, 0.48, 0.42), Color(0.84, 0.94, 0.98), Color(0.10, 0.26, 0.28), bark)
+                tex_b = art.create_tree_texture("frost", Color(0.46, 0.84, 0.96), Color(0.92, 0.98, 1.0), Color(0.22, 0.50, 0.78), Color(0.38, 0.34, 0.56))
 
     func _draw() -> void:
         var top_col: Color = theme["sky_top"]
         var mid_col_sky: Color = theme["sky_mid"]
         var bot_col: Color = theme["sky_bot"]
         var far_col: Color = theme["hill_far"]
-        var mid_col: Color = theme["hill_mid"]
         var neon_col: Color = theme["neon"]
         var acc_col: Color = theme["accent"]
 
@@ -38,26 +65,25 @@ class StoryNatureBG extends Node2D:
             var c: Color = top_col.lerp(mid_col_sky, f * 2.0) if f < 0.5 else mid_col_sky.lerp(bot_col, (f - 0.5) * 2.0)
             draw_rect(Rect2(0, i * 20, 480, 21), c)
 
-        draw_circle(Vector2(385, 52), 26, acc_col * Color(1, 1, 1, 0.25))
-        draw_circle(Vector2(385, 52), 16, Color(1.0, 0.98, 0.88, 0.72))
+        draw_circle(Vector2(385, 52), 26, acc_col * Color(1, 1, 1, 0.22))
+        draw_circle(Vector2(385, 52), 16, Color(1.0, 0.98, 0.88, 0.65))
 
         for i in range(9):
             var hx: float = float(i) * 64.0 - 16.0
             var r: float = 54.0 + float((i * 19) % 24)
             draw_circle(Vector2(hx, 210.0), r, far_col)
 
-        for i in range(16):
-            var tx: float = float(i) * 34.0 + 8.0
-            var th: float = 42.0 + float((i * 23) % 32)
-            draw_rect(Rect2(tx - 3.0, 215.0 - th * 0.5, 6.0, th * 0.6), Color(0.36, 0.24, 0.16))
-            draw_circle(Vector2(tx, 215.0 - th * 0.65), 16.0, mid_col)
-            draw_circle(Vector2(tx + 5.0, 215.0 - th * 0.55), 11.0, mid_col.lightened(0.14))
+        if tex_a and tex_b:
+            for i in range(9):
+                var tx: float = float(i) * 58.0 - 10.0
+                var ty: float = 98.0 + float((i * 17) % 24)
+                var tex: ImageTexture = tex_a if (i % 2 == 0) else tex_b
+                draw_texture_rect(tex, Rect2(tx, ty, 72.0, 84.0), false)
 
         for i in range(12):
             var fx: float = fposmod(float(i * 41) + sin(t + float(i)) * 14.0, 480.0)
-            var fy: float = 36.0 + fposmod(float(i * 29) + cos(t * 0.8 + float(i)) * 12.0, 100.0)
+            var fy: float = 36.0 + fposmod(float(i * 29) + cos(t * 0.8 + float(i)) * 12.0, 96.0)
             draw_rect(Rect2(fx, fy, 2, 2), neon_col * Color(1, 1, 1, 0.78))
-
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     var theme: Dictionary = GameManager.CHAPTER_THEMES[chapter_num]
@@ -67,7 +93,7 @@ func _ready() -> void:
     AudioManager.play_bgm("ch" + str(chapter_num))
 
     scene_bg = StoryNatureBG.new()
-    scene_bg.theme = theme
+    scene_bg.setup_trees(chapter_num, theme)
     add_child(scene_bg)
 
     pip_portrait = AnimatedSprite2D.new()

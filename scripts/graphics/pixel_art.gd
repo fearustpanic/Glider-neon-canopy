@@ -432,6 +432,58 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
     _add_anim(sf, "wall", [climb], 6.0)
     _add_anim(sf, "dive", [dive], 8.0)
     _add_anim(sf, "dash", [dash], 10.0)
+    # 9. KESAKITAN / PUSING (HURT) - Mata > < kesakitan, benjol merah, bintang pusing berputar
+    var hurt1 := _make_glider_tex([
+        "..........................",
+        "..........y.....h.........",
+        ".........h.y...r.y........",
+        "...........kkrrrrkk.......",
+        "..........kppkrrkppk......",
+        "..........kggddddggk......",
+        ".........kgkegggkegk......",
+        ".........kggkeggkegk......",
+        "........kggwwpkpwwggk.....",
+        "....kkkkkggwwkpkwwggk.....",
+        "..kkddddkgggwwwwwgggk.....",
+        ".kddggddkggGwwwwwwgGk.....",
+        ".kddggddkggGwwwwwggGk.....",
+        "..kddddkkggGggggggGgk.....",
+        "...kkkk..kppk....kppk.....",
+        "..........kk......kk......",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 11, 4, 9)
+
+    var hurt2 := _make_glider_tex([
+        "..........................",
+        "........h.........y.......",
+        ".......y.h....rr...h......",
+        "...........kkrrrrkk.......",
+        "..........kppkrrkppk......",
+        "..........kggddddggk......",
+        ".........kgkegggkegk......",
+        ".........kggkeggkegk......",
+        "........kggwwpkpwwggk.....",
+        "....kkkkkggwwkpkwwggk.....",
+        "..kkddddkgggwwwwwgggk.....",
+        ".kddggddkggGwwwwwwgGk.....",
+        ".kddggddkggGwwwwwggGk.....",
+        "..kddddkkggGggggggGgk.....",
+        "...kkkk..kppk....kppk.....",
+        "..........kk......kk......",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 11, 4, 9)
+
+    _add_anim(sf, "hurt", [hurt1, hurt2], 6.0)
     _add_anim(sf, "victory", [victory1, victory2], 5.0)
     return sf
 
@@ -1414,3 +1466,256 @@ static func create_guide_frog_texture() -> ImageTexture:
         ".kTTTTTTTTTTTk..........",
         "..kkkkkkkkkkk..........."
     ], p)
+
+static var _tree_cache: Dictionary = {}
+
+static func _plot_px(img: Image, x: int, y: int, col: Color) -> void:
+    if x >= 0 and x < img.get_width() and y >= 0 and y < img.get_height():
+        img.set_pixel(x, y, col)
+
+static func _fill_leaf_blob(img: Image, cx: float, cy: float, rx: float, ry: float, c_hi: Color, c_mid: Color, c_sh: Color) -> void:
+    var x0: int = maxi(1, int(floor(cx - rx)))
+    var x1: int = mini(img.get_width() - 2, int(ceil(cx + rx)))
+    var y0: int = maxi(1, int(floor(cy - ry)))
+    var y1: int = mini(img.get_height() - 2, int(ceil(cy + ry)))
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            var nx: float = (float(x) - cx) / maxf(1.0, rx)
+            var ny: float = (float(y) - cy) / maxf(1.0, ry)
+            var d: float = nx * nx + ny * ny
+            if d <= 1.0:
+                var col: Color = c_mid
+                var shade: float = nx * 0.45 + ny * 0.75
+                if shade < -0.22 and ((x + y) % 3 != 0 or shade < -0.48):
+                    col = c_hi
+                elif shade > 0.34 or (shade > 0.16 and (x + y) % 2 == 0):
+                    col = c_sh
+                img.set_pixel(x, y, col)
+
+static func _draw_root_trunk(img: Image, cx: int, top_y: int, bot_y: int, half_w: int, bark: Color) -> void:
+    var b_hi: Color = bark.lightened(0.24)
+    var b_sh: Color = bark.darkened(0.30)
+    for y in range(top_y, bot_y + 1):
+        var frac: float = float(y - top_y) / maxf(1.0, float(bot_y - top_y))
+        var flare: int = int(pow(frac, 2.2) * 4.0)
+        var w_now: int = half_w + flare
+        for x in range(cx - w_now, cx + w_now + 1):
+            var col: Color = bark
+            if x <= cx - w_now + 1:
+                col = b_hi
+            elif x >= cx + w_now - 1:
+                col = b_sh
+            elif (x + y * 2) % 5 == 0:
+                col = b_sh
+            elif (x == cx - 1 and y % 3 == 0):
+                col = b_hi
+            _plot_px(img, x, y, col)
+    # Akar mencengkeram tanah (seperti pohon di referensi)
+    _fill_leaf_blob(img, float(cx - half_w - 2), float(bot_y), 3.2, 2.0, b_hi, bark, b_sh)
+    _fill_leaf_blob(img, float(cx + half_w + 2), float(bot_y), 3.2, 2.0, b_hi, bark, b_sh)
+    _fill_leaf_blob(img, float(cx), float(bot_y + 1), 2.8, 1.8, b_hi, bark, b_sh)
+
+static func _apply_pixel_outline(img: Image, outline_col: Color) -> void:
+    var w: int = img.get_width()
+    var h: int = img.get_height()
+    var copy := img.duplicate() as Image
+    for y in range(h):
+        for x in range(w):
+            if copy.get_pixel(x, y).a > 0.1:
+                continue
+            var near: bool = false
+            for d in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+                var nx: int = x + d.x
+                var ny: int = y + d.y
+                if nx >= 0 and nx < w and ny >= 0 and ny < h:
+                    if copy.get_pixel(nx, ny).a > 0.1:
+                        near = true
+                        break
+            if near:
+                img.set_pixel(x, y, outline_col)
+
+# Generator 7 Gaya Pohon Pixel Art Detail (Referensi download (23).jpg)
+static func create_tree_texture(style: String, leaf_main: Color, leaf_hi: Color, leaf_sh: Color, trunk_col: Color) -> ImageTexture:
+    var key: String = "%s_%s_%s_%s_%s" % [style, leaf_main.to_html(false), leaf_hi.to_html(false), leaf_sh.to_html(false), trunk_col.to_html(false)]
+    if _tree_cache.has(key):
+        return _tree_cache[key]
+
+    var w: int = 38
+    var h: int = 44
+    var img := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+    var cx: int = 19
+
+    match style:
+        "oak":
+            _draw_root_trunk(img, cx, 24, 40, 3, trunk_col)
+            var blobs: Array = [
+                Vector4(19, 24, 13, 6, 0),
+                Vector4(10, 21, 7, 6, 0),
+                Vector4(28, 21, 7, 6, 0),
+                Vector4(19, 17, 13, 8, 0),
+                Vector4(11, 14, 7, 6, 0),
+                Vector4(27, 14, 7, 6, 0),
+                Vector4(19, 9, 9, 6, 0),
+                Vector4(14, 11, 6, 5, 0),
+                Vector4(24, 11, 6, 5, 0)
+            ]
+            for b in blobs:
+                _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
+        "autumn":
+            _draw_root_trunk(img, cx, 25, 40, 3, trunk_col)
+            var blobs2: Array = [
+                Vector4(19, 25, 14, 6, 0),
+                Vector4(9, 20, 7, 6, 0),
+                Vector4(29, 20, 7, 6, 0),
+                Vector4(19, 17, 14, 8, 0),
+                Vector4(12, 12, 7, 6, 0),
+                Vector4(26, 12, 7, 6, 0),
+                Vector4(19, 8, 8, 5, 0)
+            ]
+            for b in blobs2:
+                _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
+            # Bintik daun emas berkilau di mahkota
+            for p in [Vector2i(13, 12), Vector2i(22, 10), Vector2i(16, 17), Vector2i(26, 18), Vector2i(11, 20)]:
+                _plot_px(img, p.x, p.y, leaf_hi.lightened(0.25))
+        "tall_canopy":
+            _draw_root_trunk(img, cx, 28, 40, 3, trunk_col)
+            var blobs3: Array = [
+                Vector4(19, 26, 11, 6, 0),
+                Vector4(19, 20, 10, 6, 0),
+                Vector4(19, 14, 9, 6, 0),
+                Vector4(19, 8, 7, 5, 0),
+                Vector4(14, 22, 6, 5, 0),
+                Vector4(24, 22, 6, 5, 0),
+                Vector4(15, 14, 5, 5, 0),
+                Vector4(23, 14, 5, 5, 0)
+            ]
+            for b in blobs3:
+                _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
+        "palm":
+            _draw_root_trunk(img, cx, 17, 40, 2, trunk_col)
+            # Garis ruas batang palem
+            for ry in [21, 25, 29, 33, 37]:
+                for rx in range(cx - 2, cx + 3):
+                    _plot_px(img, rx, ry, trunk_col.darkened(0.35))
+            # 7 Pelepah daun palem menyebar
+            var fronds: Array = [
+                Vector2(-13, 3), Vector2(-12, -5), Vector2(-6, -11),
+                Vector2(0, -12),
+                Vector2(6, -11), Vector2(12, -5), Vector2(13, 3)
+            ]
+            for f in fronds:
+                var fv: Vector2 = f
+                for step in range(1, 9):
+                    var ft: float = float(step) / 8.0
+                    var fx: float = float(cx) + fv.x * ft
+                    var fy: float = 16.0 + fv.y * ft + ft * ft * 4.5
+                    var rad: float = 3.2 - ft * 1.4
+                    _fill_leaf_blob(img, fx, fy, rad, rad * 0.85, leaf_hi, leaf_main, leaf_sh)
+        "pine":
+            _draw_root_trunk(img, cx, 30, 40, 2, trunk_col)
+            # 4 tingkat dahan pinus bertingkat
+            var tiers: Array = [
+                Vector3(31, 14, 7),
+                Vector3(24, 12, 7),
+                Vector3(17, 10, 7),
+                Vector3(10, 7, 7)
+            ]
+            for tr in tiers:
+                var ty: int = int(tr.x)
+                var tw: int = int(tr.y)
+                var th: int = int(tr.z)
+                for row in range(th):
+                    var frac: float = float(row) / maxf(1.0, float(th - 1))
+                    var span: int = int(round(frac * float(tw)))
+                    for dx in range(-span, span + 1):
+                        var px: int = cx + dx
+                        var py: int = ty - th + row
+                        var col: Color = leaf_main
+                        if row <= 2 and dx <= 1:
+                            col = leaf_hi
+                        elif row >= th - 2 or dx > span - 2:
+                            col = leaf_sh
+                        elif (px + py) % 4 == 0:
+                            col = leaf_hi
+                        _plot_px(img, px, py, col)
+        "frost":
+            # Pohon awan es mistis (referensi baris 3 kolom 5)
+            _draw_root_trunk(img, cx, 26, 40, 3, trunk_col)
+            var fblobs: Array = [
+                Vector4(19, 24, 11, 6, 0),
+                Vector4(12, 20, 7, 6, 0),
+                Vector4(26, 20, 7, 6, 0),
+                Vector4(19, 15, 11, 7, 0),
+                Vector4(15, 9, 7, 6, 0),
+                Vector4(23, 10, 6, 5, 0),
+                Vector4(19, 5, 5, 4, 0)
+            ]
+            for b in fblobs:
+                _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
+        "gnarled":
+            # Pohon mati bercabang tajam (referensi baris 1 kolom 1 — untuk rintangan & tabrakan)
+            _draw_root_trunk(img, cx, 18, 40, 4, trunk_col)
+            var b_hi: Color = trunk_col.lightened(0.22)
+            var b_sh: Color = trunk_col.darkened(0.32)
+            var branches: Array = [
+                [Vector2(17, 20), Vector2(8, 12), Vector2(4, 7)],
+                [Vector2(21, 20), Vector2(30, 12), Vector2(34, 7)],
+                [Vector2(18, 19), Vector2(14, 9), Vector2(12, 4)],
+                [Vector2(20, 19), Vector2(24, 9), Vector2(27, 4)],
+                [Vector2(19, 18), Vector2(19, 10), Vector2(17, 5)]
+            ]
+            for br in branches:
+                var p0: Vector2 = br[0]
+                var p1: Vector2 = br[1]
+                var p2: Vector2 = br[2]
+                for s in range(12):
+                    var t0: float = float(s) / 11.0
+                    var pt: Vector2 = p0.lerp(p1, t0) if t0 < 0.55 else p1.lerp(p2, (t0 - 0.55) / 0.45)
+                    var r: float = 2.4 - t0 * 1.4
+                    _fill_leaf_blob(img, pt.x, pt.y, r, r, b_hi, trunk_col, b_sh)
+        _:
+            _draw_root_trunk(img, cx, 24, 40, 3, trunk_col)
+            _fill_leaf_blob(img, 19, 16, 12, 10, leaf_hi, leaf_main, leaf_sh)
+
+    _apply_pixel_outline(img, Color(0.08, 0.09, 0.12, 1.0))
+    var tex := ImageTexture.create_from_image(img)
+    _tree_cache[key] = tex
+    return tex
+
+# Kupu-Kupu Pixel Art Detail (2 frame kepak sayap — menggantikan bintik abstrak)
+static func create_butterfly_frames(wing_col: Color, spot_col: Color) -> SpriteFrames:
+    var pal: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.10, 0.08, 0.12, 1.0),
+        "w": wing_col,
+        "W": wing_col.darkened(0.24),
+        "s": spot_col,
+        "h": Color(0.98, 0.98, 0.96, 1.0)
+    }
+    var f_open := from_ascii([
+        "..k........k..",
+        ".kwwk.kk.kwwk.",
+        "kwwswk..kwswwk",
+        "kwshwwkkwwhswk",
+        ".kWWwwkkwwWWk.",
+        "..kkkWkkWkkk..",
+        "..kWswkkwsWk..",
+        "...kWWkkWWk...",
+        "....kkkkkk...."
+    ], pal)
+    var f_mid := from_ascii([
+        "....k....k....",
+        "...kwk..kwk...",
+        "..kwswkkwswk..",
+        "..kwhwkkwhwk..",
+        "...kWWkkWWk...",
+        "...kWskksWk...",
+        "....kWkkWk....",
+        ".....kkkk.....",
+        ".............."
+    ], pal)
+    var sf := SpriteFrames.new()
+    if sf.has_animation("default"):
+        sf.remove_animation("default")
+    _add_anim(sf, "fly", [f_open, f_mid], 8.0)
+    return sf
