@@ -416,13 +416,16 @@ class GroundPatrolEnemy extends Area2D:
         collision_mask = 2
         var col := CollisionShape2D.new()
         var s := RectangleShape2D.new()
-        s.size = Vector2(12, 9)
+        s.size = Vector2(14, 12)
         col.shape = s
         add_child(col)
         spr = Sprite2D.new()
         var art = preload("res://scripts/graphics/pixel_art.gd")
         spr.texture = art.create_enemy_texture(enemy_id)
-        spr.scale = Vector2(1.15, 1.15)
+        var ts: Vector2 = spr.texture.get_size()
+        var sc: float = 1.0 if maxf(ts.x, ts.y) >= 15.0 else 1.2
+        spr.scale = Vector2(sc, sc)
+        spr.position.y = (12.0 - ts.y * sc) * 0.5
         add_child(spr)
         body_entered.connect(_on_hit)
 
@@ -453,6 +456,8 @@ class GroundPatrolEnemy extends Area2D:
 class StaticHazard extends Area2D:
     var enemy_id: String = "c1_rose"
     var spr: Sprite2D
+    var base_scale: float = 1.0
+    var tex_h: float = 16.0
     var t: float = 0.0
 
     func _ready() -> void:
@@ -460,19 +465,25 @@ class StaticHazard extends Area2D:
         collision_mask = 2
         var col := CollisionShape2D.new()
         var s := RectangleShape2D.new()
-        s.size = Vector2(12, 8)
+        s.size = Vector2(13, 14)
         col.shape = s
         add_child(col)
         spr = Sprite2D.new()
         var art = preload("res://scripts/graphics/pixel_art.gd")
         spr.texture = art.create_enemy_texture(enemy_id)
-        spr.scale = Vector2(1.25, 1.25)
+        var ts: Vector2 = spr.texture.get_size()
+        tex_h = ts.y
+        base_scale = 1.0 if maxf(ts.x, ts.y) >= 15.0 else 1.25
+        spr.scale = Vector2(base_scale, base_scale)
+        spr.position.y = (14.0 - tex_h * base_scale) * 0.5
         add_child(spr)
         body_entered.connect(_on_hit)
 
     func _process(delta: float) -> void:
         t += delta
-        spr.scale.y = 1.25 + sin(t * 4.0) * 0.06
+        var sy: float = base_scale + sin(t * 3.8) * 0.035
+        spr.scale.y = sy
+        spr.position.y = (14.0 - tex_h * sy) * 0.5
 
     func _on_hit(body) -> void:
         if body.is_in_group("player"):
@@ -496,13 +507,16 @@ class HopperEnemy extends Area2D:
         collision_mask = 2
         var col := CollisionShape2D.new()
         var s := RectangleShape2D.new()
-        s.size = Vector2(12, 10)
+        s.size = Vector2(13, 11)
         col.shape = s
         add_child(col)
         spr = Sprite2D.new()
         var art = preload("res://scripts/graphics/pixel_art.gd")
         spr.texture = art.create_enemy_texture(enemy_id)
-        spr.scale = Vector2(1.2, 1.2)
+        var ts: Vector2 = spr.texture.get_size()
+        var sc: float = 1.0 if maxf(ts.x, ts.y) >= 15.0 else 1.2
+        spr.scale = Vector2(sc, sc)
+        spr.position.y = (11.0 - ts.y * sc) * 0.5
         add_child(spr)
         body_entered.connect(_on_hit)
 
@@ -555,13 +569,15 @@ class AirSineEnemy extends Area2D:
         collision_mask = 2
         var col := CollisionShape2D.new()
         var s := RectangleShape2D.new()
-        s.size = Vector2(12, 9)
+        s.size = Vector2(13, 10)
         col.shape = s
         add_child(col)
         spr = Sprite2D.new()
         var art = preload("res://scripts/graphics/pixel_art.gd")
         spr.texture = art.create_enemy_texture(enemy_id)
-        spr.scale = Vector2(1.2, 1.2)
+        var ts: Vector2 = spr.texture.get_size()
+        var sc: float = 1.0 if maxf(ts.x, ts.y) >= 15.0 else 1.2
+        spr.scale = Vector2(sc, sc)
         add_child(spr)
         body_entered.connect(_on_hit)
 
@@ -600,13 +616,16 @@ class ShooterEnemy extends Area2D:
         collision_mask = 2
         var col := CollisionShape2D.new()
         var s := RectangleShape2D.new()
-        s.size = Vector2(13, 11)
+        s.size = Vector2(14, 16)
         col.shape = s
         add_child(col)
         spr = Sprite2D.new()
         var art = preload("res://scripts/graphics/pixel_art.gd")
         spr.texture = art.create_enemy_texture(enemy_id)
-        spr.scale = Vector2(1.25, 1.25)
+        var ts: Vector2 = spr.texture.get_size()
+        var sc: float = 1.0 if maxf(ts.x, ts.y) >= 15.0 else 1.25
+        spr.scale = Vector2(sc, sc)
+        spr.position.y = (16.0 - ts.y * sc) * 0.5
         add_child(spr)
         body_entered.connect(_on_hit)
 
@@ -624,7 +643,7 @@ class ShooterEnemy extends Area2D:
             var dir_x: float = -1.0 if p.global_position.x < global_position.x else 1.0
             spr.flip_h = dir_x < 0
             var proj := EnemyProjectile.new()
-            proj.position = position + Vector2(dir_x * 9.0, -2.0)
+            proj.position = position + Vector2(dir_x * 9.0, -5.0)
             proj.vel = Vector2(dir_x * 114.0, -8.0)
             proj.proj_color = proj_color
             get_parent().add_child(proj)
@@ -644,7 +663,6 @@ class ShooterEnemy extends Area2D:
                 queue_free()
             else:
                 body.apply_damage(1)
-
 # --- Boss Akhir Burung Hantu Badai (Chapter 5 Level 20) ---
 class StormOwlBoss extends Area2D:
     signal hp_changed(hp: int, max_hp: int)
@@ -852,25 +870,32 @@ func _setup_weather() -> void:
     add_child(cl)
 
 func _add_platform_decorations(x: float, y: float, w: float, rng: RandomNumberGenerator) -> void:
-    var count: int = clampi(int(w / 26.0), 1, 5)
-    var decor_kind: String = "flower"
-    if chapter_num == 4:
-        decor_kind = "mushroom"
-    elif chapter_num == 5:
-        decor_kind = "crystal"
-
+    var count: int = clampi(int(w / 28.0), 1, 5)
     for i in range(count):
-        var dx: float = x + 10.0 + float(i) * (w - 20.0) / float(maxi(1, count)) + rng.randf_range(-4.0, 4.0)
+        var dx: float = x + 12.0 + float(i) * (w - 24.0) / float(maxi(1, count)) + rng.randf_range(-3.0, 3.0)
         var c1: Color = theme["accent"] if (i % 2 == 0) else theme["accent2"]
         var c2: Color = theme["neon"] if (i % 3 == 0) else Color(1.0, 0.96, 0.72)
+        var kind: String = "tuft"
+        if chapter_num == 4:
+            kind = "mushroom" if (rng.randf() < 0.72) else "tuft"
+        elif chapter_num == 5:
+            kind = "crystal" if (rng.randf() < 0.72) else "tuft"
+        elif chapter_num == 1:
+            var c1_pool: Array = ["flower", "tulip", "daisy", "monstera", "tuft"]
+            kind = str(c1_pool[rng.randi_range(0, c1_pool.size() - 1)])
+        elif chapter_num == 3:
+            var c3_pool: Array = ["tulip", "flower", "monstera", "tuft"]
+            kind = str(c3_pool[rng.randi_range(0, c3_pool.size() - 1)])
+        else:
+            kind = "monstera" if (rng.randf() < 0.55) else "tuft"
+
         var spr := Sprite2D.new()
-        var kind: String = decor_kind if (rng.randf() < 0.72) else "tuft"
         spr.texture = PixelArtLib.create_decor_texture(kind, c1, c2)
-        spr.position = Vector2(dx, y - 3.0)
-        spr.scale = Vector2(1.25, 1.25)
+        var th: float = spr.texture.get_height()
+        spr.scale = Vector2(1.0, 1.0)
+        spr.position = Vector2(dx, y - th * 0.5)
         spr.z_index = -1
         add_child(spr)
-
 func _add_platform(x: float, y: float, w: float, h: float, is_ice: bool = false, rng: RandomNumberGenerator = null) -> void:
     var body := StaticBody2D.new()
     body.position = Vector2(x + w * 0.5, y + h * 0.5)
@@ -1072,7 +1097,7 @@ func _spawn_enemy_by_def(edef: Dictionary, plat_x: float, plat_y: float, plat_w:
     if kind == "patrol":
         var e := GroundPatrolEnemy.new()
         e.enemy_id = eid
-        e.position = Vector2(plat_x + plat_w * 0.5, plat_y - 7.0)
+        e.position = Vector2(plat_x + plat_w * 0.5, plat_y - 6.0)
         e.min_x = plat_x + 14.0
         e.max_x = plat_x + plat_w - 14.0
         e.speed = 36.0 + float(chapter_num) * 8.0 + float(level_num) * 1.1
@@ -1080,12 +1105,12 @@ func _spawn_enemy_by_def(edef: Dictionary, plat_x: float, plat_y: float, plat_w:
     elif kind == "hazard":
         var h := StaticHazard.new()
         h.enemy_id = eid
-        h.position = Vector2(plat_x + plat_w * 0.52, plat_y - 5.0)
+        h.position = Vector2(plat_x + plat_w * 0.52, plat_y - 7.0)
         add_child(h)
     elif kind == "hopper":
         var hp := HopperEnemy.new()
         hp.enemy_id = eid
-        hp.position = Vector2(plat_x + plat_w * 0.5, plat_y - 7.0)
+        hp.position = Vector2(plat_x + plat_w * 0.5, plat_y - 5.5)
         hp.min_x = plat_x + 16.0
         hp.max_x = plat_x + plat_w - 16.0
         hp.hop_interval = maxf(0.85, 1.50 - float(chapter_num) * 0.1)

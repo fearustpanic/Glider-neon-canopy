@@ -442,59 +442,146 @@ static func _add_anim(sf: SpriteFrames, anim_name: String, frames: Array, fps: f
     for tex in frames:
         sf.add_frame(anim_name, tex)
 # 25 Sprite Musuh & Rintangan Unik (5 Chapter x 5 Musuh)
+static func _enemy_palette() -> Dictionary:
+    return {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.11, 0.08, 0.10, 1),
+        "e": Color(0.05, 0.04, 0.06, 1),
+        "h": Color(0.99, 0.99, 0.99, 1),
+        "w": Color(0.75, 0.88, 0.95, 1),
+        "W": Color(0.58, 0.74, 0.84, 1),
+        "Q": Color(0.40, 0.48, 0.56, 1),
+        "y": Color(0.99, 0.85, 0.24, 1),
+        "Y": Color(0.92, 0.65, 0.14, 1),
+        "s": Color(0.36, 0.18, 0.12, 1),
+        "S": Color(0.56, 0.31, 0.18, 1),
+        "r": Color(0.92, 0.22, 0.24, 1),
+        "R": Color(0.68, 0.12, 0.16, 1),
+        "o": Color(0.98, 0.54, 0.20, 1),
+        "l": Color(0.30, 0.82, 0.26, 1),
+        "L": Color(0.16, 0.56, 0.18, 1),
+        "q": Color(0.84, 0.92, 0.58, 1),
+        "p": Color(0.94, 0.44, 0.60, 1),
+        "P": Color(0.76, 0.24, 0.42, 1),
+        "v": Color(0.68, 0.26, 0.80, 1),
+        "V": Color(0.46, 0.14, 0.58, 1),
+        "u": Color(0.28, 0.30, 0.38, 1),
+        "U": Color(0.18, 0.19, 0.26, 1),
+        "t": Color(0.72, 0.40, 0.20, 1),
+        "T": Color(0.48, 0.24, 0.12, 1),
+        "a": Color(0.92, 0.89, 0.82, 1),
+        "A": Color(0.72, 0.70, 0.66, 1),
+        "b": Color(0.22, 0.68, 0.96, 1),
+        "B": Color(0.10, 0.42, 0.74, 1),
+        "c": Color(0.46, 0.90, 0.98, 1),
+        "i": Color(0.82, 0.96, 1.00, 1),
+        "n": Color(0.44, 0.28, 0.16, 1),
+        "m": Color(0.96, 0.48, 0.78, 1),
+        "f": Color(0.32, 0.34, 0.40, 1),
+        "F": Color(0.19, 0.20, 0.25, 1)
+    }
+
 static func create_enemy_texture(enemy_id: String) -> ImageTexture:
+    var ep: Dictionary = _enemy_palette()
     match enemy_id:
-        # --- CHAPTER 1: TAMAN BOTANI ---
+        # --- CHAPTER 1: TAMAN BOTANI (Semua 5 makhluk sudah pakai referensi baru) ---
         "c1_bee":
             return from_ascii([
-                "...khk.khk..",
-                "..khhhkhk...",
-                ".kkykykykk..",
-                "khykykykykk.",
-                "kkykykykykk.",
-                ".kkkykykyk..",
-                "....k..k...."
-            ])
+                "..QQQQ...QQQQ.......",
+                ".QwWwWQ.QwWwWQ......",
+                ".QWwWwQ.QWwWwQ.k..k.",
+                "..QWwWQQQwWwk.sk.sk.",
+                "...QQkkkkkkkyyykyyk.",
+                "..kkyykkkkyyyyyyyyyk",
+                ".kkyyyykkkyyyyyyyyyk",
+                ".kyyyyykkkyyshyyshyk",
+                "kYkyyyykkkyysSyyssyk",
+                "kYkyyyykkkyyyyyyyyyk",
+                "kYkyyyykkkyyyykkyyyk",
+                ".kYkyyykkkyyyyyyyYk.",
+                "..kYkkkYkkYYYYYYYk..",
+                "...kkkkkYkkkkkkkk...",
+                "...kYk..kYk..kYk....",
+                "...kk...kk...kk....."
+            ], ep)
         "c1_rose":
             return from_ascii([
-                "..kmmk..krrk",
-                ".kmyymkkryrk",
-                "kLkmmkLkrrkL",
-                "kllkkllkkllk",
-                "kLllLllLllLk",
-                "kLLkLLLLkLLk",
-                "kkkkkkkkkkkk"
-            ])
+                "......kkkk......",
+                ".....kprrpk.....",
+                "..kkkkpRRpkkkk..",
+                ".kpprpkLLkprrpk.",
+                ".kRrrpkkllkpRrk.",
+                "..kkkkllLllkkk..",
+                "..kLllkllkllLk..",
+                "...kllLllLllk...",
+                "..kLLkLllLkLLk..",
+                "...kk.kLLk.kk...",
+                "......kLLk......",
+                "...kkkkkkkkkk...",
+                "..kuuuuuuuuuuk..",
+                "..kUUUUUUUUUUk..",
+                "...kuuuuuuuuk...",
+                "...kuUUUUUUuk...",
+                "...kUUUUUUUUk...",
+                "...kUUUUUUUUk...",
+                "....kkkkkkkk...."
+            ], ep)
         "c1_frog":
             return from_ascii([
-                "..kllk.kllk.",
-                ".klhklklhkl.",
-                ".kllllllllk.",
-                "klllmmmmlllk",
-                "klllaaaalllk",
-                "kllk....kllk",
-                "kkk......kkk"
-            ])
+                "...kkkk....kkkk...",
+                "..kyhhkk..kkhhyk..",
+                "..kyeekk..kkeeyk..",
+                "..kllllllllllllk..",
+                ".kllllllllllllllk.",
+                ".kllLllkllkllLllk.",
+                "kllllllqqqqllllllk",
+                "kLllqqqqppqqqqllLk",
+                "kLllqqqppppqqqllLk",
+                "kLLlqqqqppqqqqlLLk",
+                ".kLLlkqqqqqqklLLk.",
+                ".kLLlk.kkkk.kLLLk.",
+                "..kkk........kkk.."
+            ], ep)
         "c1_beetle":
             return from_ascii([
-                ".k..kkkk..k.",
-                "..kkbbbbkk..",
-                ".kbbhbbhbbk.",
-                "kbbbbbbbbbbk",
-                "kBbbbbbbbbBk",
-                ".kkBBBBBBkk.",
-                "...k....k..."
-            ])
+                ".k...k....k...k.",
+                ".QwWk.k..k.kWwQ.",
+                "..QwQkkkkkkQwQ..",
+                "...kffheehffk...",
+                "..kkrkrrrrkrkk..",
+                ".krrrRrrrrRrrrk.",
+                "krrkkrrrrrrkkrrk",
+                "krrrrrrrrrrrrrrk",
+                "kRrkkrrkkrrkkrRk",
+                ".kRrRrrrrrrRrRk.",
+                "..kkRRRRRRRRkk..",
+                "..k..kkkkkk..k..",
+                ".k...k....k...k."
+            ], ep)
         "c1_flower":
             return from_ascii([
-                "..kmmmmmmk..",
-                ".kmmyyyymmk.",
-                "kmmkeeeehmmk",
-                "kmmyrrrrrmmk",
-                "..kkllllkk..",
-                "...kLllLk...",
-                "..kLLllLLk.."
-            ])
+                "......kkkkkk......",
+                "....kkrrrrrrkk....",
+                "...kLrrrrrrRkk....",
+                ".kkllrrrrrRhhhk...",
+                "kllLrrrrrkhhkhhk..",
+                ".kkllrrrrkkekhhk..",
+                "..kLLrrrrkhkhhk...",
+                "...kkllrrRkkhhk...",
+                "....kLLlRRRkkkk...",
+                ".....kkLLllkk.....",
+                "........kllk......",
+                "........kllk......",
+                ".......kllk.......",
+                ".......kLlk.......",
+                "........kllk......",
+                "....kkkkkkkkkk....",
+                "...kkuuuuuuuukk...",
+                "...kkUUUUUUUUkk...",
+                "....kuuuuuuuuk....",
+                "....kuUUUUUUuk....",
+                ".....kkkkkkkk....."
+            ], ep)
 
         # --- CHAPTER 2: HUTAN HUJAN BAMBU ---
         "c2_crab":
@@ -506,7 +593,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "krrrrrrrrrrk",
                 "krk.krrk.krk",
                 "k...k..k...k"
-            ])
+            ], ep)
         "c2_spike":
             return from_ascii([
                 "..k....k..k.",
@@ -516,7 +603,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "kLlk.kLlkLlk",
                 "kLLkkkLLkLLk",
                 "kkkkkkkkkkkk"
-            ])
+            ], ep)
         "c2_spider":
             return from_ascii([
                 ".....kk.....",
@@ -526,7 +613,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kkvvvvvvkk.",
                 "k..k.kk.k..k",
                 "....k..k...."
-            ])
+            ], ep)
         "c2_dragonfly":
             return from_ascii([
                 "..kcck.kcck.",
@@ -534,17 +621,23 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "kbbbbcccccck",
                 ".kbbhbbbbbk.",
                 "..kkkkkkkk.."
-            ])
+            ], ep)
         "c2_dartfrog":
             return from_ascii([
-                "..kbbk.kbbk.",
-                ".kbhkbkbhkb.",
-                ".kbbkyykbbk.",
-                "kbbccccccbbk",
-                "kBBkbbbbkBBk",
-                "kBBk....kBBk",
-                "kkk......kkk"
-            ])
+                "...kkk....kkk...",
+                "..kyyyk..kyyyk..",
+                "..kyeekkkkeeyk..",
+                "...kbbccccbbk...",
+                "..kbbbbccbbbbk..",
+                "..kbbkbbbbkbbk..",
+                ".kaaaiiiiiiaaak.",
+                ".kaaaaaaaaaaaak.",
+                "..kBBbiiiibBBk..",
+                "...kBbkbbkbBk...",
+                "..kBBbkbbkbBBk..",
+                "..kBBk.kk.kBBk..",
+                "...kk......kk..."
+            ], ep)
 
         # --- CHAPTER 3: LEMBAH POHON RAKSASA ---
         "c3_ant":
@@ -555,17 +648,28 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "krrrkrrrrrrk",
                 ".kk.krrrrrk.",
                 "...k..k.k..k"
-            ])
+            ], ep)
         "c3_cactus":
             return from_ascii([
-                "....kllk....",
-                "kllkkyyk.k..",
-                "kllkllllkllk",
-                ".kllllllkllk",
-                "..kLllLllLk.",
-                "..kLLllLLk..",
-                ".kkkkkkkkkk."
-            ])
+                ".....y.kk.y.....",
+                ".....kllllk.....",
+                ".y..kyllLlyk..y.",
+                ".kk.kllllllk.kk.",
+                "kllkklyLlllkkllk",
+                "kLykkllLlllykLyk",
+                ".kLLkllllllkLLk.",
+                "..kkklyLlllkkk..",
+                "....kllLlllk....",
+                "....kLllllLk....",
+                "...kkkkkkkkkk...",
+                "..kttttttttttk..",
+                "..kTTTTTTTTTTk..",
+                "...kttTtttTtk...",
+                "...kttttTtttk...",
+                "...kTtTTTTtTk...",
+                "...kTTTTTTTTk...",
+                "....kkkkkkkk...."
+            ], ep)
         "c3_chameleon":
             return from_ascii([
                 "....koooo...",
@@ -574,7 +678,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "koolllllook.",
                 "kLLk...kLLk.",
                 "kkk.....kkk."
-            ])
+            ], ep)
         "c3_crow":
             return from_ascii([
                 "k..........k",
@@ -583,17 +687,30 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "..kvhyyhvk..",
                 "...kvvovk...",
                 "....kkkk...."
-            ])
+            ], ep)
         "c3_sunflower":
             return from_ascii([
-                "..kyy..yyk..",
-                ".kyyoooooyk.",
-                "kyonhnnnhnyk",
-                ".kyoonnnoyk.",
-                "..kkllllkk..",
-                "...kLllLk...",
-                "..kLLllLLk.."
-            ])
+                ".....kk..kk.....",
+                "...kkyykkYYkk...",
+                "..kyyyYYYYyyyk..",
+                ".kyyYssSSssYyyk.",
+                ".kYysSssssSsYYk.",
+                ".kYysSsSSsSsYYk.",
+                ".kyyYssSSssYyyk.",
+                "..kyyyYYYYyyyk..",
+                "...kkyykkYYkk...",
+                ".kkk..kllk..kkk.",
+                "kllLk.kLlk.kLllk",
+                ".kkLLkkllkkLLkk.",
+                "...kk..kk..kk...",
+                "...kkkkkkkkkk...",
+                "..kttttttttttk..",
+                "..kTTTTTTTTTTk..",
+                "...kttttttttk...",
+                "...kttttTTTtk...",
+                "...kTTTTTTTTk...",
+                "....kkkkkkkk...."
+            ], ep)
 
         # --- CHAPTER 4: HUTAN JAMUR & MAPLE ---
         "c4_snail":
@@ -604,7 +721,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kkyyvvvvvvk",
                 "kyhyyyyyyyyk",
                 ".kkkkkkkkkk."
-            ])
+            ], ep)
         "c4_thornshroom":
             return from_ascii([
                 "...krrrrk...",
@@ -614,7 +731,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "..kaaaaaak..",
                 "..kkaaakk...",
                 ".kkkkkkkkkk."
-            ])
+            ], ep)
         "c4_spore":
             return from_ascii([
                 "...kcccck...",
@@ -623,7 +740,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kcckeeccck.",
                 "..kcccccck..",
                 "...k.kk.k..."
-            ])
+            ], ep)
         "c4_bat":
             return from_ascii([
                 "k..........k",
@@ -632,28 +749,50 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kVVryyrVVk.",
                 "..kkvvvvkk..",
                 "....k..k...."
-            ])
+            ], ep)
         "c4_cannon":
             return from_ascii([
-                "..kvvvvvvk..",
-                ".kvhvmmvhvk.",
-                "kvvmmccmmvvk",
-                "kvvvvvvvvvvk",
-                "..kaaaaaak..",
-                "..knaaaank..",
-                ".kkkkkkkkkk."
-            ])
+                ".....kk...kkkk....",
+                ".....klk.kvvvvkk..",
+                "....kllkvvhvvvhvk.",
+                "...kllkvvvvvhvvvvk",
+                "...kllkvvhvvvvvhhk",
+                "...kllkvvvvkkkkkkk",
+                "...kLlkvvvvvhhhhhk",
+                "....kLlkvvhvvVVVkk",
+                "....kkLlkVVVVVVk..",
+                "...kllk.kkVVVkk...",
+                "...kLlk...kkkk....",
+                "....kllk..........",
+                ".....kllkk........",
+                ".......kllk.......",
+                "........kllk......",
+                "....kkkkkkkkkk....",
+                "...kkuuuuuuuukk...",
+                "...kkUUUUUUUUkk...",
+                "....kuuuuuuuuk....",
+                "....kuUUUUUUuk....",
+                ".....kkkkkkkk....."
+            ], ep)
 
         # --- CHAPTER 5: PUNCAK PINUS AURORA ---
         "c5_icebug":
             return from_ascii([
-                "...kiiiik...",
-                "..kihciiik..",
-                ".kicccccick.",
-                "kibbbbbbbbik",
-                ".kBBBBBBBBk.",
-                "..k..kk..k.."
-            ])
+                ".....k....k.....",
+                "...k..kkkk..k...",
+                "....kkbccbkk....",
+                "...kffccccffk...",
+                "..k..kcccck..k..",
+                ".k..kbciicbk..k.",
+                "...kbcbkkbcbk...",
+                "..kbbbBkkBbbbk..",
+                ".k.kbbBkkBbbk.k.",
+                "...kBBbkkbBBk...",
+                "..k.kBBBBBBk.k..",
+                ".k...kkBBkk...k.",
+                ".....k.kk.k.....",
+                "................"
+            ], ep)
         "c5_icicle":
             return from_ascii([
                 "..k....k....",
@@ -663,7 +802,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "kbbikkkbbibk",
                 "kBBbbbbBBbbk",
                 "kkkkkkkkkkkk"
-            ])
+            ], ep)
         "c5_snowslime":
             return from_ascii([
                 "...khhhhk...",
@@ -673,7 +812,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "khhimmmmihhk",
                 ".kiiiiiiiik.",
                 "..kkkkkkkk.."
-            ])
+            ], ep)
         "c5_hawk":
             return from_ascii([
                 "k..........k",
@@ -682,7 +821,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "..kibyybik..",
                 "...kbbobk...",
                 "....kkkk...."
-            ])
+            ], ep)
         "c5_totem":
             return from_ascii([
                 "....kcck....",
@@ -692,7 +831,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kBBiiiiBBk.",
                 ".kBBBBBBBBk.",
                 ".kkkkkkkkkk."
-            ])
+            ], ep)
 
         _:
             return create_drone()
@@ -707,17 +846,73 @@ static func create_projectile_texture(proj_col: Color) -> ImageTexture:
         "..cccc.."
     ], {"c": proj_col})
 
-# Dekorasi Flora & Kristal Berwarna di Atas Platform
+# Dekorasi Pot Tanaman & Flora Berwarna di Atas Platform
 static func create_decor_texture(decor_type: String, col1: Color, col2: Color) -> ImageTexture:
+    var ep: Dictionary = _enemy_palette()
+    ep["a"] = col1
+    ep["b"] = col2
     match decor_type:
         "flower":
             return from_ascii([
-                "..aaa..",
-                ".aabaa.",
-                "..aaa..",
-                "...l...",
-                "..lll.."
-            ], {"a": col1, "b": col2})
+                "...kkkk...",
+                "..kaaaak..",
+                "..kabbak..",
+                "..kaaaak..",
+                "...kllk...",
+                ".kLllllLk.",
+                "..kLllLk..",
+                ".kkkkkkkk.",
+                ".kttttttk.",
+                ".kTTTTTTk.",
+                "..kttttk..",
+                "..kkkkkk.."
+            ], ep)
+        "tulip":
+            return from_ascii([
+                "...k..k...",
+                "..korkok..",
+                "..korrok..",
+                "..kRrrRk..",
+                "...kkkk...",
+                "....klk...",
+                ".kL.klkLk.",
+                "..kLllLk..",
+                ".kkkkkkkk.",
+                ".kttttttk.",
+                ".kTTTTTTk.",
+                "..kttttk..",
+                "..kkkkkk.."
+            ], ep)
+        "daisy":
+            return from_ascii([
+                "...khhk...",
+                ".khhkkhhk.",
+                ".khhyyhhk.",
+                ".khhkkhhk.",
+                "...kllk...",
+                ".kLllllLk.",
+                "..kLllLk..",
+                ".kkkkkkkk.",
+                ".kttttttk.",
+                ".kTTTTTTk.",
+                "..kttttk..",
+                "..kkkkkk.."
+            ], ep)
+        "monstera":
+            return from_ascii([
+                ".kkk....kkk.",
+                "klLlk..klLlk",
+                "kllLk..kLllk",
+                "kl.lk..kl.lk",
+                ".kllkkkkllk.",
+                "..kLLllLLk..",
+                "...kkllkk...",
+                "..kkkkkkkk..",
+                "..kttttttk..",
+                "..kTTTTTTk..",
+                "...kttttk...",
+                "...kkkkkk..."
+            ], ep)
         "mushroom":
             return from_ascii([
                 ".aaaaa.",
@@ -725,7 +920,7 @@ static func create_decor_texture(decor_type: String, col1: Color, col2: Color) -
                 "aaaaaaa",
                 "..hhh..",
                 "..hhh.."
-            ], {"a": col1, "b": col2})
+            ], ep)
         "crystal":
             return from_ascii([
                 "...a...",
@@ -733,14 +928,13 @@ static func create_decor_texture(decor_type: String, col1: Color, col2: Color) -
                 ".aabaa.",
                 "aaabbaa",
                 "aaaaaaa"
-            ], {"a": col1, "b": col2})
+            ], ep)
         _:
             return from_ascii([
                 ".a...a.",
                 ".al.la.",
                 "lllllll"
-            ], {"a": col1})
-
+            ], ep)
 static func create_bio_chip(glow_col: Color) -> ImageTexture:
     return from_ascii([
         "....klk...",

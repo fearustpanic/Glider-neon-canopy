@@ -128,8 +128,8 @@ const CHAPTER_ENEMIES := {
         {"id": "c1_bee", "name": "Tawon Taman", "kind": "patrol", "unlock": 1, "tip": "Injak dari atas!"},
         {"id": "c1_rose", "name": "Semak Mawar Berduri", "kind": "hazard", "unlock": 4, "tip": "Lompati / meluncur!"},
         {"id": "c1_frog", "name": "Katak Taman", "kind": "hopper", "unlock": 8, "tip": "Waspada lompatannya!"},
-        {"id": "c1_beetle", "name": "Kumbang Terbang", "kind": "air", "unlock": 12, "tip": "Meluncur & injak di udara!"},
-        {"id": "c1_flower", "name": "Bunga Kantong Semar", "kind": "shooter", "unlock": 16, "tip": "Hindari tembakan serbuk!", "proj_col": "#e0629e"}
+        {"id": "c1_beetle", "name": "Kumbang Koksi Terbang", "kind": "air", "unlock": 12, "tip": "Meluncur & injak di udara!"},
+        {"id": "c1_flower", "name": "Bunga Pemakan Merah", "kind": "shooter", "unlock": 16, "tip": "Hindari tembakan serbuk!", "proj_col": "#e0629e"}
     ],
     2: [
         {"id": "c2_crab", "name": "Kepiting Bambu", "kind": "patrol", "unlock": 1, "tip": "Cepat di tanah basah!"},
@@ -150,7 +150,7 @@ const CHAPTER_ENEMIES := {
         {"id": "c4_thornshroom", "name": "Jamur Berduri", "kind": "hazard", "unlock": 4, "tip": "Lompati saja!"},
         {"id": "c4_spore", "name": "Roh Spora Lompat", "kind": "hopper", "unlock": 8, "tip": "Memantul berirama!"},
         {"id": "c4_bat", "name": "Kelelawar Maple", "kind": "air", "unlock": 12, "tip": "Terbang bergelombang!"},
-        {"id": "c4_cannon", "name": "Jamur Meriam Spora", "kind": "shooter", "unlock": 16, "tip": "Hindari bola spora!", "proj_col": "#b85ee0"}
+        {"id": "c4_cannon", "name": "Bunga Spora Ungu", "kind": "shooter", "unlock": 16, "tip": "Hindari bola spora!", "proj_col": "#b85ee0"}
     ],
     5: [
         {"id": "c5_icebug", "name": "Kumbang Kristal Es", "kind": "patrol", "unlock": 1, "tip": "Meluncur di atas es!"},
