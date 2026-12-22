@@ -1,5 +1,6 @@
 extends Node
 
+const LoadingScreenScript = preload("res://scripts/ui/loading_screen.gd")
 const TitleScreenScript = preload("res://scripts/ui/title_screen.gd")
 const CustomizeScreenScript = preload("res://scripts/ui/customize_screen.gd")
 const SettingsScreenScript = preload("res://scripts/ui/settings_screen.gd")
@@ -15,12 +16,19 @@ var pending_story_action: String = "menu"
 var pending_story_chapter: int = 1
 
 func _ready() -> void:
-    show_title()
+    show_loading()
 
 func _clear_view() -> void:
     if current_view and is_instance_valid(current_view):
         current_view.queue_free()
         current_view = null
+
+func show_loading() -> void:
+    _clear_view()
+    var ld = LoadingScreenScript.new()
+    ld.loading_finished.connect(show_title)
+    add_child(ld)
+    current_view = ld
 
 func show_title() -> void:
     _clear_view()
@@ -120,7 +128,6 @@ func _on_tutorial_done() -> void:
 
 func _on_story_finished() -> void:
     if pending_story_action == "start_level_1":
-        # Instruksi cara bermain HANYA muncul di Chapter 1 Level 1 setelah cerita!
         if pending_story_chapter == 1:
             show_tutorial()
         else:

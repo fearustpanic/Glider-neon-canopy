@@ -1177,3 +1177,240 @@ static func create_touch_button_texture(icon_name: String, bg_col: Color, presse
                                 img.set_pixel(px, py, Color(1.0, 1.0, 1.0, 0.96))
 
     return ImageTexture.create_from_image(img)
+
+# === ASET LINGKUNGAN 2 LANTAI (Style Referensi Tanah Lumut, Papan Kayu, Jembatan, Lentera, Katak Penjaga) ===
+static func create_lush_soil_tile(base_col: Color, edge_col: Color) -> ImageTexture:
+    var img := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+    var deep: Color = base_col.darkened(0.28)
+    var mid: Color = base_col.darkened(0.10)
+    var speck: Color = base_col.lerp(edge_col, 0.22).darkened(0.18)
+    for y in range(16):
+        for x in range(16):
+            var col: Color = mid
+            if ((x + y * 2) % 7 == 0) or (x % 8 == 3 and y % 6 == 2):
+                col = deep
+            elif (x == 5 and y == 5) or (x == 12 and y == 11) or (x == 2 and y == 13):
+                col = speck
+            img.set_pixel(x, y, col)
+    return ImageTexture.create_from_image(img)
+
+static func create_grass_top_tile(grass_col: Color, soil_col: Color) -> ImageTexture:
+    var img := Image.create_empty(16, 8, false, Image.FORMAT_RGBA8)
+    var out_c := Color(0.08, 0.11, 0.11, 1.0)
+    var hi: Color = grass_col.lightened(0.32)
+    var mid: Color = grass_col
+    var sh: Color = grass_col.darkened(0.26)
+    var soil_d: Color = soil_col.darkened(0.20)
+    var overhang: Array = [5, 6, 5, 4, 6, 7, 5, 4, 6, 5, 4, 6, 7, 5, 4, 5]
+    for x in range(16):
+        var h_lim: int = int(overhang[x])
+        for y in range(8):
+            if y == 0:
+                img.set_pixel(x, y, out_c if (x % 3 != 1) else hi)
+            elif y == 1:
+                img.set_pixel(x, y, hi if (x % 2 == 0) else mid)
+            elif y < h_lim - 1:
+                img.set_pixel(x, y, mid if ((x + y) % 3 != 0) else sh)
+            elif y == h_lim - 1:
+                img.set_pixel(x, y, sh)
+            elif y == h_lim:
+                img.set_pixel(x, y, out_c)
+            else:
+                img.set_pixel(x, y, soil_d)
+    return ImageTexture.create_from_image(img)
+
+static func create_grass_bottom_tile(grass_col: Color) -> ImageTexture:
+    var img := Image.create_empty(16, 6, false, Image.FORMAT_RGBA8)
+    var out_c := Color(0.08, 0.11, 0.11, 1.0)
+    var hi: Color = grass_col.lightened(0.18)
+    var mid: Color = grass_col
+    var sh: Color = grass_col.darkened(0.28)
+    var rim: Array = [4, 5, 4, 3, 5, 5, 4, 3, 5, 4, 3, 5, 5, 4, 3, 4]
+    for x in range(16):
+        var lim: int = int(rim[x])
+        for y in range(6):
+            if y < lim - 2:
+                img.set_pixel(x, y, sh)
+            elif y == lim - 2:
+                img.set_pixel(x, y, mid)
+            elif y == lim - 1:
+                img.set_pixel(x, y, hi if (x % 2 == 0) else mid)
+            elif y == lim:
+                img.set_pixel(x, y, out_c)
+    return ImageTexture.create_from_image(img)
+
+static func create_grass_side_tile(grass_col: Color, is_right: bool) -> ImageTexture:
+    var img := Image.create_empty(5, 16, false, Image.FORMAT_RGBA8)
+    var out_c := Color(0.08, 0.11, 0.11, 1.0)
+    var hi: Color = grass_col.lightened(0.22)
+    var mid: Color = grass_col
+    var sh: Color = grass_col.darkened(0.25)
+    for y in range(16):
+        for x in range(5):
+            var dx: int = (4 - x) if is_right else x
+            if dx == 0:
+                img.set_pixel(x, y, out_c)
+            elif dx == 1:
+                img.set_pixel(x, y, hi if (y % 3 == 0) else mid)
+            elif dx == 2:
+                img.set_pixel(x, y, mid if (y % 2 == 0) else sh)
+            elif dx == 3 and (y % 3 != 1):
+                img.set_pixel(x, y, sh)
+            elif dx == 4 and (y % 4 == 0):
+                img.set_pixel(x, y, out_c)
+    return ImageTexture.create_from_image(img)
+
+static func create_wood_plank_tile() -> ImageTexture:
+    var img := Image.create_empty(16, 8, false, Image.FORMAT_RGBA8)
+    var out_c := Color(0.11, 0.08, 0.09, 1.0)
+    var hi := Color(0.84, 0.56, 0.34, 1.0)
+    var mid := Color(0.68, 0.42, 0.24, 1.0)
+    var sh := Color(0.46, 0.26, 0.15, 1.0)
+    for y in range(8):
+        for x in range(16):
+            if y == 0 or y == 7:
+                img.set_pixel(x, y, out_c)
+            elif x == 0 or x == 8:
+                img.set_pixel(x, y, sh)
+            elif y == 1 or y == 2:
+                img.set_pixel(x, y, hi)
+            elif y == 3 or y == 4:
+                img.set_pixel(x, y, mid if (x % 4 != 2) else hi)
+            else:
+                img.set_pixel(x, y, sh if (y == 6) else mid)
+    return ImageTexture.create_from_image(img)
+
+static func create_water_tile(water_col: Color) -> ImageTexture:
+    var img := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+    var foam: Color = water_col.lightened(0.55)
+    var hi: Color = water_col.lightened(0.22)
+    var mid: Color = water_col
+    var deep: Color = water_col.darkened(0.22)
+    for y in range(16):
+        for x in range(16):
+            if y == 0 or y == 1:
+                img.set_pixel(x, y, foam if ((x + y) % 3 != 0) else hi)
+            elif y == 2:
+                img.set_pixel(x, y, hi)
+            elif (y == 5 and x >= 2 and x <= 6) or (y == 10 and x >= 9 and x <= 14):
+                img.set_pixel(x, y, hi)
+            elif (y == 8 and x >= 4 and x <= 8) or (y == 13 and x >= 1 and x <= 5):
+                img.set_pixel(x, y, deep)
+            else:
+                img.set_pixel(x, y, mid)
+    return ImageTexture.create_from_image(img)
+
+static func create_vine_texture(leaf_col: Color) -> ImageTexture:
+    var p: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.08, 0.12, 0.11, 1.0),
+        "l": leaf_col,
+        "L": leaf_col.darkened(0.26),
+        "h": leaf_col.lightened(0.28)
+    }
+    return from_ascii([
+        ".klk..k.",
+        ".kLlkhlk",
+        "..klkLlk",
+        ".khL..lk",
+        "..klk.k.",
+        "..kLk...",
+        "...lk...",
+        "...k...."
+    ], p)
+
+static func create_bush_texture(leaf_col: Color, bloom_col: Color) -> ImageTexture:
+    var p: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.07, 0.11, 0.11, 1.0),
+        "h": leaf_col.lightened(0.30),
+        "l": leaf_col,
+        "L": leaf_col.darkened(0.28),
+        "b": bloom_col
+    }
+    return from_ascii([
+        ".....kkkk.......",
+        "...kkhhhhkk.....",
+        "..khhllllhhkk...",
+        ".khlllbllhhllk..",
+        "khlllllllLllblk.",
+        "klLllLllllLllllk",
+        "kLLllLLllLLllLLk",
+        ".kkkkkkkkkkkkkk."
+    ], p)
+
+static func create_rock_texture() -> ImageTexture:
+    var p: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.09, 0.10, 0.14, 1.0),
+        "h": Color(0.68, 0.74, 0.80, 1.0),
+        "m": Color(0.48, 0.54, 0.62, 1.0),
+        "d": Color(0.30, 0.36, 0.44, 1.0)
+    }
+    return from_ascii([
+        "....kkkk....",
+        "..kkhhhhkk..",
+        ".khhmmmmmmk.",
+        "khmmdmmmmmkk",
+        "kmmddmmddmmk",
+        "kddddddddddk",
+        ".kkkkkkkkkk."
+    ], p)
+
+static func create_lantern_shrine_texture(glow_col: Color) -> ImageTexture:
+    var p: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.10, 0.08, 0.10, 1.0),
+        "r": Color(0.84, 0.24, 0.28, 1.0),
+        "R": Color(0.56, 0.14, 0.20, 1.0),
+        "g": glow_col,
+        "h": Color(0.96, 0.98, 1.0, 1.0),
+        "l": Color(0.30, 0.78, 0.36, 1.0)
+    }
+    return from_ascii([
+        ".....kk.....",
+        "....krrk....",
+        "..kkrrrrkk..",
+        ".krrrrrrrrk.",
+        "..kRRRRRRk..",
+        "...krggrk...",
+        "..kRgghgRk..",
+        "..kRggggRk..",
+        "...krggrk...",
+        "..krrllrrk..",
+        ".kRRRllRRRk.",
+        ".kRRRRRRRRk.",
+        "kkkkkkkkkkkk"
+    ], p)
+
+static func create_guide_frog_texture() -> ImageTexture:
+    var p: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.10, 0.08, 0.10, 1.0),
+        "b": Color(0.24, 0.62, 0.90, 1.0),
+        "B": Color(0.14, 0.42, 0.70, 1.0),
+        "l": Color(0.30, 0.76, 0.36, 1.0),
+        "L": Color(0.16, 0.50, 0.24, 1.0),
+        "a": Color(0.94, 0.88, 0.74, 1.0),
+        "r": Color(0.86, 0.26, 0.26, 1.0),
+        "y": Color(0.98, 0.80, 0.28, 1.0),
+        "t": Color(0.68, 0.42, 0.24, 1.0),
+        "T": Color(0.46, 0.26, 0.14, 1.0),
+        "c": Color(0.42, 0.92, 0.98, 1.0)
+    }
+    return from_ascii([
+        "..kkkkkkkkkk......kkk...",
+        ".kbbbbbbbbbbk....ktlkt..",
+        ".kBBBBBBBBBBk...kt..kt..",
+        "...kkllllkk.....kt.krrk.",
+        "..kllLllLllk....ktkryyrk",
+        "..kLkaaaakLk...kt.kryyrk",
+        "..krrrrrrrrk...kt..krrk.",
+        ".krrryccyrrrk.kt....kk..",
+        ".ktttttttttttkkt........",
+        ".ktTttttttTttk..........",
+        ".kttTttttTtttk..........",
+        ".ktttTttTttttk..........",
+        ".kTTTTTTTTTTTk..........",
+        "..kkkkkkkkkkk..........."
+    ], p)

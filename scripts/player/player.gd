@@ -4,7 +4,7 @@ extends CharacterBody2D
 const PixelArtLib = preload("res://scripts/graphics/pixel_art.gd")
 
 @export var move_speed := 138.0
-@export var jump_velocity := -268.0
+@export var jump_velocity := -282.0
 @export var gravity := 760.0
 @export var glide_max_fall_speed := 36.0
 @export var glide_horizontal_boost := 1.28
@@ -81,8 +81,8 @@ func _ready() -> void:
     cam.position_smoothing_enabled = true
     cam.position_smoothing_speed = 7.0
     cam.limit_left = 0
-    cam.limit_top = -150
-    cam.limit_bottom = 310
+    cam.limit_top = 0
+    cam.limit_bottom = 270
     add_child(cam)
 
 func _physics_process(delta: float) -> void:
@@ -162,6 +162,19 @@ func _physics_process(delta: float) -> void:
 
     if wall_jump_lock > 0.0:
         wall_jump_lock -= delta
+
+    # Turun mulus dari pijakan kayu 1-arah (Lantai 2 -> Lantai 1) saat tekan S / Bawah di atas pijakan
+    if is_on_floor() and Input.is_action_just_pressed("dive"):
+        var on_one_way: bool = false
+        for ci in range(get_slide_collision_count()):
+            var c := get_slide_collision(ci)
+            if c and c.get_collider() and c.get_collider().is_in_group("one_way_plat"):
+                on_one_way = true
+                break
+        if on_one_way:
+            position.y += 5.0
+            velocity.y = 45.0
+            return
 
     # --- 3. DIVE SMASH / TUKIK TAJAM (S / Panah Bawah di udara) ---
     if not is_on_floor() and Input.is_action_just_pressed("dive") and not is_diving:
@@ -246,7 +259,7 @@ func _physics_process(delta: float) -> void:
         else:
             _squash(Vector2(1.22, 0.82))
 
-    if global_position.y > 325.0:
+    if global_position.y > 272.0:
         apply_damage(99)
 
     emit_signal("stamina_changed", stamina, can_dash)
