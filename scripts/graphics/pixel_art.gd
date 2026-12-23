@@ -41,6 +41,11 @@ static func from_ascii_image(rows: Array, custom_palette: Dictionary = {}) -> Im
 static func from_ascii(rows: Array, custom_palette: Dictionary = {}) -> ImageTexture:
     return ImageTexture.create_from_image(from_ascii_image(rows, custom_palette))
 
+static func from_ascii_flipped(rows: Array, custom_palette: Dictionary = {}) -> ImageTexture:
+    var img: Image = from_ascii_image(rows, custom_palette)
+    img.flip_x()
+    return ImageTexture.create_from_image(img)
+
 static func _build_glider_palette(cfg: Dictionary) -> Dictionary:
     var fur: Color = Color.from_string(str(cfg.get("fur", "#9aa1b2")), Color(0.60, 0.63, 0.70))
     var belly: Color = Color.from_string(str(cfg.get("belly", "#f4efe6")), Color(0.96, 0.94, 0.90))
@@ -432,56 +437,56 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
     _add_anim(sf, "wall", [climb], 6.0)
     _add_anim(sf, "dive", [dive], 8.0)
     _add_anim(sf, "dash", [dash], 10.0)
-    # 9. KESAKITAN / PUSING (HURT) - Mata > < kesakitan, benjol merah, bintang pusing berputar
+    # 9. KESAKITAN / JATUH TENGKURAP DI RUMPUT (HURT) - Mata > < pusing, benjol merah, bintang berputar
     var hurt1 := _make_glider_tex([
         "..........................",
-        "..........y.....h.........",
-        ".........h.y...r.y........",
-        "...........kkrrrrkk.......",
-        "..........kppkrrkppk......",
-        "..........kggddddggk......",
-        ".........kgkegggkegk......",
-        ".........kggkeggkegk......",
-        "........kggwwpkpwwggk.....",
-        "....kkkkkggwwkpkwwggk.....",
-        "..kkddddkgggwwwwwgggk.....",
-        ".kddggddkggGwwwwwwgGk.....",
-        ".kddggddkggGwwwwwggGk.....",
-        "..kddddkkggGggggggGgk.....",
-        "...kkkk..kppk....kppk.....",
-        "..........kk......kk......",
         "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        "...........y......h.......",
+        "..........h.y....y........",
+        "..............kkrrkk......",
+        ".............kppkrrkk.....",
+        ".kkkkkk......kgggddggk....",
+        "kddddddkk...kggkegkegk....",
+        "kddggggddkkkgggkegkegk....",
+        ".kkddddggggggggwwppwwgk...",
+        "...kkggggggggggwwkkwwgk...",
+        ".....kgggggggggwwwwwwk....",
+        "....kppkggGgggggkkppk.....",
+        ".....kk.kkkkkkkk..kk......",
         "..........................",
         "..........................",
         "..........................",
         "..........................",
         ".........................."
-    ], pal, acc, 11, 4, 9)
+    ], pal, acc, 14, 8, 12)
 
     var hurt2 := _make_glider_tex([
         "..........................",
-        "........h.........y.......",
-        ".......y.h....rr...h......",
-        "...........kkrrrrkk.......",
-        "..........kppkrrkppk......",
-        "..........kggddddggk......",
-        ".........kgkegggkegk......",
-        ".........kggkeggkegk......",
-        "........kggwwpkpwwggk.....",
-        "....kkkkkggwwkpkwwggk.....",
-        "..kkddddkgggwwwwwgggk.....",
-        ".kddggddkggGwwwwwwgGk.....",
-        ".kddggddkggGwwwwwggGk.....",
-        "..kddddkkggGggggggGgk.....",
-        "...kkkk..kppk....kppk.....",
-        "..........kk......kk......",
         "..........................",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........h........y.......",
+        "..........y....r.y.h......",
+        "..............kkrrkk......",
+        ".............kppkrrkk.....",
+        "..kkkkk......kgggddggk....",
+        ".kdddddkk...kggkegkegk....",
+        ".kddgggddkkkgggkegkegk....",
+        "..kkdddggggggggwwppwwgk...",
+        "...kkggggggggggwwkkwwgk...",
+        ".....kgggggggggwwwwwwk....",
+        "....kppkggGgggggkkppk.....",
+        ".....kk.kkkkkkkk..kk......",
         "..........................",
         "..........................",
         "..........................",
         "..........................",
         ".........................."
-    ], pal, acc, 11, 4, 9)
+    ], pal, acc, 14, 8, 12)
 
     _add_anim(sf, "hurt", [hurt1, hurt2], 6.0)
     _add_anim(sf, "victory", [victory1, victory2], 5.0)
@@ -536,27 +541,23 @@ static func _enemy_palette() -> Dictionary:
 static func create_enemy_texture(enemy_id: String) -> ImageTexture:
     var ep: Dictionary = _enemy_palette()
     match enemy_id:
-        # --- CHAPTER 1: TAMAN BOTANI (Semua 5 makhluk sudah pakai referensi baru) ---
+        # --- CHAPTER 1: TAMAN BOTANI MALAM (100% Nokturnal) ---
         "c1_bee":
-            return from_ascii([
-                "..QQQQ...QQQQ.......",
-                ".QwWwWQ.QwWwWQ......",
-                ".QWwWwQ.QWwWwQ.k..k.",
-                "..QWwWQQQwWwk.sk.sk.",
-                "...QQkkkkkkkyyykyyk.",
-                "..kkyykkkkyyyyyyyyyk",
-                ".kkyyyykkkyyyyyyyyyk",
-                ".kyyyyykkkyyshyyshyk",
-                "kYkyyyykkkyysSyyssyk",
-                "kYkyyyykkkyyyyyyyyyk",
-                "kYkyyyykkkyyyykkyyyk",
-                ".kYkyyykkkyyyyyyyYk.",
-                "..kYkkkYkkYYYYYYYk..",
-                "...kkkkkYkkkkkkkk...",
-                "...kYk..kYk..kYk....",
-                "...kk...kk...kk....."
+            # Kumbang Tanduk Malam (Night Stag Beetle)
+            return from_ascii_flipped([
+                "..k....k....k...",
+                ".ksk..ksk.......",
+                "..kskksk..kkkk..",
+                "...ksskkkVVVVkk.",
+                "..ksshhkVVvvVVVk",
+                ".kssesskVvvvvVVk",
+                "..ksssskVVvvVVVk",
+                "...kkkkkVVVVVVk.",
+                "..k..k..kkkkkk..",
+                ".k...k..k....k.."
             ], ep)
         "c1_rose":
+            # Mawar Duri Malam
             return from_ascii([
                 "......kkkk......",
                 ".....kprrpk.....",
@@ -579,6 +580,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "....kkkkkkkk...."
             ], ep)
         "c1_frog":
+            # Katak Pohon Malam (dari referensi katak hijau)
             return from_ascii([
                 "...kkkk....kkkk...",
                 "..kyhhkk..kkhhyk..",
@@ -595,22 +597,20 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "..kkk........kkk.."
             ], ep)
         "c1_beetle":
+            # Ngengat Bulan (Luna Moth)
             return from_ascii([
-                ".k...k....k...k.",
-                ".QwWk.k..k.kWwQ.",
-                "..QwQkkkkkkQwQ..",
-                "...kffheehffk...",
-                "..kkrkrrrrkrkk..",
-                ".krrrRrrrrRrrrk.",
-                "krrkkrrrrrrkkrrk",
-                "krrrrrrrrrrrrrrk",
-                "kRrkkrrkkrrkkrRk",
-                ".kRrRrrrrrrRrRk.",
-                "..kkRRRRRRRRkk..",
-                "..k..kkkkkk..k..",
-                ".k...k....k...k."
+                ".kk..........kk.",
+                "kqqk..k..k..kqqk",
+                "kqqqk.kssk.kqqqk",
+                "kqhqqkssskkqqhqk",
+                ".kqqqcksskccqqk.",
+                "..kqqqksskqqqk..",
+                "...kccksskcck...",
+                "...kqqk..kqqk...",
+                "....kq....qk...."
             ], ep)
         "c1_flower":
+            # Bunga Malam Merah (dari referensi tanaman karnivora merah)
             return from_ascii([
                 "......kkkkkk......",
                 "....kkrrrrrrkk....",
@@ -635,8 +635,9 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".....kkkkkkkk....."
             ], ep)
 
-        # --- CHAPTER 2: HUTAN HUJAN BAMBU ---
+        # --- CHAPTER 2: RIMBA BAMBU HUJAN MALAM ---
         "c2_crab":
+            # Kepiting Sungai Malam
             return from_ascii([
                 "krk......krk",
                 "krrk....krrk",
@@ -647,6 +648,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "k...k..k...k"
             ], ep)
         "c2_spike":
+            # Bambu Runcing Basah
             return from_ascii([
                 "..k....k..k.",
                 ".klk..klkklk",
@@ -657,6 +659,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "kkkkkkkkkkkk"
             ], ep)
         "c2_spider":
+            # Laba-Laba Malam
             return from_ascii([
                 ".....kk.....",
                 "k..kkvvkk..k",
@@ -667,14 +670,19 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "....k..k...."
             ], ep)
         "c2_dragonfly":
+            # Kunang-Kunang Raksasa (Giant Firefly)
             return from_ascii([
-                "..kcck.kcck.",
-                ".kchckkchck.",
-                "kbbbbcccccck",
-                ".kbbhbbbbbk.",
-                "..kkkkkkkk.."
+                "...QQQQ..QQQQ...",
+                "..QwWwWQQwWwWQ..",
+                "...QWwWQQwWwQ...",
+                ".kkkkkk..kkkk...",
+                "khhhyyykkfufuk..",
+                "kyyyhhkykfefuk..",
+                ".kYYYYkkkfuufk..",
+                "..kkkk....kkk..."
             ], ep)
         "c2_dartfrog":
+            # Katak Panah Malam (dari referensi katak biru)
             return from_ascii([
                 "...kkk....kkk...",
                 "..kyyyk..kyyyk..",
@@ -691,19 +699,25 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "...kk......kk..."
             ], ep)
 
-        # --- CHAPTER 3: LEMBAH POHON RAKSASA ---
+        # --- CHAPTER 3: LEMBAH POHON MALAM ---
         "c3_ant":
-            return from_ascii([
-                "k..k........",
-                ".krrk.krrk..",
-                "krhrkkrrrrk.",
-                "krrrkrrrrrrk",
-                ".kk.krrrrrk.",
-                "...k..k.k..k"
+            # Kalajengking Kayu Nokturnal
+            return from_ascii_flipped([
+                "..........kkk...",
+                ".........krrk...",
+                "..........kSk...",
+                "kk..kk....kSk...",
+                "kSkkSk...kSSk...",
+                ".kSSk.kkkSSk....",
+                "..kSSkSSSSk.....",
+                "..kShSSSSSk.....",
+                "...kSSSSSk......",
+                "..k..k.k..k....."
             ], ep)
         "c3_cactus":
+            # Kaktus Mekar Malam (Queen of the Night)
             return from_ascii([
-                ".....y.kk.y.....",
+                ".....h.kk.h.....",
                 ".....kllllk.....",
                 ".y..kyllLlyk..y.",
                 ".kk.kllllllk.kk.",
@@ -723,32 +737,38 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "....kkkkkkkk...."
             ], ep)
         "c3_chameleon":
-            return from_ascii([
-                "....koooo...",
-                "..koohyoook.",
-                ".kooyyyoook.",
-                "koolllllook.",
-                "kLLk...kLLk.",
-                "kkk.....kkk."
+            # Jangkrik Raksasa Malam
+            return from_ascii_flipped([
+                "k.........k.....",
+                ".k..kkk..k......",
+                "..kkSSSkk.......",
+                ".kShSSSSkkk.....",
+                ".kSSSSSSllLk....",
+                "..kkkSSkLllLk...",
+                "....k..k..kLLk..",
+                "...k...k....kk.."
             ], ep)
         "c3_crow":
+            # Burung Hantu Hutan (Scops Owl)
             return from_ascii([
-                "k..........k",
-                "kkv..kk..vkk",
-                ".kvvkvvkvvk.",
-                "..kvhyyhvk..",
-                "...kvvovk...",
-                "....kkkk...."
+                "k..kk....kk..k",
+                "kkSkkSSSSkkSkk",
+                ".kSSkyhkyhkSSk",
+                "..kSkyeekyekSk",
+                "...kSSkoSkSSk.",
+                "....kSSaaSSk..",
+                ".....kk..kk..."
             ], ep)
         "c3_sunflower":
+            # Bunga Bulan Emas (Mekar di Malam Hari)
             return from_ascii([
                 ".....kk..kk.....",
                 "...kkyykkYYkk...",
-                "..kyyyYYYYyyyk..",
-                ".kyyYssSSssYyyk.",
-                ".kYysSssssSsYYk.",
-                ".kYysSsSSsSsYYk.",
-                ".kyyYssSSssYyyk.",
+                "..kyyyhhhhYYyk..",
+                ".kyyYhcyychYyyk.",
+                ".kYyhccccccHYyk.",
+                ".kYyhcchhccHYyk.",
+                ".kyyYhccccHYyyk.",
                 "..kyyyYYYYyyyk..",
                 "...kkyykkYYkk...",
                 ".kkk..kllk..kkk.",
@@ -764,9 +784,10 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "....kkkkkkkk...."
             ], ep)
 
-        # --- CHAPTER 4: HUTAN JAMUR & MAPLE ---
+        # --- CHAPTER 4: HUTAN JAMUR & MAPLE MALAM ---
         "c4_snail":
-            return from_ascii([
+            # Siput Jamur Malam
+            return from_ascii_flipped([
                 "....kvvvvk..",
                 "...kvhvvvvk.",
                 "..kvvmmmmvvk",
@@ -775,6 +796,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kkkkkkkkkk."
             ], ep)
         "c4_thornshroom":
+            # Jamur Duri Berpendar
             return from_ascii([
                 "...krrrrk...",
                 ".krrhrrhrrk.",
@@ -785,6 +807,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kkkkkkkkkk."
             ], ep)
         "c4_spore":
+            # Roh Spora Malam
             return from_ascii([
                 "...kcccck...",
                 "..kchhhcck..",
@@ -794,6 +817,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "...k.kk.k..."
             ], ep)
         "c4_bat":
+            # Kelelawar Maple
             return from_ascii([
                 "k..........k",
                 "kVk..kk..kVk",
@@ -803,6 +827,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "....k..k...."
             ], ep)
         "c4_cannon":
+            # Bunga Spora Ungu (dari referensi tanaman ungu)
             return from_ascii([
                 ".....kk...kkkk....",
                 ".....klk.kvvvvkk..",
@@ -827,8 +852,9 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".....kkkkkkkk....."
             ], ep)
 
-        # --- CHAPTER 5: PUNCAK PINUS AURORA ---
+        # --- CHAPTER 5: PUNCAK PINUS SALJU MALAM ---
         "c5_icebug":
+            # Kumbang Salju Malam (dari referensi kumbang biru)
             return from_ascii([
                 ".....k....k.....",
                 "...k..kkkk..k...",
@@ -846,6 +872,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "................"
             ], ep)
         "c5_icicle":
+            # Kristal Es Tajam
             return from_ascii([
                 "..k....k....",
                 ".kik..kik.k.",
@@ -856,6 +883,7 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "kkkkkkkkkkkk"
             ], ep)
         "c5_snowslime":
+            # Roh Salju Malam
             return from_ascii([
                 "...khhhhk...",
                 "..khhhhhhk..",
@@ -866,15 +894,18 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "..kkkkkkkk.."
             ], ep)
         "c5_hawk":
+            # Burung Hantu Salju (Snowy Owl Nokturnal)
             return from_ascii([
-                "k..........k",
-                "kik..kk..kik",
-                ".kiikbbkiik.",
-                "..kibyybik..",
-                "...kbbobk...",
-                "....kkkk...."
+                "k..kk....kk..k",
+                "kkhkkihhhkkhkk",
+                ".khhkyekyekhhk",
+                "..khhiyoiyihk.",
+                "...khhiiihhk..",
+                "....kii..iik..",
+                ".....kk..kk..."
             ], ep)
         "c5_totem":
+            # Totem Bulan Es
             return from_ascii([
                 "....kcck....",
                 "...kchhck...",
@@ -887,7 +918,6 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
 
         _:
             return create_drone()
-
 static func create_projectile_texture(proj_col: Color) -> ImageTexture:
     return from_ascii([
         "..cccc..",
@@ -1130,9 +1160,9 @@ static func create_touch_button_texture(icon_name: String, bg_col: Color, presse
     var cy: float = float(sz - 1) * 0.5
     var rad: float = 16.5
     var fill_col: Color = bg_col.darkened(0.18) if pressed else bg_col
-    fill_col.a = 0.84 if pressed else 0.66
-    var rim_col := Color(1.0, 1.0, 1.0, 0.92 if pressed else 0.78)
-    var shadow_col := Color(0.08, 0.12, 0.18, 0.45)
+    fill_col.a = 0.62 if pressed else 0.34
+    var rim_col := Color(1.0, 1.0, 1.0, 0.72 if pressed else 0.42)
+    var shadow_col := Color(0.0, 0.0, 0.0, 0.0)
 
     for y in range(sz):
         for x in range(sz):
@@ -1226,7 +1256,7 @@ static func create_touch_button_texture(icon_name: String, bg_col: Color, presse
                             var px: int = ox + rx * 2 + dx2
                             var py: int = oy + ry * 2 + dy2
                             if px >= 0 and px < sz and py >= 0 and py < sz:
-                                img.set_pixel(px, py, Color(1.0, 1.0, 1.0, 0.96))
+                                img.set_pixel(px, py, Color(1.0, 1.0, 1.0, 0.78))
 
     return ImageTexture.create_from_image(img)
 
@@ -1549,28 +1579,28 @@ static func create_tree_texture(style: String, leaf_main: Color, leaf_hi: Color,
         "oak":
             _draw_root_trunk(img, cx, 24, 40, 3, trunk_col)
             var blobs: Array = [
-                Vector4(19, 24, 13, 6, 0),
-                Vector4(10, 21, 7, 6, 0),
-                Vector4(28, 21, 7, 6, 0),
-                Vector4(19, 17, 13, 8, 0),
-                Vector4(11, 14, 7, 6, 0),
-                Vector4(27, 14, 7, 6, 0),
-                Vector4(19, 9, 9, 6, 0),
-                Vector4(14, 11, 6, 5, 0),
-                Vector4(24, 11, 6, 5, 0)
+                Vector4(19, 24, 13, 6),
+                Vector4(10, 21, 7, 6),
+                Vector4(28, 21, 7, 6),
+                Vector4(19, 17, 13, 8),
+                Vector4(11, 14, 7, 6),
+                Vector4(27, 14, 7, 6),
+                Vector4(19, 9, 9, 6),
+                Vector4(14, 11, 6, 5),
+                Vector4(24, 11, 6, 5)
             ]
             for b in blobs:
                 _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
         "autumn":
             _draw_root_trunk(img, cx, 25, 40, 3, trunk_col)
             var blobs2: Array = [
-                Vector4(19, 25, 14, 6, 0),
-                Vector4(9, 20, 7, 6, 0),
-                Vector4(29, 20, 7, 6, 0),
-                Vector4(19, 17, 14, 8, 0),
-                Vector4(12, 12, 7, 6, 0),
-                Vector4(26, 12, 7, 6, 0),
-                Vector4(19, 8, 8, 5, 0)
+                Vector4(19, 25, 14, 6),
+                Vector4(9, 20, 7, 6),
+                Vector4(29, 20, 7, 6),
+                Vector4(19, 17, 14, 8),
+                Vector4(12, 12, 7, 6),
+                Vector4(26, 12, 7, 6),
+                Vector4(19, 8, 8, 5)
             ]
             for b in blobs2:
                 _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
@@ -1580,14 +1610,14 @@ static func create_tree_texture(style: String, leaf_main: Color, leaf_hi: Color,
         "tall_canopy":
             _draw_root_trunk(img, cx, 28, 40, 3, trunk_col)
             var blobs3: Array = [
-                Vector4(19, 26, 11, 6, 0),
-                Vector4(19, 20, 10, 6, 0),
-                Vector4(19, 14, 9, 6, 0),
-                Vector4(19, 8, 7, 5, 0),
-                Vector4(14, 22, 6, 5, 0),
-                Vector4(24, 22, 6, 5, 0),
-                Vector4(15, 14, 5, 5, 0),
-                Vector4(23, 14, 5, 5, 0)
+                Vector4(19, 26, 11, 6),
+                Vector4(19, 20, 10, 6),
+                Vector4(19, 14, 9, 6),
+                Vector4(19, 8, 7, 5),
+                Vector4(14, 22, 6, 5),
+                Vector4(24, 22, 6, 5),
+                Vector4(15, 14, 5, 5),
+                Vector4(23, 14, 5, 5)
             ]
             for b in blobs3:
                 _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
@@ -1642,13 +1672,13 @@ static func create_tree_texture(style: String, leaf_main: Color, leaf_hi: Color,
             # Pohon awan es mistis (referensi baris 3 kolom 5)
             _draw_root_trunk(img, cx, 26, 40, 3, trunk_col)
             var fblobs: Array = [
-                Vector4(19, 24, 11, 6, 0),
-                Vector4(12, 20, 7, 6, 0),
-                Vector4(26, 20, 7, 6, 0),
-                Vector4(19, 15, 11, 7, 0),
-                Vector4(15, 9, 7, 6, 0),
-                Vector4(23, 10, 6, 5, 0),
-                Vector4(19, 5, 5, 4, 0)
+                Vector4(19, 24, 11, 6),
+                Vector4(12, 20, 7, 6),
+                Vector4(26, 20, 7, 6),
+                Vector4(19, 15, 11, 7),
+                Vector4(15, 9, 7, 6),
+                Vector4(23, 10, 6, 5),
+                Vector4(19, 5, 5, 4)
             ]
             for b in fblobs:
                 _fill_leaf_blob(img, b.x, b.y, b.z, b.w, leaf_hi, leaf_main, leaf_sh)
@@ -1718,4 +1748,110 @@ static func create_butterfly_frames(wing_col: Color, spot_col: Color) -> SpriteF
     if sf.has_animation("default"):
         sf.remove_animation("default")
     _add_anim(sf, "fly", [f_open, f_mid], 8.0)
+    return sf
+
+# === MAKHLUK NOKTURNAL LOBBY (Ngengat Bulan, Kunang-Kunang, Kelelawar Malam) ===
+static func create_moth_frames(wing_col: Color, glow_col: Color) -> SpriteFrames:
+    var pal: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.10, 0.09, 0.14, 1.0),
+        "w": wing_col,
+        "W": wing_col.darkened(0.24),
+        "g": glow_col,
+        "s": Color(0.55, 0.44, 0.36, 1.0)
+    }
+    var f1 := from_ascii([
+        ".kk..........kk.",
+        "kwwk..k..k..kwwk",
+        "kwwwk.kssk.kwwwk",
+        "kwgwwkssskkwwgwk",
+        ".kwwwWksskWwwwk.",
+        "..kWWwksskwWWk..",
+        "...kggksskggk...",
+        "...kwwk..kwwk...",
+        "....kw....wk...."
+    ], pal)
+    var f2 := from_ascii([
+        "....k......k....",
+        "...kwk.kk.kwk...",
+        "..kwwksssskwwk..",
+        "..kwgksssskgwk..",
+        "...kWWksskWWk...",
+        "...kggk..kggk...",
+        "....kw....wk....",
+        "................",
+        "................"
+    ], pal)
+    var sf := SpriteFrames.new()
+    if sf.has_animation("default"):
+        sf.remove_animation("default")
+    _add_anim(sf, "fly", [f1, f2], 6.0)
+    return sf
+
+static func create_firefly_frames() -> SpriteFrames:
+    var pal: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.10, 0.10, 0.14, 1.0),
+        "w": Color(0.74, 0.88, 0.94, 0.9),
+        "b": Color(0.24, 0.24, 0.32, 1.0),
+        "y": Color(0.98, 0.92, 0.38, 1.0),
+        "h": Color(1.0, 1.0, 0.86, 1.0),
+        "g": Color(0.86, 0.94, 0.42, 0.45)
+    }
+    var f1 := from_ascii([
+        "....kk..kk....",
+        "...kwwkkwwk...",
+        "....kkkkkk....",
+        ".ggkkkkbbbbk..",
+        "gyhhyykbhbbk..",
+        "ghhhhykbbbbk..",
+        ".ggkkkkbbbbk..",
+        "....kk..kk...."
+    ], pal)
+    var f2 := from_ascii([
+        "..............",
+        "...kwwkkwwk...",
+        "....kkkkkk....",
+        "..kkkkkbbbbk..",
+        ".kyyyykbbhbk..",
+        ".khyyykbbbbk..",
+        "..kkkkkbbbbk..",
+        ".............."
+    ], pal)
+    var sf := SpriteFrames.new()
+    if sf.has_animation("default"):
+        sf.remove_animation("default")
+    _add_anim(sf, "fly", [f1, f2], 7.0)
+    return sf
+
+static func create_bat_frames() -> SpriteFrames:
+    var pal: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.08, 0.06, 0.12, 1.0),
+        "v": Color(0.42, 0.30, 0.56, 1.0),
+        "V": Color(0.26, 0.18, 0.38, 1.0),
+        "y": Color(0.98, 0.82, 0.34, 1.0)
+    }
+    var f1 := from_ascii([
+        "k............k",
+        "kVk...kk...kVk",
+        "kVVk.kVvk.kVVk",
+        ".kVVkvyvykVVk.",
+        "..kkVvvvvVkk..",
+        "....kVvvVk....",
+        ".....k..k....."
+    ], pal)
+    var f2 := from_ascii([
+        "..............",
+        ".....k..k.....",
+        "...kkVvvVkk...",
+        "..kVVvyvyVVk..",
+        ".kVVkVvvVkVVk.",
+        "kVk..kVvk..kVk",
+        "k....k..k....k"
+    ], pal)
+    var sf := SpriteFrames.new()
+    if sf.has_animation("default"):
+        sf.remove_animation("default")
+    _add_anim(sf, "fly", [f1, f2], 7.0)
     return sf

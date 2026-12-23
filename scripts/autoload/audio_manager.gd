@@ -8,7 +8,7 @@ var sfx_volume: float = 0.85
 var bgm_muted: bool = false
 var sfx_muted: bool = false
 var fullscreen: bool = false
-var show_touch_controls: bool = true
+var touch_mode: String = "auto"
 
 var bgm_player: AudioStreamPlayer
 var sfx_players: Array[AudioStreamPlayer] = []
@@ -50,7 +50,7 @@ func save_settings() -> void:
         "bgm_muted": bgm_muted,
         "sfx_muted": sfx_muted,
         "fullscreen": fullscreen,
-        "show_touch_controls": show_touch_controls
+        "touch_mode": touch_mode
     }
     var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
     if f:
@@ -70,7 +70,7 @@ func load_settings() -> void:
     bgm_muted = bool(parsed.get("bgm_muted", false))
     sfx_muted = bool(parsed.get("sfx_muted", false))
     fullscreen = bool(parsed.get("fullscreen", false))
-    show_touch_controls = bool(parsed.get("show_touch_controls", true))
+    touch_mode = str(parsed.get("touch_mode", "auto"))
 
 func play_sfx(sfx_name: String) -> void:
     if sfx_muted or sfx_volume <= 0.005:
@@ -244,3 +244,10 @@ func _generate_bgm_track(track_key: String) -> AudioStreamWAV:
             buf[idx] = clampf(mix, -0.95, 0.95)
 
     return _pack_wav(buf, true)
+
+func is_touch_enabled() -> bool:
+    if touch_mode == "on":
+        return true
+    elif touch_mode == "off":
+        return false
+    return DisplayServer.is_touchscreen_available()

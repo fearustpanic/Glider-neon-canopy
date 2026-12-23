@@ -66,6 +66,7 @@ class ParallaxNatureBG extends Node2D:
     var chapter_num: int = 1
     var cam_x: float = 0.0
     var anim_t: float = 0.0
+    var stars: Array = []
     var trees_far: Array = []
     var trees_mid: Array = []
     var tex_tree_a: ImageTexture
@@ -79,32 +80,34 @@ class ParallaxNatureBG extends Node2D:
         var g: Color = t["tile_edge"]
         var ac: Color = t["accent"]
         var ac2: Color = t["accent2"]
-        var bark := Color(0.42, 0.27, 0.18)
+        var bark := Color(0.36, 0.24, 0.17)
 
         match ch:
             1:
-                tex_tree_a = art.create_tree_texture("oak", g, g.lightened(0.28), g.darkened(0.30), bark)
-                tex_tree_b = art.create_tree_texture("oak", ac, ac.lightened(0.25), ac.darkened(0.30), bark)
-                tex_tree_c = art.create_tree_texture("tall_canopy", g.darkened(0.08), g.lightened(0.22), g.darkened(0.34), bark)
+                tex_tree_a = art.create_tree_texture("oak", g, g.lightened(0.24), g.darkened(0.30), bark)
+                tex_tree_b = art.create_tree_texture("oak", ac, ac.lightened(0.20), ac.darkened(0.30), bark)
+                tex_tree_c = art.create_tree_texture("tall_canopy", g.darkened(0.08), g.lightened(0.18), g.darkened(0.34), bark)
             2:
-                tex_tree_a = art.create_tree_texture("palm", g, g.lightened(0.28), g.darkened(0.30), bark)
-                tex_tree_b = art.create_tree_texture("tall_canopy", Color(0.18, 0.56, 0.36), Color(0.40, 0.78, 0.50), Color(0.10, 0.32, 0.24), bark)
-                tex_tree_c = art.create_tree_texture("oak", g.darkened(0.12), g.lightened(0.22), g.darkened(0.36), bark)
+                tex_tree_a = art.create_tree_texture("palm", g, g.lightened(0.24), g.darkened(0.30), bark)
+                tex_tree_b = art.create_tree_texture("tall_canopy", Color(0.14, 0.44, 0.30), Color(0.32, 0.64, 0.44), Color(0.08, 0.26, 0.20), bark)
+                tex_tree_c = art.create_tree_texture("oak", g.darkened(0.12), g.lightened(0.18), g.darkened(0.36), bark)
             3:
-                tex_tree_a = art.create_tree_texture("oak", g, g.lightened(0.26), g.darkened(0.30), bark)
-                tex_tree_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.26), ac.darkened(0.28), bark)
+                tex_tree_a = art.create_tree_texture("oak", g, g.lightened(0.22), g.darkened(0.30), bark)
+                tex_tree_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.20), ac.darkened(0.28), bark)
                 tex_tree_c = art.create_tree_texture("palm", g, ac2, g.darkened(0.32), bark)
             4:
                 tex_tree_a = art.create_tree_texture("autumn", ac, ac2, ac.darkened(0.34), bark)
-                tex_tree_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.24), ac.darkened(0.24), bark)
-                tex_tree_c = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.36, 0.22, 0.18))
+                tex_tree_b = art.create_tree_texture("autumn", ac2, ac2.lightened(0.20), ac.darkened(0.24), bark)
+                tex_tree_c = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.32, 0.20, 0.18))
             _:
-                tex_tree_a = art.create_tree_texture("pine", Color(0.18, 0.48, 0.42), Color(0.86, 0.95, 1.0), Color(0.10, 0.26, 0.28), bark)
-                tex_tree_b = art.create_tree_texture("frost", Color(0.46, 0.84, 0.96), Color(0.92, 0.98, 1.0), Color(0.22, 0.50, 0.78), Color(0.38, 0.34, 0.56))
-                tex_tree_c = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.24, 0.36, 0.58))
+                tex_tree_a = art.create_tree_texture("pine", Color(0.14, 0.38, 0.36), Color(0.78, 0.90, 0.98), Color(0.08, 0.22, 0.26), bark)
+                tex_tree_b = art.create_tree_texture("frost", Color(0.38, 0.72, 0.88), Color(0.88, 0.96, 1.0), Color(0.18, 0.42, 0.68), Color(0.32, 0.30, 0.50))
+                tex_tree_c = art.create_tree_texture("gnarled", ac, ac2, ac, Color(0.20, 0.30, 0.48))
 
         var rng := RandomNumberGenerator.new()
         rng.seed = seed_val
+        for i in range(42):
+            stars.append(Vector3(rng.randf_range(0.0, 480.0), rng.randf_range(8.0, 124.0), rng.randf_range(0.8, 2.4)))
         for i in range(14):
             trees_far.append({"x": float(i) * 52.0 + rng.randf_range(-6.0, 6.0), "y": rng.randf_range(114.0, 148.0), "sc": rng.randf_range(1.6, 2.1), "k": i % 3})
         for i in range(10):
@@ -121,48 +124,57 @@ class ParallaxNatureBG extends Node2D:
         var sky_top: Color = theme["sky_top"]
         var sky_mid: Color = theme["sky_mid"]
         var sky_bot: Color = theme["sky_bot"]
-        var acc2_col: Color = theme["accent2"]
+        var moon_col: Color = theme.get("moon_col", Color(0.95, 0.95, 0.86))
         var far_col: Color = theme["hill_far"]
 
+        # Langit malam gradien sesuai musim
         for i in range(14):
             var frac: float = float(i) / 13.0
             var c: Color = sky_top.lerp(sky_mid, frac * 2.0) if frac < 0.5 else sky_mid.lerp(sky_bot, (frac - 0.5) * 2.0)
             draw_rect(Rect2(0, i * 20, 480, 21), c)
 
+        # Bintang malam berkelip di SEMUA 5 chapter
+        for s in stars:
+            var v: Vector3 = s
+            var sx: float = fposmod(v.x - cam_x * 0.015, 480.0)
+            var a: float = 0.25 + 0.55 * absf(sin(anim_t * v.z + v.x))
+            draw_rect(Rect2(sx, v.y, 2.0, 2.0), moon_col * Color(1, 1, 1, a))
+
+        # Pita Aurora khusus Malam Musim Dingin (Chapter 5)
         if chapter_num == 5:
             for i in range(18):
                 var ax: float = float(i) * 28.0
                 var wave: float = sin(ax * 0.045 + anim_t * 1.3 + cam_x * 0.004) * 12.0
-                draw_rect(Rect2(ax, 18.0 + wave, 30.0, 20.0), Color(0.30, 0.90, 0.74, 0.20))
-                draw_rect(Rect2(ax, 34.0 + wave, 30.0, 16.0), Color(0.68, 0.44, 0.88, 0.16))
+                draw_rect(Rect2(ax, 18.0 + wave, 30.0, 22.0), Color(0.28, 0.92, 0.76, 0.24))
+                draw_rect(Rect2(ax, 34.0 + wave, 30.0, 18.0), Color(0.68, 0.44, 0.92, 0.18))
 
-        var sun_x: float = 385.0 - fmod(cam_x * 0.02, 520.0)
-        draw_circle(Vector2(sun_x, 52.0), 26.0, acc2_col * Color(1, 1, 1, 0.20))
-        draw_circle(Vector2(sun_x, 52.0), 15.0, Color(0.98, 0.96, 0.86, 0.55))
+        # Bulan Malam khas tiap musim (Bulan Sabit di Ch.2, Bulan Purnama di Ch.1/3/4/5)
+        var moon_x: float = 385.0 - fmod(cam_x * 0.02, 520.0)
+        draw_circle(Vector2(moon_x, 50.0), 30.0, moon_col * Color(1, 1, 1, 0.12))
+        draw_circle(Vector2(moon_x, 50.0), 20.0, moon_col * Color(1, 1, 1, 0.26))
+        draw_circle(Vector2(moon_x, 50.0), 14.0, moon_col * Color(1, 1, 1, 0.78))
+        if chapter_num == 2:
+            # Bentuk bulan sabit di malam hujan
+            draw_circle(Vector2(moon_x + 5.0, 47.0), 12.0, sky_top.lerp(sky_mid, 0.45))
 
-        # Bukit jauh
+        # Bukit siluet malam
         for i in range(10):
             var hx: float = fposmod(float(i) * 76.0 - cam_x * 0.08, 700.0) - 80.0
-            draw_circle(Vector2(hx, 236.0), 58.0, far_col * Color(1, 1, 1, 0.65))
+            draw_circle(Vector2(hx, 236.0), 58.0, far_col * Color(1, 1, 1, 0.78))
 
-        # Pohon pixel art lapis belakang (samar)
+        # Pohon malam lapis belakang
         for tr in trees_far:
             var px: float = fposmod(float(tr["x"]) - cam_x * 0.16, 700.0) - 80.0
             var sc: float = float(tr["sc"])
-            draw_texture_rect(_pick_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.76, 0.84, 0.86, 0.78))
+            draw_texture_rect(_pick_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.66, 0.76, 0.84, 0.76))
 
-        # Pohon pixel art lapis tengah (jelas & berdetail)
+        # Pohon malam lapis tengah
         for tr in trees_mid:
             var px: float = fposmod(float(tr["x"]) - cam_x * 0.30, 760.0) - 100.0
             var sc: float = float(tr["sc"])
-            draw_texture_rect(_pick_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.90, 0.94, 0.92, 0.94))
+            draw_texture_rect(_pick_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.84, 0.90, 0.92, 0.92))
 
-        # Bingkai daun tipis di tepi paling atas layar
-        var top_canopy: Color = theme["tile_edge"].darkened(0.28)
-        for i in range(28):
-            var cx: float = fposmod(float(i) * 22.0 - cam_x * 0.55, 620.0) - 30.0
-            var cr: float = 8.0 + float((i * 7) % 5)
-            draw_circle(Vector2(cx, 2.0), cr, top_canopy)
+
 # --- Lapisan Sungai Air Berkilau di Bawah Lantai 1 ---
 class AnimatedWaterLayer extends Node2D:
     var water_tex: ImageTexture
@@ -843,7 +855,7 @@ func register_combo() -> void:
     combo_timer = 3.2
     if hud_combo:
         hud_combo.visible = true
-        hud_combo.text = "🔥 COMBO x%d!" % combo_count
+        hud_combo.text = "x%d" % combo_count
 
 func show_banner(msg: String, duration: float = 3.5) -> void:
     if debut_panel and debut_lbl:
@@ -1124,7 +1136,7 @@ func _add_red_bridge(x: float, y: float, w: float) -> void:
     add_child(body)
 
 func _add_platform_decorations(x: float, y: float, w: float, is_upper: bool, rng: RandomNumberGenerator) -> void:
-    var count: int = clampi(int(w / 32.0), 1, 4)
+    var count: int = clampi(int(w / 64.0), 1, 2)
     for i in range(count):
         var dx: float = x + 14.0 + float(i) * (w - 28.0) / float(maxi(1, count)) + rng.randf_range(-3.0, 3.0)
         var spr := Sprite2D.new()
@@ -1167,11 +1179,7 @@ func _add_updraft(x: float, y: float, w: float, h: float) -> void:
     col.shape = s
     area.add_child(col)
 
-    var bg := ColorRect.new()
-    bg.size = Vector2(w, h)
-    bg.position = Vector2(-w * 0.5, -h * 0.5)
-    bg.color = theme["neon"] * Color(1, 1, 1, 0.14)
-    area.add_child(bg)
+
 
     var pt := CPUParticles2D.new()
     pt.position = Vector2(0, h * 0.45)
@@ -1312,7 +1320,7 @@ func _add_goal(pos: Vector2, active_now: bool = true) -> void:
     goal_portal.add_child(goal_sprite)
 
     goal_lock_lbl = Label.new()
-    goal_lock_lbl.text = "🔒 KUNCI"
+    goal_lock_lbl.text = "KUNCI"
     goal_lock_lbl.position = Vector2(-22, -26)
     goal_lock_lbl.add_theme_font_size_override("font_size", 8)
     goal_lock_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.25))
@@ -1619,159 +1627,104 @@ func _setup_hud() -> void:
     var cl := CanvasLayer.new()
     cl.layer = 10
 
-    # Papan HUD Kayu-Alam di Kiri Atas (terinspirasi referensi download 17)
-    var top_panel := PanelContainer.new()
-    top_panel.position = Vector2(6, 5)
-    top_panel.size = Vector2(402, 22)
-    var tpst := StyleBoxFlat.new()
-    tpst.bg_color = Color(0.24, 0.16, 0.12, 0.88)
-    tpst.border_color = Color(0.62, 0.42, 0.24, 0.95)
-    tpst.set_border_width_all(2)
-    tpst.set_corner_radius_all(5)
-    tpst.set_content_margin_all(3)
-    top_panel.add_theme_stylebox_override("panel", tpst)
-    cl.add_child(top_panel)
-
-    var top_bar := HBoxContainer.new()
-    top_bar.add_theme_constant_override("separation", 8)
-    top_panel.add_child(top_bar)
-
-    hud_info = Label.new()
-    hud_info.add_theme_font_size_override("font_size", 9)
-    hud_info.add_theme_color_override("font_color", Color(0.95, 0.92, 0.78))
-    top_bar.add_child(hud_info)
-
+    # --- KIRI ATAS: Minimalis (Hati + Bar Stamina tipis, tanpa kotak besar & tanpa teks clutter) ---
     hud_hp = Label.new()
-    hud_hp.add_theme_font_size_override("font_size", 10)
-    hud_hp.add_theme_color_override("font_color", Color(0.98, 0.34, 0.42))
-    top_bar.add_child(hud_hp)
-
-    hud_key = Label.new()
-    hud_key.add_theme_font_size_override("font_size", 9)
-    hud_key.add_theme_color_override("font_color", Color(1.0, 0.88, 0.34))
-    top_bar.add_child(hud_key)
-
-    hud_stats = Label.new()
-    hud_stats.add_theme_font_size_override("font_size", 9)
-    hud_stats.add_theme_color_override("font_color", Color(0.96, 0.96, 0.92))
-    hud_stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    hud_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-    top_bar.add_child(hud_stats)
-
-    # Tombol Sentuh Ulang (↻) & Menu (☰) di pojok kanan atas
-    var util_row := HBoxContainer.new()
-    util_row.position = Vector2(412, 5)
-    util_row.size = Vector2(62, 22)
-    util_row.add_theme_constant_override("separation", 4)
-    cl.add_child(util_row)
-
-    var hud_retry := _make_hud_icon_btn("↻")
-    hud_retry.pressed.connect(_on_retry_pressed)
-    util_row.add_child(hud_retry)
-
-    var hud_menu := _make_hud_icon_btn("☰")
-    hud_menu.pressed.connect(_on_menu_pressed)
-    util_row.add_child(hud_menu)
-
-    # Baris HUD kedua: Stamina Sayap + Dash + Combo
-    var sub_bar := HBoxContainer.new()
-    sub_bar.position = Vector2(8, 30)
-    sub_bar.size = Vector2(464, 14)
-    sub_bar.add_theme_constant_override("separation", 6)
-
-    var stam_lbl := Label.new()
-    stam_lbl.text = "SAYAP"
-    stam_lbl.add_theme_font_size_override("font_size", 7)
-    stam_lbl.add_theme_color_override("font_color", Color(0.96, 0.98, 0.94))
-    stam_lbl.add_theme_color_override("font_shadow_color", Color(0.05, 0.10, 0.12, 0.9))
-    stam_lbl.add_theme_constant_override("shadow_offset_x", 1)
-    stam_lbl.add_theme_constant_override("shadow_offset_y", 1)
-    sub_bar.add_child(stam_lbl)
+    hud_hp.position = Vector2(8, 5)
+    hud_hp.add_theme_font_size_override("font_size", 11)
+    hud_hp.add_theme_color_override("font_color", Color(0.96, 0.32, 0.42))
+    hud_hp.add_theme_color_override("font_shadow_color", Color(0.04, 0.06, 0.08, 0.9))
+    hud_hp.add_theme_constant_override("shadow_offset_x", 1)
+    hud_hp.add_theme_constant_override("shadow_offset_y", 1)
+    cl.add_child(hud_hp)
 
     stamina_bar = ProgressBar.new()
-    stamina_bar.custom_minimum_size = Vector2(74, 8)
+    stamina_bar.position = Vector2(8, 21)
+    stamina_bar.size = Vector2(54, 5)
     stamina_bar.max_value = 100.0
     stamina_bar.value = 100.0
     stamina_bar.show_percentage = false
     var s_bg := StyleBoxFlat.new()
-    s_bg.bg_color = Color(0.14, 0.12, 0.14, 0.78)
-    s_bg.border_color = Color(0.45, 0.34, 0.24)
+    s_bg.bg_color = Color(0.06, 0.08, 0.12, 0.65)
+    s_bg.border_color = Color(0.04, 0.05, 0.08, 0.9)
     s_bg.set_border_width_all(1)
-    s_bg.set_corner_radius_all(3)
+    s_bg.set_corner_radius_all(2)
     var s_fill := StyleBoxFlat.new()
-    s_fill.bg_color = Color(0.36, 0.78, 0.92)
-    s_fill.set_corner_radius_all(2)
+    s_fill.bg_color = Color(0.42, 0.88, 0.96)
+    s_fill.set_corner_radius_all(1)
     stamina_bar.add_theme_stylebox_override("background", s_bg)
     stamina_bar.add_theme_stylebox_override("fill", s_fill)
-    sub_bar.add_child(stamina_bar)
-
-    hud_dash = Label.new()
-    hud_dash.text = "⚡ SIAP"
-    hud_dash.add_theme_font_size_override("font_size", 8)
-    hud_dash.add_theme_color_override("font_shadow_color", Color(0.05, 0.10, 0.12, 0.9))
-    hud_dash.add_theme_constant_override("shadow_offset_x", 1)
-    hud_dash.add_theme_constant_override("shadow_offset_y", 1)
-    sub_bar.add_child(hud_dash)
+    cl.add_child(stamina_bar)
 
     hud_combo = Label.new()
     hud_combo.visible = false
-    hud_combo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    hud_combo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-    hud_combo.add_theme_font_size_override("font_size", 10)
-    hud_combo.add_theme_color_override("font_color", Color(1.0, 0.88, 0.34))
-    hud_combo.add_theme_color_override("font_shadow_color", Color(0.12, 0.08, 0.02, 0.9))
+    hud_combo.position = Vector2(68, 17)
+    hud_combo.add_theme_font_size_override("font_size", 9)
+    hud_combo.add_theme_color_override("font_color", Color(0.98, 0.86, 0.34))
+    hud_combo.add_theme_color_override("font_shadow_color", Color(0.05, 0.05, 0.08, 0.9))
     hud_combo.add_theme_constant_override("shadow_offset_x", 1)
     hud_combo.add_theme_constant_override("shadow_offset_y", 1)
-    sub_bar.add_child(hud_combo)
-    cl.add_child(sub_bar)
+    cl.add_child(hud_combo)
 
-    # Banner Notifikasi Singkat (Hanya musuh baru / kunci)
-    debut_panel = PanelContainer.new()
-    debut_panel.visible = false
-    debut_panel.position = Vector2(74, 46)
-    debut_panel.size = Vector2(332, 22)
-    var dst := StyleBoxFlat.new()
-    dst.bg_color = Color(0.11, 0.18, 0.20, 0.92)
-    dst.border_color = theme["ui_border"]
-    dst.set_border_width_all(2)
-    dst.set_corner_radius_all(6)
-    dst.set_content_margin_all(3)
-    debut_panel.add_theme_stylebox_override("panel", dst)
+    # --- KANAN ATAS: Info Ringkas (Level, Nektar, Kunci) + 2 Tombol Kecil ---
+    var right_row := HBoxContainer.new()
+    right_row.position = Vector2(268, 5)
+    right_row.size = Vector2(204, 18)
+    right_row.alignment = BoxContainer.ALIGNMENT_END
+    right_row.add_theme_constant_override("separation", 6)
+    cl.add_child(right_row)
 
-    debut_lbl = Label.new()
-    debut_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    debut_lbl.add_theme_font_size_override("font_size", 8)
-    debut_lbl.add_theme_color_override("font_color", Color(0.95, 0.96, 0.90))
-    debut_panel.add_child(debut_lbl)
-    cl.add_child(debut_panel)
+    hud_key = Label.new()
+    hud_key.add_theme_font_size_override("font_size", 8)
+    hud_key.add_theme_color_override("font_color", Color(0.98, 0.86, 0.34))
+    hud_key.add_theme_color_override("font_shadow_color", Color(0.04, 0.06, 0.08, 0.9))
+    hud_key.add_theme_constant_override("shadow_offset_x", 1)
+    hud_key.add_theme_constant_override("shadow_offset_y", 1)
+    right_row.add_child(hud_key)
 
-    var debut: Dictionary = GameManager.get_debut_enemy(chapter_num, level_num)
-    if not debut.is_empty():
-        var active_count: int = GameManager.get_unlocked_enemies(chapter_num, level_num).size()
-        show_banner("✨ Rintangan Baru (%d/5): %s — %s" % [active_count, str(debut["name"]), str(debut["tip"])], 4.0)
-    elif needs_key:
-        show_banner("🔑 Ambil Kunci Emas di Lantai 2 untuk membuka Gerbang!", 3.8)
+    hud_info = Label.new()
+    hud_info.add_theme_font_size_override("font_size", 8)
+    hud_info.add_theme_color_override("font_color", Color(0.84, 0.92, 0.88))
+    hud_info.add_theme_color_override("font_shadow_color", Color(0.04, 0.06, 0.08, 0.9))
+    hud_info.add_theme_constant_override("shadow_offset_x", 1)
+    hud_info.add_theme_constant_override("shadow_offset_y", 1)
+    right_row.add_child(hud_info)
+
+    hud_stats = Label.new()
+    hud_stats.add_theme_font_size_override("font_size", 8)
+    hud_stats.add_theme_color_override("font_color", Color(0.96, 0.98, 0.94))
+    hud_stats.add_theme_color_override("font_shadow_color", Color(0.04, 0.06, 0.08, 0.9))
+    hud_stats.add_theme_constant_override("shadow_offset_x", 1)
+    hud_stats.add_theme_constant_override("shadow_offset_y", 1)
+    right_row.add_child(hud_stats)
+
+    var hud_retry := _make_hud_icon_btn("↻")
+    hud_retry.pressed.connect(_on_retry_pressed)
+    right_row.add_child(hud_retry)
+
+    var hud_menu := _make_hud_icon_btn("☰")
+    hud_menu.pressed.connect(_on_menu_pressed)
+    right_row.add_child(hud_menu)
 
     if chapter_num == 5 and level_num == 20:
         boss_bar = ProgressBar.new()
-        boss_bar.position = Vector2(140, 46)
-        boss_bar.size = Vector2(200, 10)
+        boss_bar.position = Vector2(150, 8)
+        boss_bar.size = Vector2(160, 8)
         boss_bar.max_value = 8
         boss_bar.value = 8
         boss_bar.show_percentage = false
         cl.add_child(boss_bar)
 
-    # Popup Menang / Kalah (Cozy Dark Panel)
+    # Popup Menang / Kalah
     popup_panel = PanelContainer.new()
     popup_panel.visible = false
-    popup_panel.position = Vector2(114, 52)
-    popup_panel.size = Vector2(252, 160)
+    popup_panel.position = Vector2(120, 56)
+    popup_panel.size = Vector2(240, 152)
 
     var style := StyleBoxFlat.new()
-    style.bg_color = Color(0.12, 0.19, 0.20, 0.96)
+    style.bg_color = Color(0.11, 0.17, 0.19, 0.96)
     style.border_color = theme["ui_border"]
-    style.set_border_width_all(3)
-    style.set_corner_radius_all(10)
+    style.set_border_width_all(2)
+    style.set_corner_radius_all(8)
     style.set_content_margin_all(12)
     popup_panel.add_theme_stylebox_override("panel", style)
 
@@ -1803,20 +1756,20 @@ func _setup_hud() -> void:
     btn_row.add_theme_constant_override("separation", 8)
 
     next_btn = Button.new()
-    next_btn.text = "Lanjut >>"
-    next_btn.custom_minimum_size = Vector2(76, 24)
+    next_btn.text = "Lanjut"
+    next_btn.custom_minimum_size = Vector2(72, 24)
     next_btn.pressed.connect(_on_next_pressed)
     btn_row.add_child(next_btn)
 
     var retry_btn := Button.new()
     retry_btn.text = "Ulang"
-    retry_btn.custom_minimum_size = Vector2(58, 24)
+    retry_btn.custom_minimum_size = Vector2(56, 24)
     retry_btn.pressed.connect(_on_retry_pressed)
     btn_row.add_child(retry_btn)
 
     var menu_btn := Button.new()
     menu_btn.text = "Menu"
-    menu_btn.custom_minimum_size = Vector2(58, 24)
+    menu_btn.custom_minimum_size = Vector2(56, 24)
     menu_btn.pressed.connect(_on_menu_pressed)
     btn_row.add_child(menu_btn)
 
@@ -1830,14 +1783,14 @@ func _setup_hud() -> void:
 func _make_hud_icon_btn(txt: String) -> Button:
     var b := Button.new()
     b.text = txt
-    b.custom_minimum_size = Vector2(28, 22)
-    b.add_theme_font_size_override("font_size", 10)
-    b.add_theme_color_override("font_color", Color(0.96, 0.94, 0.86))
+    b.custom_minimum_size = Vector2(20, 18)
+    b.add_theme_font_size_override("font_size", 9)
+    b.add_theme_color_override("font_color", Color(0.92, 0.95, 0.92))
     var st := StyleBoxFlat.new()
-    st.bg_color = Color(0.24, 0.16, 0.12, 0.88)
-    st.border_color = Color(0.62, 0.42, 0.24, 0.95)
-    st.set_border_width_all(2)
-    st.set_corner_radius_all(5)
+    st.bg_color = Color(0.08, 0.12, 0.16, 0.55)
+    st.border_color = Color(1.0, 1.0, 1.0, 0.25)
+    st.set_border_width_all(1)
+    st.set_corner_radius_all(4)
     b.add_theme_stylebox_override("normal", st)
     b.add_theme_stylebox_override("hover", st)
     b.add_theme_stylebox_override("pressed", st)
@@ -1846,14 +1799,15 @@ func _make_hud_icon_btn(txt: String) -> Button:
 func _setup_mobile_controls() -> void:
     mobile_layer = CanvasLayer.new()
     mobile_layer.layer = 12
-    mobile_layer.visible = AudioManager.show_touch_controls
+    mobile_layer.visible = AudioManager.is_touch_enabled()
 
-    _add_touch_btn("left", "move_left", Vector2(12, 214), 1.25, Color(0.22, 0.56, 0.76), true)
-    _add_touch_btn("right", "move_right", Vector2(64, 214), 1.25, Color(0.22, 0.56, 0.76), true)
+    # Tombol sentuh ramping & transparan (otomatis tersembunyi di PC, aktif di HP)
+    _add_touch_btn("left", "move_left", Vector2(10, 222), 1.02, Color(0.20, 0.42, 0.56), true)
+    _add_touch_btn("right", "move_right", Vector2(54, 222), 1.02, Color(0.20, 0.42, 0.56), true)
 
-    _add_touch_btn("jump", "jump", Vector2(416, 206), 1.42, Color(0.22, 0.68, 0.44), false)
-    _add_touch_btn("dash", "dash", Vector2(364, 218), 1.15, Color(0.90, 0.56, 0.18), false)
-    _add_touch_btn("dive", "dive", Vector2(424, 158), 1.08, Color(0.76, 0.36, 0.56), false)
+    _add_touch_btn("jump", "jump", Vector2(426, 218), 1.15, Color(0.20, 0.56, 0.38), false)
+    _add_touch_btn("dash", "dash", Vector2(382, 226), 0.95, Color(0.76, 0.48, 0.18), false)
+    _add_touch_btn("dive", "dive", Vector2(432, 176), 0.92, Color(0.62, 0.32, 0.48), false)
 
     add_child(mobile_layer)
 
@@ -1871,9 +1825,7 @@ func _add_touch_btn(icon: String, action_name: String, pos: Vector2, btn_scale: 
 func _on_stamina_changed(val: float, dash_ready: bool) -> void:
     if stamina_bar:
         stamina_bar.value = val
-    if hud_dash:
-        hud_dash.text = "⚡ DASH SIAP" if dash_ready else "⚡ ..."
-        hud_dash.add_theme_color_override("font_color", Color(1.0, 0.94, 0.45) if dash_ready else Color(0.78, 0.82, 0.86))
+        stamina_bar.modulate = Color(1.0, 1.0, 1.0) if dash_ready else Color(0.65, 0.72, 0.78)
 
 func _on_retry_pressed() -> void:
     AudioManager.play_sfx("click")
@@ -1886,20 +1838,19 @@ func _on_menu_pressed() -> void:
 func _update_hud(hp_val: int) -> void:
     if not hud_info:
         return
-    hud_info.text = "CH %d-%02d" % [chapter_num, level_num]
+    hud_info.text = "%d-%02d" % [chapter_num, level_num]
     hud_hp.text = "♥".repeat(maxi(0, hp_val))
     if needs_key:
-        hud_key.text = "🔑 OK" if has_key else "🔒 KUNCI"
+        hud_key.text = "KUNCI OK" if has_key else "CARI KUNCI"
     else:
         hud_key.text = ""
-    hud_stats.text = "NEKTAR %d/%d | %.0fs" % [collected_chips, total_chips, elapsed_time]
+    hud_stats.text = "%d/%d" % [collected_chips, total_chips]
 
 func _on_goal_reached(body) -> void:
     if level_finished or level_failed or not body.is_in_group("player"):
         return
     if needs_key and not has_key:
         AudioManager.play_sfx("hurt")
-        show_banner("🔒 Gerbang terkunci! Ambil Kunci Emas di Lantai 2 dulu!", 3.0)
         return
     level_finished = true
     if mobile_layer:
@@ -1919,13 +1870,13 @@ func _on_goal_reached(body) -> void:
     popup_panel.visible = true
     next_btn.visible = true
     if level_num == GameManager.LEVELS_PER_CHAPTER:
-        popup_title.text = "CHAPTER %d SELESAI!" % chapter_num
-        popup_desc.text = "Nektar: %d/%d | Waktu: %.1fs\nLanjutkan ke cerita akhir chapter!" % [collected_chips, total_chips, elapsed_time]
-        next_btn.text = "Cerita Akhir ▶"
+        popup_title.text = "CHAPTER %d SELESAI" % chapter_num
+        popup_desc.text = "Nektar: %d/%d | Waktu: %.1fs" % [collected_chips, total_chips, elapsed_time]
+        next_btn.text = "Cerita Akhir"
     else:
-        popup_title.text = "LEVEL %d-%02d LULUS!" % [chapter_num, level_num]
-        popup_desc.text = "Nektar: %d/%d (80%% = ★2)\nWaktu: %.1fs / %.0fs (Cepat/No Hit = ★3)" % [collected_chips, total_chips, elapsed_time, par_time]
-        next_btn.text = "Lanjut >>"
+        popup_title.text = "LEVEL %d-%02d LULUS" % [chapter_num, level_num]
+        popup_desc.text = "Nektar: %d/%d | Waktu: %.1fs" % [collected_chips, total_chips, elapsed_time]
+        next_btn.text = "Lanjut"
     popup_stars.text = "★".repeat(stars) + "☆".repeat(3 - stars)
 
 func _on_player_died() -> void:
@@ -1936,9 +1887,9 @@ func _on_player_died() -> void:
         mobile_layer.visible = false
     AudioManager.play_sfx("lose")
     popup_panel.visible = true
-    popup_title.text = "YAH, COBA LAGI!"
+    popup_title.text = "COBA LAGI"
     popup_stars.text = "☆☆☆"
-    popup_desc.text = "Butuh minimal 1 Bintang untuk lanjut.\nAyo coba lagi, kamu pasti bisa!"
+    popup_desc.text = "Minimal 1 Bintang untuk lanjut."
     next_btn.visible = false
 
 func _on_next_pressed() -> void:

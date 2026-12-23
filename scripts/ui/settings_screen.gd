@@ -55,7 +55,7 @@ func _ready() -> void:
     panel.add_child(vbox)
 
     var title := Label.new()
-    title.text = "⚙  PENGATURAN (SETTINGS)"
+    title.text = "SETTINGS"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 13)
     title.add_theme_color_override("font_color", Color(0.76, 0.94, 0.84))
@@ -126,7 +126,7 @@ func _ready() -> void:
     var opt_row := HBoxContainer.new()
     opt_row.add_theme_constant_override("separation", 8)
 
-    var test_btn := _styled_btn("♪ Tes Suara", Color(0.18, 0.34, 0.46), Color(0.90, 0.96, 1.0), Color(0.36, 0.60, 0.78))
+    var test_btn := _styled_btn("Tes Suara", Color(0.18, 0.34, 0.46), Color(0.90, 0.96, 1.0), Color(0.36, 0.60, 0.78))
     test_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     test_btn.pressed.connect(_on_test_sfx)
     opt_row.add_child(test_btn)
@@ -211,7 +211,12 @@ func _on_toggle_full() -> void:
     _refresh_labels()
 
 func _on_toggle_touch() -> void:
-    AudioManager.show_touch_controls = not AudioManager.show_touch_controls
+    if AudioManager.touch_mode == "auto":
+        AudioManager.touch_mode = "on"
+    elif AudioManager.touch_mode == "on":
+        AudioManager.touch_mode = "off"
+    else:
+        AudioManager.touch_mode = "auto"
     AudioManager.save_settings()
     AudioManager.play_sfx("click")
     _refresh_labels()
@@ -237,4 +242,4 @@ func _refresh_labels() -> void:
     bgm_mute_btn.text = "MUTED" if AudioManager.bgm_muted else "ON"
     sfx_mute_btn.text = "MUTED" if AudioManager.sfx_muted else "ON"
     full_btn.text = "Layar: FULLSCREEN" if AudioManager.fullscreen else "Layar: WINDOWED"
-    touch_btn.text = "📱 Tombol Sentuh Mobile: ON" if AudioManager.show_touch_controls else "📱 Tombol Sentuh Mobile: OFF"
+    touch_btn.text = "Tombol Mobile: " + ("AUTO (HP Saja)" if AudioManager.touch_mode == "auto" else AudioManager.touch_mode.to_upper())

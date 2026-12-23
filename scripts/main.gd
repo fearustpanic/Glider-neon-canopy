@@ -16,7 +16,7 @@ var pending_story_action: String = "menu"
 var pending_story_chapter: int = 1
 
 func _ready() -> void:
-    show_loading()
+    show_title()
 
 func _clear_view() -> void:
     if current_view and is_instance_valid(current_view):

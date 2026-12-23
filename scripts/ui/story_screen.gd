@@ -65,7 +65,11 @@ class StoryNatureBG extends Node2D:
             var c: Color = top_col.lerp(mid_col_sky, f * 2.0) if f < 0.5 else mid_col_sky.lerp(bot_col, (f - 0.5) * 2.0)
             draw_rect(Rect2(0, i * 20, 480, 21), c)
 
-        draw_circle(Vector2(385, 52), 26, acc_col * Color(1, 1, 1, 0.22))
+        for si in range(26):
+            var star_x: float = fposmod(float(si * 53 + 17), 470.0)
+            var star_y: float = 10.0 + fposmod(float(si * 31), 95.0)
+            draw_rect(Rect2(star_x, star_y, 2.0, 2.0), Color(0.95, 0.96, 0.88, 0.45 + 0.4 * absf(sin(t * 2.0 + float(si)))))
+        draw_circle(Vector2(385, 52), 26, acc_col * Color(1, 1, 1, 0.16))
         draw_circle(Vector2(385, 52), 16, Color(1.0, 0.98, 0.88, 0.65))
 
         for i in range(9):
