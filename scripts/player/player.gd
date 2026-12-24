@@ -33,6 +33,8 @@ var invuln_timer: float = 0.0
 var shake_strength: float = 0.0
 var is_dead: bool = false
 var is_victory: bool = false
+var dance_timer: float = 0.0
+var dance_hop_cd: float = 0.25
 
 var sprite: AnimatedSprite2D
 var glide_particles: CPUParticles2D
@@ -81,8 +83,8 @@ func _ready() -> void:
     cam.position_smoothing_enabled = true
     cam.position_smoothing_speed = 7.0
     cam.limit_left = 0
-    cam.limit_top = 0
-    cam.limit_bottom = 270
+    cam.limit_top = -120
+    cam.limit_bottom = 354
     add_child(cam)
 
 func _physics_process(delta: float) -> void:
@@ -90,14 +92,25 @@ func _physics_process(delta: float) -> void:
         return
 
     if is_victory:
+        dance_timer += delta
         sprite.modulate.a = 1.0
         cam.offset = Vector2.ZERO
         velocity.x = move_toward(velocity.x, 0.0, 700.0 * delta)
         if not is_on_floor():
             velocity.y += gravity * delta
+        else:
+            dance_hop_cd -= delta
+            if dance_hop_cd <= 0.0:
+                dance_hop_cd = 0.42
+                velocity.y = -115.0
+                sprite.flip_h = not sprite.flip_h
+                _squash(Vector2(0.86, 1.18))
         move_and_slide()
         sprite.play("victory")
-        glide_particles.emitting = false
+        sprite.rotation = sin(dance_timer * 10.0) * 0.12
+        glide_particles.emitting = true
+        glide_particles.direction = Vector2(0, -1)
+        glide_particles.spread = 160.0
         return
 
     if invuln_timer > 0.0:
@@ -259,7 +272,7 @@ func _physics_process(delta: float) -> void:
         else:
             _squash(Vector2(1.22, 0.82))
 
-    if global_position.y > 272.0:
+    if global_position.y > 346.0:
         apply_damage(99)
 
     emit_signal("stamina_changed", stamina, can_dash)

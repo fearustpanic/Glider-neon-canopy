@@ -46,7 +46,7 @@ func _ready() -> void:
 
     var header := HBoxContainer.new()
     var title := Label.new()
-    title.text = "🎨 WARNAI & HIAS PIP"
+    title.text = "🎨 WARNAI & HIAS MOCHI (MOMO)"
     title.add_theme_font_size_override("font_size", 13)
     title.add_theme_color_override("font_color", Color(0.76, 0.94, 0.84))
     title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -183,7 +183,7 @@ func _ready() -> void:
         col_grid.add_child(row)
 
     var acc_lbl := Label.new()
-    acc_lbl.text = "Pilih Aksesoris Pip:"
+    acc_lbl.text = "Pilih Aksesoris MOMO:"
     acc_lbl.add_theme_font_size_override("font_size", 9)
     acc_lbl.add_theme_color_override("font_color", Color(0.92, 0.82, 0.48))
     right_v.add_child(acc_lbl)

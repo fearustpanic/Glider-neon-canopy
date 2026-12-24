@@ -35,7 +35,7 @@ func _ready() -> void:
     panel.add_child(vbox)
 
     var title := Label.new()
-    title.text = "✨ CARA BERMAIN BERSAMA PIP ✨"
+    title.text = "✨ CARA BERMAIN BERSAMA MOMO ✨"
     title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title.add_theme_font_size_override("font_size", 13)
     title.add_theme_color_override("font_color", Color(0.76, 0.94, 0.84))
@@ -56,7 +56,7 @@ func _ready() -> void:
     vbox.add_child(grid)
 
     _add_card(grid, "◀ ▶  LARI & PANJAT", "Tekan Kiri/Kanan (A / D).\nMenempel di dinding pohon bisa lompat lagi!", Color(0.14, 0.24, 0.30), Color(0.42, 0.72, 0.88))
-    _add_card(grid, "⬆  LOMPAT & TERBANG", "Tekan Lompat (Spasi).\nTAHAN di udara untuk meluncur pakai sayap Pip!", Color(0.14, 0.26, 0.22), Color(0.42, 0.80, 0.58))
+    _add_card(grid, "⬆  LOMPAT & TERBANG", "Tekan Lompat (Spasi).\nTAHAN di udara untuk meluncur pakai sayap MOMO!", Color(0.14, 0.26, 0.22), Color(0.42, 0.80, 0.58))
     _add_card(grid, "⚡  DASH & ⬇ TUKIK", "Tekan ⚡ (Shift/X) untuk melesat serang musuh.\nTekan ⬇ (S) di udara untuk tukik tajam!", Color(0.26, 0.20, 0.14), Color(0.88, 0.66, 0.34))
     _add_card(grid, "★  MENANG & 3 BINTANG", "Capai Gerbang Bunga (★1), ambil 80% Nektar (★2),\ndan selesaikan cepat atau tanpa kena musuh (★3)!", Color(0.25, 0.16, 0.22), Color(0.84, 0.54, 0.70))
 

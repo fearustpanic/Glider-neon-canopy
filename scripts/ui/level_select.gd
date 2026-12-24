@@ -76,7 +76,7 @@ func _ready() -> void:
     total_lbl.add_theme_color_override("font_color", Color(0.95, 0.82, 0.38))
     head.add_child(total_lbl)
 
-    var cust_btn := _make_pill_btn("🎨 Pip", Color(0.32, 0.25, 0.15), Color(0.96, 0.90, 0.74), Color(0.76, 0.60, 0.32))
+    var cust_btn := _make_pill_btn("🎨 MOMO", Color(0.32, 0.25, 0.15), Color(0.96, 0.90, 0.74), Color(0.76, 0.60, 0.32))
     cust_btn.pressed.connect(_on_cust_pressed)
     head.add_child(cust_btn)
 

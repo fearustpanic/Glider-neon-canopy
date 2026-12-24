@@ -108,14 +108,14 @@ class LobbyForestBG extends Node2D:
         for tr in trees_far:
             var px: float = fposmod(float(tr["x"]) - scroll_x * 0.60, 620.0) - 70.0
             var sc: float = float(tr["sc"])
-            draw_texture_rect(_get_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.70, 0.78, 0.84, 0.92))
+            draw_texture_rect(_get_tree(int(tr["k"])), Rect2(px, 232.0 - 44.0 * sc, 38.0 * sc, 44.0 * sc), false, Color(0.70, 0.78, 0.84, 0.92))
 
         for tr in trees_mid:
             var px: float = fposmod(float(tr["x"]) - scroll_x * 1.05, 660.0) - 90.0
             var sc: float = float(tr["sc"])
-            draw_texture_rect(_get_tree(int(tr["k"])), Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.88, 0.92, 0.92, 1.0))
+            draw_texture_rect(_get_tree(int(tr["k"])), Rect2(px, 246.0 - 44.0 * sc, 38.0 * sc, 44.0 * sc), false, Color(0.88, 0.92, 0.92, 1.0))
 
-        # Rumput malam tempat Pip jatuh saat nabrak pohon
+        # Rumput malam tempat MOMO jatuh saat nabrak pohon
         draw_rect(Rect2(0, 228, 480, 42), Color(0.13, 0.30, 0.22))
         draw_rect(Rect2(0, 228, 480, 4), Color(0.24, 0.48, 0.32))
         for i in range(18):
@@ -204,7 +204,7 @@ func _ready() -> void:
     stage_root.add_child(bonk_particles)
 
     hurt_bubble = Label.new()
-    hurt_bubble.text = "Aduh...! 💫"
+    hurt_bubble.text = "Aduh...!"
     hurt_bubble.visible = false
     hurt_bubble.add_theme_font_size_override("font_size", 9)
     hurt_bubble.add_theme_color_override("font_color", Color(1.0, 0.92, 0.55))
@@ -274,7 +274,7 @@ func _ready() -> void:
     ui_holder.add_child(cursor_icon)
     _select_menu(0)
 
-    # Shader Iris Hitam Pixel-Art Tajam fokus ke Pip yang jatuh di rumput
+    # Shader Iris Hitam Pixel-Art Tajam fokus ke MOMO yang jatuh di rumput
     spotlight_rect = ColorRect.new()
     spotlight_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     spotlight_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -377,18 +377,19 @@ func _start_black_iris_focus(fallen_pos: Vector2) -> void:
     scene_state = "spotlight"
     AudioManager.play_sfx("lose")
 
-    hurt_bubble.position = fallen_pos + Vector2(-26.0, -34.0)
-    hurt_bubble.visible = false
+    hurt_bubble.position = fallen_pos + Vector2(-20.0, -30.0)
+    hurt_bubble.z_index = 5
+    hurt_bubble.visible = true
 
-    var uv_center := Vector2(fallen_pos.x / 480.0, (fallen_pos.y - 4.0) / 270.0)
+    var uv_center := Vector2(fallen_pos.x / 480.0, (fallen_pos.y - 10.0) / 270.0)
     spotlight_mat.set_shader_parameter("center", uv_center)
     spotlight_mat.set_shader_parameter("active", 1.0)
     spotlight_mat.set_shader_parameter("radius", 2.15)
 
     var iris_tw := create_tween()
-    iris_tw.tween_method(_set_spot_radius, 2.15, 0.185, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+    iris_tw.tween_method(_set_spot_radius, 2.15, 0.215, 0.85).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
     iris_tw.tween_interval(1.25)
-    iris_tw.tween_method(_set_spot_radius, 0.185, 0.0, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    iris_tw.tween_method(_set_spot_radius, 0.215, 0.0, 0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
     iris_tw.tween_callback(_finish_start_sequence)
 
 func _set_spot_radius(v: float) -> void:
@@ -467,4 +468,4 @@ func _process(delta: float) -> void:
             _trigger_tree_crash()
     elif scene_state == "spotlight":
         pip_sprite.offset.x = sin(t * 20.0) * 0.7
-        hurt_bubble.position.y = 190.0 + sin(t * 4.5) * 2.0
+        hurt_bubble.position.y = 192.0 + sin(t * 4.5) * 2.0

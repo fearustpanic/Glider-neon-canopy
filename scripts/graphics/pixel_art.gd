@@ -379,65 +379,108 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
         ".........................."
     ], pal, acc, 15, 7, 12)
 
-    # 8. MENANG (VICTORY) - Pose senang tangan ke atas + senyum + bintang berkilau
+    # 8. MENANG / MENARI RIANG (VICTORY DANCE 4 FRAME)
     var victory1 := _make_glider_tex([
         "..........................",
         "..........................",
         "....y...............y.....",
-        "....h.......kk.....kk.....",
-        "...........kppkdddkppk.y..",
-        "..kpk......kggdddddggk....",
-        "..kggk.....kgheggghegk.kpk",
-        "...kggk....kgeewpweegkkggk",
-        "....kggk...kwwwkpkwwwkggk.",
-        ".....kggkkkggwwwwwwwgggk..",
-        "......kkggggwwwwwwwwwgk...",
-        ".......kgggwwwwwwwwwwgk...",
-        ".......kgggwwwwwwwwwwgk.kk",
-        ".......kggGwwwwwwwwwggkddk",
-        "........kggGwwwwwwwggkdddk",
-        "........kggGggggggggkkddk.",
-        "........kggk......kggkdk..",
-        ".......kppk........kppk...",
-        "........kk..........kk....",
+        "....h......kk.....kk......",
+        "..........kppkdddkppk.y...",
+        "..kpk.....kggdddddggk.....",
+        "..kggk....kgheggghegk.kpk.",
+        "...kggk...kgeewpweegkkggk.",
+        "....kggk..kwwwkpkwwwkggk..",
+        ".....kggkkggwwwwwwwgggk...",
+        "......kkgggwwwwwwwwwgk....",
+        ".......kggwwwwwwwwwwgk.kk.",
+        ".......kggwwwwwwwwwwgkddk.",
+        ".......kgGwwwwwwwwwggkdddk",
+        "........kgGwwwwwwwggkddk..",
+        "........kggkggggggkkdk....",
+        ".......kppk......kggk.....",
+        "........kk........kppk....",
+        "...................kk.....",
         "..........................",
         "..........................",
         ".........................."
-    ], pal, acc, 12, 4, 9)
+    ], pal, acc, 11, 4, 9)
 
     var victory2 := _make_glider_tex([
         "..........................",
-        "....y...............y.....",
-        "............kk.....kk.....",
-        "...........kppkdddkppk....",
-        "..kpk......kggdddddggk.h..",
-        "..kggk.....kgheggghegk.kpk",
-        "...kggk....kgeewpweegkkggk",
-        "....kggk...kwwwkpkwwwkggk.",
-        ".....kggkkkggwwwwwwwgggk..",
-        "......kkggggwwwwwwwwwgk...",
-        ".......kgggwwwwwwwwwwgk...",
-        ".......kgggwwwwwwwwwwgk.kk",
-        ".......kggGwwwwwwwwwggkddk",
-        "........kggGwwwwwwwggkdddk",
-        "........kggGggggggggkkddk.",
-        "........kggk......kggkdk..",
+        "....h...............y.....",
+        "...........kk.....kk......",
+        "..........kppkdddkppk..h..",
+        ".kpk......kggdddddggk..kpk",
+        "..kggk....kgheggghegk.kggk",
+        "...kggk...kgeewpweegkkggk.",
+        "....kggk..kwwwkpkwwwkggk..",
+        ".....kggkkggwwwwwwwgggk...",
+        "......kkgggwwwwwwwwwgk....",
+        ".......kggwwwwwwwwwwgk....",
+        ".......kggwwwwwwwwwwgk.kk.",
+        ".......kgGwwwwwwwwwggkddk.",
+        "........kgGwwwwwwwggkdddk.",
+        "........kggkggggggkkddk...",
+        "........kggk......kggk....",
         ".......kppk........kppk...",
         "........kk..........kk....",
         "..........................",
         "..........................",
         "..........................",
         ".........................."
-    ], pal, acc, 12, 3, 8)
+    ], pal, acc, 11, 3, 8)
 
-    _add_anim(sf, "idle", [idle1, idle2], 3.0)
-    _add_anim(sf, "run", [run1, run2], 10.0)
-    _add_anim(sf, "jump", [jump], 6.0)
-    _add_anim(sf, "glide", [glide], 8.0)
-    _add_anim(sf, "wall", [climb], 6.0)
-    _add_anim(sf, "dive", [dive], 8.0)
-    _add_anim(sf, "dash", [dash], 10.0)
-    # 9. KESAKITAN / JATUH TENGKURAP DI RUMPUT (HURT) - Mata > < pusing, benjol merah, bintang berputar
+    var victory3 := _make_glider_tex([
+        "..........................",
+        "..........................",
+        ".....y.............h......",
+        ".............kk.....kk....",
+        "...y........kppkdddkppk...",
+        ".....kpk....kggdddddggk...",
+        "....kggk....kgheggghegk...",
+        ".....kggk...kgeewpweegkkpk",
+        "......kggk..kwwwkpkwwwkggk",
+        ".......kggkkggwwwwwwwgggk.",
+        "..kk....kgggwwwwwwwwwgk...",
+        ".kddk...kggwwwwwwwwwwgk...",
+        "kdddk...kggwwwwwwwwwwgk...",
+        ".kddk...kgGwwwwwwwwwggk...",
+        "..kdk....kgGwwwwwwwggk....",
+        "..........kggkggggggk.....",
+        ".........kggk.....kppk....",
+        "........kppk.......kk.....",
+        ".........kk...............",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 13, 4, 9)
+
+    var victory4 := _make_glider_tex([
+        "..........................",
+        "..........................",
+        "..........................",
+        "....y...............h.....",
+        "...........kk.....kk......",
+        "..........kppkdddkppk.....",
+        "..........kggdddddggk.....",
+        "...kpk....kgheggghegk.kpk.",
+        "..kggk....kgeewpweegkkggk.",
+        "...kggk...kwwwkpkwwwkggk..",
+        "....kggkkkggwwwwwwwgggk...",
+        ".....kkggggwwwwwwwwwgk.kk.",
+        "......kgggwwwwwwwwwwgkddk.",
+        "......kggGwwwwwwwwwggkdddk",
+        ".......kggGwwwwwwwggkddk..",
+        ".......kggkgggggggkkdk....",
+        ".......kppk......kppk.....",
+        "........kk........kk......",
+        "..........................",
+        "..........................",
+        "..........................",
+        ".........................."
+    ], pal, acc, 11, 5, 10)
+
+    # 9. KESAKITAN / JATUH TENGKURAP DI RUMPUT (HURT)
     var hurt1 := _make_glider_tex([
         "..........................",
         "..........................",
@@ -488,10 +531,17 @@ static func create_player_frames(cfg: Dictionary = {}) -> SpriteFrames:
         ".........................."
     ], pal, acc, 14, 8, 12)
 
+    # Daftarkan SEMUA 9 animasi Momo dengan lengkap!
+    _add_anim(sf, "idle", [idle1, idle2], 3.0)
+    _add_anim(sf, "run", [run1, run2], 10.0)
+    _add_anim(sf, "jump", [jump], 6.0)
+    _add_anim(sf, "glide", [glide], 8.0)
+    _add_anim(sf, "wall", [climb], 6.0)
+    _add_anim(sf, "dive", [dive], 8.0)
+    _add_anim(sf, "dash", [dash], 10.0)
     _add_anim(sf, "hurt", [hurt1, hurt2], 6.0)
-    _add_anim(sf, "victory", [victory1, victory2], 5.0)
+    _add_anim(sf, "victory", [victory1, victory2, victory3, victory4], 7.0)
     return sf
-
 static func _add_anim(sf: SpriteFrames, anim_name: String, frames: Array, fps: float) -> void:
     sf.add_animation(anim_name)
     sf.set_animation_speed(anim_name, fps)
@@ -699,89 +749,83 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "...kk......kk..."
             ], ep)
 
-        # --- CHAPTER 3: LEMBAH POHON MALAM ---
+        # --- CHAPTER 3: LEMBAH PRASEJARAH MALAM (5 Hewan & Rintangan Purba Unik, Hadap Kanan) ---
         "c3_ant":
-            # Kalajengking Kayu Nokturnal
-            return from_ascii_flipped([
-                "..........kkk...",
-                ".........krrk...",
-                "..........kSk...",
-                "kk..kk....kSk...",
-                "kSkkSk...kSSk...",
-                ".kSSk.kkkSSk....",
-                "..kSSkSSSSk.....",
-                "..kShSSSSSk.....",
-                "...kSSSSSk......",
-                "..k..k.k..k....."
+            # Mammoth Purba (Persis referensi 2d game platform.jpg: berbulu cokelat gelap + gading melengkung)
+            return from_ascii([
+                "......kkkkkk............",
+                "....kksssssskk..........",
+                "...kssSSsssssskk........",
+                "..kssSSsssssSSssk...k...",
+                ".knsSSsssssSSshek..khk..",
+                "knnsSssssssSSsssk.khak..",
+                "knkssssssssssssskkhhak..",
+                ".k.kssssssssssskkhhak...",
+                "...kssSSsssssskhhakk....",
+                "...kssskkkkkssskkk......",
+                "...ksssk...ksssk........",
+                "...kTssk...kTssk........",
+                "...khhkk...khhkk........",
+                "....kkk.....kkk........."
             ], ep)
         "c3_cactus":
-            # Kaktus Mekar Malam (Queen of the Night)
+            # Batu & Tulang Duri Prasejarah
             return from_ascii([
-                ".....h.kk.h.....",
-                ".....kllllk.....",
-                ".y..kyllLlyk..y.",
-                ".kk.kllllllk.kk.",
-                "kllkklyLlllkkllk",
-                "kLykkllLlllykLyk",
-                ".kLLkllllllkLLk.",
-                "..kkklyLlllkkk..",
-                "....kllLlllk....",
-                "....kLllllLk....",
-                "...kkkkkkkkkk...",
-                "..kttttttttttk..",
-                "..kTTTTTTTTTTk..",
-                "...kttTtttTtk...",
-                "...kttttTtttk...",
-                "...kTtTTTTtTk...",
-                "...kTTTTTTTTk...",
-                "....kkkkkkkk...."
+                ".....k......k...",
+                "....khk....khk..",
+                ".k..khak..khak..",
+                "khk.kffk.kffk.k.",
+                "khakfFFfkfFFfkhk",
+                ".kffFFFFkFFFFak.",
+                "kfffFFhaahFFfffk",
+                "kFFFFhaaehhFFFFk",
+                "kFFFFFhhhhFFFFFk",
+                "kkkkkkkkkkkkkkkk"
             ], ep)
         "c3_chameleon":
-            # Jangkrik Raksasa Malam
-            return from_ascii_flipped([
-                "k.........k.....",
-                ".k..kkk..k......",
-                "..kkSSSkk.......",
-                ".kShSSSSkkk.....",
-                ".kSSSSSSllLk....",
-                "..kkkSSkLllLk...",
-                "....k..k..kLLk..",
-                "...k...k....kk.."
+            # Velociraptor Malam (Pelompat Purba)
+            return from_ascii([
+                "..........kkkkk...",
+                ".........klllylk..",
+                "........kllllhllk.",
+                "........kllllkkkk.",
+                ".......kLLllkhhk..",
+                ".kkkkkkLLlllk.....",
+                "kLLLLLLllLllkpk...",
+                ".kkLLLLllLllk.....",
+                "...kkkkkLllk......",
+                "......kLLllk......",
+                ".....kLLk.kLk.....",
+                ".....khhk.khhk...."
             ], ep)
         "c3_crow":
-            # Burung Hantu Hutan (Scops Owl)
+            # Pterodactyl Malam (Reptil Terbang Purba)
             return from_ascii([
-                "k..kk....kk..k",
-                "kkSkkSSSSkkSkk",
-                ".kSSkyhkyhkSSk",
-                "..kSkyeekyekSk",
-                "...kSSkoSkSSk.",
-                "....kSSaaSSk..",
-                ".....kk..kk..."
+                "k............k....",
+                "kTk..kkkk...kTk...",
+                "kTTkkttttk.kTTk...",
+                ".kTTtttttTkTTk....",
+                "..kttttttTkTkk....",
+                "...kktttTykTTykk..",
+                ".....kkttTyyhhhhk.",
+                ".......kkTTkkkkk..",
+                "........k..k......"
             ], ep)
         "c3_sunflower":
-            # Bunga Bulan Emas (Mekar di Malam Hari)
+            # Dilophosaurus Malam (Penyembur Berjumbai)
             return from_ascii([
-                ".....kk..kk.....",
-                "...kkyykkYYkk...",
-                "..kyyyhhhhYYyk..",
-                ".kyyYhcyychYyyk.",
-                ".kYyhccccccHYyk.",
-                ".kYyhcchhccHYyk.",
-                ".kyyYhccccHYyyk.",
-                "..kyyyYYYYyyyk..",
-                "...kkyykkYYkk...",
-                ".kkk..kllk..kkk.",
-                "kllLk.kLlk.kLllk",
-                ".kkLLkkllkkLLkk.",
-                "...kk..kk..kk...",
-                "...kkkkkkkkkk...",
-                "..kttttttttttk..",
-                "..kTTTTTTTTTTk..",
-                "...kttttttttk...",
-                "...kttttTTTtk...",
-                "...kTTTTTTTTk...",
-                "....kkkkkkkk...."
+                "........krrk......",
+                ".......kroyrk.....",
+                "......kroyykkk....",
+                "......krkllllyk...",
+                ".......kklllhllk..",
+                "......kLLllkkkkk..",
+                ".....kLLlllkhhk...",
+                "..kkkLLLlllk......",
+                ".kLLLllLlllkpk....",
+                "..kkLLllLllk......",
+                "....kkLLkLLk......",
+                ".....khhkhhk......"
             ], ep)
 
         # --- CHAPTER 4: HUTAN JAMUR & MAPLE MALAM ---
@@ -807,14 +851,18 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".kkkkkkkkkk."
             ], ep)
         "c4_spore":
-            # Roh Spora Malam
+            # Tarsius Malam (Primata Nokturnal Bermata Besar)
             return from_ascii([
-                "...kcccck...",
-                "..kchhhcck..",
-                ".kcchccchck.",
-                ".kcckeeccck.",
-                "..kcccccck..",
-                "...k.kk.k..."
+                ".......kk..kk...",
+                "......knknnknk..",
+                ".....knnyhyynnk.",
+                ".....knnyeyynnk.",
+                "..k..knnaaaannk.",
+                ".knk..knttttnk..",
+                "knk...kntaatnk..",
+                ".k....knttttnk..",
+                "......kppkkppk..",
+                ".......kk..kk..."
             ], ep)
         "c4_bat":
             # Kelelawar Maple
@@ -883,18 +931,21 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 "kkkkkkkkkkkk"
             ], ep)
         "c5_snowslime":
-            # Roh Salju Malam
+            # Rubah Arktik Malam (Arctic Fox Pelompat)
             return from_ascii([
-                "...khhhhk...",
-                "..khhhhhhk..",
-                ".khhihhihhk.",
-                "khhhehhhehhk",
-                "khhimmmmihhk",
-                ".kiiiiiiiik.",
-                "..kkkkkkkk.."
+                "..........k..k..",
+                "..kkk....khkkhk.",
+                ".khhik..khhhhhhk",
+                "khhhiik.khhhhehk",
+                "khhhhhikkhhhhhhk",
+                ".kkhhhhhhhhhhhk.",
+                "...khhhhhhhhhk..",
+                "...khhikkkhhik..",
+                "...kuuk...kuuk..",
+                "....kk.....kk..."
             ], ep)
         "c5_hawk":
-            # Burung Hantu Salju (Snowy Owl Nokturnal)
+            # Burung Hantu Salju
             return from_ascii([
                 "k..kk....kk..k",
                 "kkhkkihhhkkhkk",
@@ -905,17 +956,19 @@ static func create_enemy_texture(enemy_id: String) -> ImageTexture:
                 ".....kk..kk..."
             ], ep)
         "c5_totem":
-            # Totem Bulan Es
+            # Serigala Es Malam (Ice Wolf Penembak Gelombang Es)
             return from_ascii([
-                "....kcck....",
-                "...kchhck...",
-                "..kiccccik..",
-                "..kibmmbik..",
-                ".kBBiiiiBBk.",
-                ".kBBBBBBBBk.",
-                ".kkkkkkkkkk."
+                "...........k..k.",
+                "..........kbkkbk",
+                "..kkk....kbbccbk",
+                ".kbiik..kbbchcbk",
+                "kbbiiikkbbbbbbbk",
+                ".kbbbbbbbbbbbhk.",
+                "..kbbbbbbbbkkk..",
+                "..kBBbkkkkBBbk..",
+                "..kBBk....kBBk..",
+                "...kk......kk..."
             ], ep)
-
         _:
             return create_drone()
 static func create_projectile_texture(proj_col: Color) -> ImageTexture:
@@ -1855,3 +1908,91 @@ static func create_bat_frames() -> SpriteFrames:
         sf.remove_animation("default")
     _add_anim(sf, "fly", [f1, f2], 7.0)
     return sf
+
+# === PROPERTI PRASEJARAH (Referensi 2d game platform.jpg) & JAMUR PANTUL ===
+static func create_prehistoric_hut_texture() -> ImageTexture:
+    var ep: Dictionary = _enemy_palette()
+    return from_ascii([
+        "................kk....",
+        "...............kAAk...",
+        "........kkkk...kffk...",
+        "......kkyyyyk..kffk...",
+        "....kkyyYYYYyk.kffk...",
+        "...kyyYYyyYYYykfffk...",
+        "..kyYYyyYYyyYYyfffk...",
+        ".kyyYYyyYYyyYYyyYYyk..",
+        "kYYYYYYYYYYYYYYYYYYYk.",
+        ".kttkkkkkkkkkkkkkkttk.",
+        ".kttkUUUuuuuuuUUUkttk.",
+        ".kttkUUUuuuuuuUUUkttk.",
+        ".kttkUUUUUUUUUUUUkttk.",
+        ".kttkkkkkkkkkkkkkkttk.",
+        ".kTTkttttttttttttkTTk.",
+        ".kTTkTTTTTTTTTTTTkTTk.",
+        "kkkkkkkkkkkkkkkkkkkkkk"
+    ], ep)
+
+static func create_torch_texture() -> ImageTexture:
+    var ep: Dictionary = _enemy_palette()
+    return from_ascii([
+        "...k....",
+        "..kyk...",
+        ".koyyk..",
+        ".kohyk..",
+        "..kork..",
+        "..kTTk..",
+        "..kttk..",
+        "..kTTk..",
+        "..kttk..",
+        "..kTTk..",
+        "..kkkk.."
+    ], ep)
+
+static func create_log_stack_texture() -> ImageTexture:
+    var ep: Dictionary = _enemy_palette()
+    return from_ascii([
+        "....kkkkkk......",
+        "...kttttttk.....",
+        "..ktkaaaaktk....",
+        "..ktkaTTaktk....",
+        ".kkkkaaaakkkk...",
+        "kttttkttkttttk..",
+        "tkaaaatttaaaakt.",
+        "tkaTTatttaTTakt.",
+        "tkaaaatttaaaakt.",
+        ".kkkkkkkkkkkkkk."
+    ], ep)
+
+static func create_fossil_skull_texture() -> ImageTexture:
+    var ep: Dictionary = _enemy_palette()
+    return from_ascii([
+        "..kkkkkk..",
+        ".khhhhhhk.",
+        "khhahhahhk",
+        "khkhhhkhhk",
+        "khhhhhhhhk",
+        ".khhkhhhk.",
+        "..kkkkkk.."
+    ], ep)
+
+static func create_bounce_mushroom_texture(cap_col: Color) -> ImageTexture:
+    var p: Dictionary = {
+        ".": Color(0, 0, 0, 0),
+        "k": Color(0.10, 0.08, 0.12, 1.0),
+        "c": cap_col,
+        "C": cap_col.darkened(0.26),
+        "h": Color(0.98, 0.96, 0.90, 1.0),
+        "s": Color(0.88, 0.82, 0.70, 1.0),
+        "S": Color(0.68, 0.60, 0.48, 1.0)
+    }
+    return from_ascii([
+        "....kkkkkkkk....",
+        "..kkcccccccckk..",
+        ".kcchhcccchhcck.",
+        "kccchhcccchhccck",
+        "kCCCCCCCCCCCCCCk",
+        ".kkkkksssskkkkk.",
+        ".....ksssSk.....",
+        ".....kssSSk.....",
+        "....kkkkkkkk...."
+    ], p)

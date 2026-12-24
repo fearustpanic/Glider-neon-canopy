@@ -55,27 +55,27 @@ const CHAPTER_THEMES := {
         "crosswind": -32.0
     },
     3: {
-        "name": "Lembah Pohon Malam",
-        "season": "Malam Musim Panas",
-        "sky_top": Color(0.09, 0.08, 0.20),
-        "sky_mid": Color(0.18, 0.14, 0.30),
-        "sky_bot": Color(0.30, 0.22, 0.30),
-        "moon_col": Color(0.98, 0.86, 0.52),
-        "neon": Color(0.94, 0.80, 0.40),
-        "accent": Color(0.86, 0.52, 0.36),
-        "accent2": Color(0.58, 0.82, 0.46),
-        "tile_base": Color(0.26, 0.18, 0.15),
-        "tile_edge": Color(0.36, 0.56, 0.28),
-        "hill_far": Color(0.16, 0.13, 0.24),
-        "hill_mid": Color(0.16, 0.22, 0.18),
-        "ui_bg": Color(0.12, 0.10, 0.16),
-        "ui_header": Color(0.21, 0.16, 0.24),
-        "ui_card": Color(0.19, 0.15, 0.22),
-        "ui_card_locked": Color(0.11, 0.09, 0.14),
-        "ui_border": Color(0.76, 0.58, 0.34),
-        "ui_text": Color(0.95, 0.92, 0.86),
-        "ui_sub": Color(0.94, 0.80, 0.52),
-        "weather": "fireflies",
+        "name": "Lembah Prasejarah Malam",
+        "season": "Malam Jaman Purba",
+        "sky_top": Color(0.11, 0.08, 0.18),
+        "sky_mid": Color(0.24, 0.14, 0.22),
+        "sky_bot": Color(0.42, 0.25, 0.22),
+        "moon_col": Color(0.98, 0.82, 0.54),
+        "neon": Color(0.96, 0.68, 0.28),
+        "accent": Color(0.92, 0.46, 0.24),
+        "accent2": Color(0.60, 0.80, 0.34),
+        "tile_base": Color(0.34, 0.23, 0.16),
+        "tile_edge": Color(0.40, 0.64, 0.26),
+        "hill_far": Color(0.22, 0.15, 0.22),
+        "hill_mid": Color(0.24, 0.22, 0.16),
+        "ui_bg": Color(0.14, 0.10, 0.09),
+        "ui_header": Color(0.25, 0.17, 0.13),
+        "ui_card": Color(0.22, 0.16, 0.13),
+        "ui_card_locked": Color(0.13, 0.10, 0.09),
+        "ui_border": Color(0.82, 0.54, 0.28),
+        "ui_text": Color(0.96, 0.92, 0.85),
+        "ui_sub": Color(0.96, 0.78, 0.46),
+        "weather": "embers",
         "crosswind": 0.0
     },
     4: {
@@ -128,10 +128,10 @@ const CHAPTER_THEMES := {
     }
 }
 
-# 100% Makhluk Nokturnal (5 per Chapter, terbuka bertahap di Lv 1, 4, 8, 12, 16)
+# 25 Hewan & Rintangan Nokturnal Berbeda di Setiap Chapter (Lv 1, 4, 8, 12, 16)
 const CHAPTER_ENEMIES := {
     1: [
-        {"id": "c1_bee", "name": "Kumbang Malam", "kind": "patrol", "unlock": 1, "tip": "Injak punggungnya dari atas!"},
+        {"id": "c1_bee", "name": "Kumbang Tanduk Malam", "kind": "patrol", "unlock": 1, "tip": "Injak punggungnya dari atas!"},
         {"id": "c1_rose", "name": "Mawar Duri Malam", "kind": "hazard", "unlock": 4, "tip": "Lompati / meluncur di atasnya!"},
         {"id": "c1_frog", "name": "Katak Pohon Malam", "kind": "hopper", "unlock": 8, "tip": "Waspada lompatannya di malam hari!"},
         {"id": "c1_beetle", "name": "Ngengat Bulan", "kind": "air", "unlock": 12, "tip": "Meluncur & injak di udara!"},
@@ -145,25 +145,25 @@ const CHAPTER_ENEMIES := {
         {"id": "c2_dartfrog", "name": "Katak Panah Malam", "kind": "shooter", "unlock": 16, "tip": "Menembak gelembung malam!", "proj_col": "#38c97a"}
     ],
     3: [
-        {"id": "c3_ant", "name": "Kalajengking Kayu", "kind": "patrol", "unlock": 1, "tip": "Pemburu malam di dahan tua!"},
-        {"id": "c3_cactus", "name": "Kaktus Mekar Malam", "kind": "hazard", "unlock": 4, "tip": "Berduri tajam, lompati!"},
-        {"id": "c3_chameleon", "name": "Jangkrik Raksasa", "kind": "hopper", "unlock": 8, "tip": "Melompat tinggi di malam hangat!"},
-        {"id": "c3_crow", "name": "Burung Hantu Hutan", "kind": "air", "unlock": 12, "tip": "Menyapu udara malam tanpa suara!"},
-        {"id": "c3_sunflower", "name": "Bunga Bulan Emas", "kind": "shooter", "unlock": 16, "tip": "Mekar malam & menembak benih!", "proj_col": "#f0c84b"}
+        {"id": "c3_ant", "name": "Mammoth Purba", "kind": "patrol", "unlock": 1, "tip": "Injak punggung mammoth atau dash melewatinya!"},
+        {"id": "c3_cactus", "name": "Batu & Tulang Duri", "kind": "hazard", "unlock": 4, "tip": "Fosil berduri tajam, lompati!"},
+        {"id": "c3_chameleon", "name": "Velociraptor Malam", "kind": "hopper", "unlock": 8, "tip": "Pemburu purba yang lincah melompat!"},
+        {"id": "c3_crow", "name": "Pterodactyl Malam", "kind": "air", "unlock": 12, "tip": "Terbang menyapu langit malam purba!"},
+        {"id": "c3_sunflower", "name": "Dilophosaurus Malam", "kind": "shooter", "unlock": 16, "tip": "Menyemburkan getah bercahaya!", "proj_col": "#ff8822"}
     ],
     4: [
         {"id": "c4_snail", "name": "Siput Jamur Malam", "kind": "patrol", "unlock": 1, "tip": "Injak cangkang jamurnya!"},
         {"id": "c4_thornshroom", "name": "Jamur Duri Berpendar", "kind": "hazard", "unlock": 4, "tip": "Berpendar tajam, lompati saja!"},
-        {"id": "c4_spore", "name": "Roh Spora Malam", "kind": "hopper", "unlock": 8, "tip": "Memantul berirama di kabut!"},
+        {"id": "c4_spore", "name": "Tarsius Malam", "kind": "hopper", "unlock": 8, "tip": "Primata malam bermata besar yang lompat jauh!"},
         {"id": "c4_bat", "name": "Kelelawar Maple", "kind": "air", "unlock": 12, "tip": "Terbang cepat di bawah bulan!"},
         {"id": "c4_cannon", "name": "Bunga Spora Ungu", "kind": "shooter", "unlock": 16, "tip": "Hindari bola spora ungu!", "proj_col": "#b85ee0"}
     ],
     5: [
         {"id": "c5_icebug", "name": "Kumbang Salju Malam", "kind": "patrol", "unlock": 1, "tip": "Meluncur cepat di malam salju!"},
         {"id": "c5_icicle", "name": "Kristal Es Tajam", "kind": "hazard", "unlock": 4, "tip": "Kristal es tajam, lompati!"},
-        {"id": "c5_snowslime", "name": "Roh Salju Malam", "kind": "hopper", "unlock": 8, "tip": "Memantul di bawah aurora!"},
+        {"id": "c5_snowslime", "name": "Rubah Arktik Malam", "kind": "hopper", "unlock": 8, "tip": "Rubah salju lincah di bawah aurora!"},
         {"id": "c5_hawk", "name": "Burung Hantu Salju", "kind": "air", "unlock": 12, "tip": "Mengincar dari langit malam salju!"},
-        {"id": "c5_totem", "name": "Totem Bulan Es", "kind": "shooter", "unlock": 16, "tip": "Menembak serpihan es malam!", "proj_col": "#58d4f0"}
+        {"id": "c5_totem", "name": "Serigala Es Malam", "kind": "shooter", "unlock": 16, "tip": "Melolong menembakkan gelombang es!", "proj_col": "#58d4f0"}
     ]
 }
 
@@ -171,15 +171,15 @@ const CHAPTER_STORIES := {
     1: {
         "intro_title": "CHAPTER 1: MALAM MUSIM SEMI DI TAMAN BOTANI",
         "intro": [
-            "Saat bulan purnama terbit di atas Taman Botani, Pip si sugar glider terbangun dari tidur siangnya di dahan Pohon Beringin Tua.",
+            "Saat bulan purnama terbit di atas Taman Botani, MOMO si sugar glider terbangun dari tidur siangnya di dahan Pohon Beringin Tua.",
             "Malam ini, bunga-bunga malam di taman mendadak meredup. Burung Hantu tua berbisik bahwa Kristal Empat Musim di puncak gunung bersalju sedang tertutup kabut beku.",
-            "Sebagai penjelajah malam, Pip merentangkan sayapnya! Ayo bantu Pip melintasi lima malam penuh keajaiban dan mengumpulkan Nektar Bulan!"
+            "Sebagai penjelajah malam, MOMO merentangkan sayapnya! Ayo bantu MOMO melintasi lima malam penuh keajaiban dan mengumpulkan Nektar Bulan!"
         ],
         "outro_title": "AKHIR CHAPTER 1: GERBANG RIMBA MALAM TERBUKA",
         "outro": [
             "Berhasil! Nektar Bulan Musim Semi membuat Taman Botani kembali berpendar lembut di bawah sinar rembulan.",
             "Gerbang kayu di ujung taman terbuka perlahan. Dari kejauhan terdengar suara rintik hujan malam dan nyanyian katak dari Rimba Bambu.",
-            "Pip meluncur menembus angin malam menuju Rimba Bambu Hujan Malam!"
+            "MOMO meluncur menembus angin malam menuju Rimba Bambu Hujan Malam!"
         ]
     },
     2: {
@@ -188,29 +188,29 @@ const CHAPTER_STORIES := {
             "Bulan sabit mengintip di balik awan hujan. Kunang-kunang raksasa berpendar menerangi batang bambu yang basah oleh gerimis malam.",
             "Waspadai Kepiting Sungai, Laba-Laba Malam, dan Katak Panah yang aktif berburu di bawah hujan!"
         ],
-        "outro_title": "AKHIR CHAPTER 2: LANGIT MALAM KEMBALI CERAH",
+        "outro_title": "AKHIR CHAPTER 2: LORONG MENUJU LEMBAH PURBA",
         "outro": [
-            "Hujan malam akhirnya reda, menyisakan titik-titik embun yang memantulkan cahaya bintang di atas sungai.",
-            "Di cakrawala timur, bulan emas menerangi siluet pohon-pohon purba raksasa. Perjalanan malam berlanjut!"
+            "Hujan malam akhirnya reda, membuka gua batu kuno di balik air terjun bambu yang bercahaya obor hangat.",
+            "Dari dalam gua terdengar suara lenguhan Mammoth Purba dan kepakan Pterodactyl. MOMO meluncur masuk menuju Lembah Prasejarah Malam!"
         ]
     },
     3: {
-        "intro_title": "CHAPTER 3: MALAM MUSIM PANAS LEMBAH POHON",
+        "intro_title": "CHAPTER 3: LEMBAH PRASEJARAH MALAM",
         "intro": [
-            "Malam musim panas terasa hangat di Lembah Pohon Raksasa. Suara jangkrik malam bersahutan sementara Bunga Bulan Emas mekar hanya di kegelapan.",
-            "Berhati-hatilah terhadap Kalajengking Kayu dan Burung Hantu Hutan yang menjaga kanopi malam!"
+            "Di balik gua tersembunyi, dunia jaman purba masih hidup di bawah cahaya bulan keemasan dan obor pondok batu!",
+            "Mammoth Purba berpatroli di tebing tanah, sementara Velociraptor, Pterodactyl, dan Dilophosaurus aktif berburu di malam hari. Gunakan tangga kayu tali dan sayapmu untuk melintasinya!"
         ],
-        "outro_title": "AKHIR CHAPTER 3: ANGIN MALAM MUSIM GUGUR",
+        "outro_title": "AKHIR CHAPTER 3: KELUAR DARI JAMAN PURBA",
         "outro": [
-            "Nektar Bulan Emas kini bersinar hangat di kantong kecil Pip.",
-            "Embusan angin malam membawa daun maple gugur dan aroma jamur bercahaya dari barat—tanda Hutan Jamur sudah di depan mata!"
+            "Cahaya Nektar Purba kini bersinar hangat di kantong kecil MOMO!",
+            "Di ujung tebing batu, angin malam membawa aroma jamur bercahaya dan daun maple gugur—tanda Hutan Jamur sudah di depan mata!"
         ]
     },
     4: {
         "intro_title": "CHAPTER 4: MALAM GUGUR HUTAN JAMUR & MAPLE",
         "intro": [
             "Di bawah Bulan Panen yang hangat, jamur-jamur malam berpendar cyan dan ungu menerangi jalur rahasia di antara akar maple.",
-            "Siput Jamur, Roh Spora, Kelelawar Maple, dan Bunga Spora Ungu aktif di malam gugur ini. Satu langkah lagi menuju puncak salju!"
+            "Siput Jamur, Tarsius Malam, Kelelawar Maple, dan Bunga Spora Ungu aktif di malam gugur ini. Satu langkah lagi menuju puncak salju!"
         ],
         "outro_title": "AKHIR CHAPTER 4: PANGGILAN AURORA MALAM",
         "outro": [
@@ -222,13 +222,13 @@ const CHAPTER_STORIES := {
         "intro_title": "CHAPTER 5: PUNCAK PINUS SALJU MALAM",
         "intro": [
             "Salju turun lembut di tengah malam yang hening di bawah tarian Aurora dan bulan purnama es. Dinding es di sini licin dan tidak bisa dipanjat.",
-            "Lewati para penjaga malam musim salju hingga Level 20, tenangkan Raja Burung Hantu Badai, dan pulihkan cahaya malam seluruh alam!"
+            "Lewati Kumbang Salju, Rubah Arktik, Burung Hantu Salju, dan Serigala Es hingga Level 20, lalu tenangkan Raja Burung Hantu Badai!"
         ],
         "outro_title": "TAMAT: CAHAYA MALAM LIMA ALAM",
         "outro": [
-            "Kabut beku akhirnya sirna! Raja Burung Hantu Badai kembali tenang dan membungkuk hormat pada keberanian Pip.",
-            "Kristal Empat Musim kembali bersinar di bawah bintang-bintang, menghidupkan seluruh malam dari Puncak Pinus Salju hingga Taman Botani.",
-            "Pip meluncur pulang di bawah sinar bulan yang teduh, disambut sorak kunang-kunang dan seluruh penghuni malam!"
+            "Kabut beku akhirnya sirna! Raja Burung Hantu Badai kembali tenang dan membungkuk hormat pada keberanian MOMO.",
+            "Kristal Empat Musim kembali bersinar di bawah bintang-bintang, menghidupkan seluruh malam dari Puncak Pinus Salju hingga Lembah Prasejarah dan Taman Botani.",
+            "MOMO meluncur pulang di bawah sinar bulan yang teduh, disambut sorak kunang-kunang dan seluruh penghuni malam!"
         ]
     }
 }

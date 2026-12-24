@@ -25,7 +25,7 @@ const STATUS_STEPS := [
     "Menyiapkan 5 Alam & Musim...",
     "Menumbuhkan Hutan 2 Lantai...",
     "Memanggil Serangga & Penjaga Alam...",
-    "Pip Sedang Terbang Menuju Lobby...",
+    "MOMO Sedang Terbang Menuju Lobby...",
     "Siap Bermain!"
 ]
 
@@ -85,14 +85,14 @@ class LoadingTreesBG extends Node2D:
             var hx: float = fposmod(float(i) * 72.0 - t * 18.0, 650.0) - 70.0
             draw_circle(Vector2(hx, 240.0), 54.0, Color(0.10, 0.20, 0.24))
 
-        # Pohon pixel art lapis belakang (scroll lambat di belakang Pip)
+        # Pohon pixel art lapis belakang (scroll lambat di belakang MOMO)
         for tr in trees_far:
             var px: float = fposmod(float(tr["x"]) - t * 44.0, 620.0) - 80.0
             var sc: float = float(tr["sc"])
             var tex: ImageTexture = _get_tex(int(tr["k"]))
             draw_texture_rect(tex, Rect2(px, float(tr["y"]), 38.0 * sc, 44.0 * sc), false, Color(0.76, 0.84, 0.86, 0.92))
 
-        # Pohon pixel art lapis tengah (di belakang Pip)
+        # Pohon pixel art lapis tengah (di belakang MOMO)
         for tr in trees_mid:
             var px: float = fposmod(float(tr["x"]) - t * 88.0, 660.0) - 100.0
             var sc: float = float(tr["sc"])
@@ -112,7 +112,7 @@ class LoadingTreesFG extends Node2D:
             trees_front.append({"x": float(i) * 195.0 + 120.0, "y": 146.0 if (i % 2 == 0) else 156.0, "sc": 2.9, "k": i % 2})
 
     func _draw() -> void:
-        # Pohon depan melintas cepat DI DEPAN Pip -> efek Pip terbang di antara pepohonan!
+        # Pohon depan melintas cepat DI DEPAN MOMO -> efek MOMO terbang di antara pepohonan!
         for tr in trees_front:
             var px: float = fposmod(float(tr["x"]) - t * 155.0, 780.0) - 130.0
             var sc: float = float(tr["sc"])
@@ -131,7 +131,7 @@ func _ready() -> void:
     _spawn_insect("butterfly", Vector2(310, 146), 44.0, 1.5)
     _spawn_insect("beetle", Vector2(420, 132), 60.0, 3.0)
 
-    # Partikel & Pip terbang meluncur di tengah pepohonan
+    # Partikel & MOMO terbang meluncur di tengah pepohonan
     pip_particles = CPUParticles2D.new()
     pip_particles.amount = 20
     pip_particles.lifetime = 0.5
@@ -153,7 +153,7 @@ func _ready() -> void:
     pip_runner.position = Vector2(170, 145)
     add_child(pip_runner)
 
-    # Pohon depan melintas di depan Pip
+    # Pohon depan melintas di depan MOMO
     fg_layer = LoadingTreesFG.new()
     add_child(fg_layer)
 
